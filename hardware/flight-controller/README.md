@@ -2,7 +2,7 @@
 
 A small flight computer for the landing model rocket. It reads the sensors, moves the four servos and lights the landing motor. Drawn in KiCad 10.
 
-**Status (25 December 2026):** parts chosen, project symbols made, power sheet drawn. Six sheets and the board layout are still to do.
+**Status (25 December 2026):** the whole schematic is drawn and passes KiCad's electrical check. See `schematic.pdf`. The board layout is still to do, and nothing has been built or tested yet.
 
 ## Board
 
@@ -13,15 +13,15 @@ A small flight computer for the landing model rocket. It reads the sensors, move
 
 ## Sheets
 
-| Sheet | State | What is on it |
-|---|---|---|
-| Block diagram | to do | Every sheet pin joined by a real wire. VBAT runs down the left side, under the computer block, to the servos |
-| Power | drawn | Battery plug, voltage reading, 3.3 V supply |
-| Computer | to do | U2, its capacitors, programming pads J2, BOOT button, red light, buzzer |
-| Sensors and flight log | to do | U3 motion, U4 height, U5 GPS, U6 memory |
-| Servos | to do | J3 to J6, 100 ohm in each signal, 10k pull-downs, 220 uF |
-| Landing motor igniter | to do | Arming switch, R17, Q2 and Q4 in series, readings for armed and igniter connected |
-| USB | to do | J8, U7, 5.1k resistors |
+| Sheet | What is on it |
+|---|---|
+| `flight-controller` | Block diagram. Every signal between blocks is a wire |
+| `usb` | USB-C plug and static protection |
+| `power` | Battery plug, voltage reading, 3.3 V supply |
+| `igniter` | Arming switch, two transistors in series, readings for armed and igniter connected |
+| `computer` | Processor, its capacitors, programming pads, BOOT button, light, buzzer |
+| `sensors` | Motion, height, GPS and flight log memory |
+| `servos` | Four servo plugs on battery power |
 
 Every part, footprint and LCSC number is in `tools/parts.py`.
 
@@ -43,12 +43,16 @@ Every part, footprint and LCSC number is in `tools/parts.py`.
 
 Battery, SW1 pin 1 to 3, R17 (1 ohm, limits the current to about 4 A), Q2, J7, the igniter, J7, Q4, ground. The switch never breaks the current, the transistors do. R23 (100k from 3.3 V) sends about 25 uA through the igniter so the computer can tell it is connected before arming.
 
-## Still to check
+## Still to do
 
-- Footprints to make: SAM-M10Q, BMP384, D2F-L3, KF350-3.5-2P, MLT-5030.
-- Check each processor pin number against KiCad's own symbol (`tools/check.py`, not written yet).
-- Leave GPS pins V_BCKP, SAFEBOOT and RESET open.
+- Board layout, then 3D models for the GPS, height sensor, arming switch, screw terminal and buzzer.
+- Have someone who knows electronics check the schematic before ordering.
+- On the first board, check the battery plug's plus and minus with a meter before plugging in a battery.
 
 ## Draw it again
 
-`cd tools && python3 one.py power OUTPUT_FOLDER`
+The sheets are drawn by scripts, so change the scripts, not the sheets.
+
+- `cd tools && python3 gen.py REPORT_FOLDER` draws every sheet and runs the checks.
+- `python3 check.py REPORT_FOLDER/netlist.net` compares each chip's pins with KiCad's own symbols and lists the wiring.
+- `python3 footprints.py ../FC.pretty` makes the five footprints KiCad does not have.

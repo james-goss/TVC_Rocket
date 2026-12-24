@@ -26,8 +26,8 @@ def ic(name, w, h, pins, desc, ref='U', sheet='', offset=0.762):
          '(symbol "%s_1_1" (rectangle (start 0 0) (end %s %s) (stroke (width 0.254) (type default)) (fill (type background)))' % (name, f(w * G), f(-h * G))]
     for side, pos, nums, nm, typ in pins:
         for i, n in enumerate(str(nums).split()):
-            x, y, a = {'L': (-G, -pos * G, 0), 'R': (w * G + G, -pos * G, 180), 'T': (pos * G, G, 270), 'B': (pos * G, -h * G - G, 90)}[side]
-            o.append(pin(typ if i == 0 else 'passive', x, y, a, nm, n, hide=i > 0))
+            x, y, a = {'L': (-1.5 * G, -pos * G, 0), 'R': (w * G + 1.5 * G, -pos * G, 180), 'T': (pos * G, G, 270), 'B': (pos * G, -h * G - G, 90)}[side]
+            o.append(pin(typ if i == 0 else 'passive', x, y, a, nm, n, G if side in 'TB' else 1.5 * G, hide=i > 0))
     o.append(')(embedded_fonts no))')
     return '\n'.join(o)
 
@@ -37,23 +37,23 @@ def mcu():
     b, pw, ps = 'bidirectional', 'power_in', 'passive'
     p = []
     top = [(1, 'VBAT'), (19, 'VDD'), (32, 'VDD'), (48, 'VDD'), (64, 'VDD'), (13, 'VDDA')]
-    p += [('T', 4 + 6 * i, n, nm, pw) for i, (n, nm) in enumerate(top)]
+    p += [('T', 8 + 6 * i, n, nm, pw) for i, (n, nm) in enumerate(top)]
     p += [('B', 4 + i, n, nm, pw if n == 18 else ps) for i, (n, nm) in enumerate([(18, 'VSS'), (31, 'VSS'), (47, 'VSS'), (63, 'VSS'), (12, 'VSSA')])]
     p += [('B', 22, 30, 'VCAP', ps), ('B', 30, 62, 'VCAP', ps)]
-    right = {2: (20, 'PA4'), 3: (24, 'PC4'), 4: (21, 'PA5  SPI1_SCK'), 5: (23, 'PA7  SPI1_MOSI'), 6: (22, 'PA6  SPI1_MISO'), 7: (25, 'PC5'), 8: (26, 'PB0'),
-             11: (33, 'PB12'), 12: (34, 'PB13  SPI2_SCK'), 13: (36, 'PB15  SPI2_MOSI'), 14: (35, 'PB14  SPI2_MISO'),
-             17: (16, 'PA2  USART2_TX'), 18: (17, 'PA3  USART2_RX'),
-             21: (54, 'PD2'), 22: (51, 'PC10  SPI3_SCK'), 23: (53, 'PC12  SPI3_MOSI'), 24: (52, 'PC11  SPI3_MISO'),
-             27: (37, 'PC6  TIM3_CH1'), 28: (38, 'PC7  TIM3_CH2'), 29: (39, 'PC8  TIM3_CH3'), 30: (40, 'PC9  TIM3_CH4')}
-    left = {2: (45, 'PA12  USB_DP'), 3: (44, 'PA11  USB_DM'), 6: (8, 'PC0  ADC1_IN10'), 7: (9, 'PC1  ADC1_IN11'), 8: (10, 'PC2  ADC1_IN12'),
-            10: (11, 'PC3'), 11: (15, 'PA1'), 15: (46, 'PA13  SWDIO'), 16: (49, 'PA14  SWCLK'), 17: (55, 'PB3  SWO'), 18: (7, 'NRST'),
-            24: (60, 'BOOT0'), 28: (57, 'PB5'), 30: (41, 'PA8  TIM1_CH1')}
+    right = {2: (20, 'PA4'), 3: (24, 'PC4'), 4: (21, 'PA5/SPI1_SCK'), 5: (23, 'PA7/SPI1_MOSI'), 6: (22, 'PA6/SPI1_MISO'), 7: (25, 'PC5'), 8: (26, 'PB0'),
+             11: (33, 'PB12'), 12: (34, 'PB13/SPI2_SCK'), 13: (36, 'PB15/SPI2_MOSI'), 14: (35, 'PB14/SPI2_MISO'),
+             17: (16, 'PA2/USART2_TX'), 18: (17, 'PA3/USART2_RX'),
+             21: (54, 'PD2'), 22: (51, 'PC10/SPI3_SCK'), 23: (53, 'PC12/SPI3_MOSI'), 24: (52, 'PC11/SPI3_MISO'),
+             27: (37, 'PC6/TIM3_CH1'), 28: (38, 'PC7/TIM3_CH2'), 29: (39, 'PC8/TIM3_CH3'), 30: (40, 'PC9/TIM3_CH4')}
+    left = {2: (45, 'PA12/USB_DP'), 3: (44, 'PA11/USB_DM'), 6: (8, 'PC0/ADC1_IN10'), 7: (9, 'PC1/ADC1_IN11'), 8: (10, 'PC2/ADC1_IN12'),
+            10: (11, 'PC3'), 11: (15, 'PA1'), 15: (46, 'PA13/SWDIO'), 16: (49, 'PA14/SWCLK'), 17: (55, 'PB3/SWO'), 18: (7, 'NRST'),
+            24: (60, 'BOOT0'), 28: (57, 'PB5'), 30: (41, 'PA8/TIM1_CH1')}
     p += [('R', k, n, nm, b) for k, (n, nm) in right.items()]
     p += [('L', k, n, nm, 'input' if nm in ('NRST', 'BOOT0') else b) for k, (n, nm) in left.items()]
     spare = [(2, 'PC13'), (3, 'PC14'), (4, 'PC15'), (5, 'PH0'), (6, 'PH1'), (14, 'PA0'), (27, 'PB1'), (28, 'PB2'),
              (29, 'PB10'), (42, 'PA9'), (43, 'PA10'), (50, 'PA15'), (56, 'PB4'), (58, 'PB6'), (59, 'PB7'), (61, 'PB8')]
     p += [('L' if i < 8 else 'R', 33 + i % 8, n, nm, b) for i, (n, nm) in enumerate(spare)]
-    return ic('STM32H562RGT6', 38, 42, p, 'Arm Cortex-M33 microcontroller, 250 MHz, 1 MB flash, LQFP-64', sheet='https://www.st.com/resource/en/datasheet/stm32h562rg.pdf')
+    return ic('STM32H562RGT6', 41, 42, p, 'Arm Cortex-M33 microcontroller, 250 MHz, 1 MB flash, LQFP-64', sheet='https://www.st.com/resource/en/datasheet/stm32h562rg.pdf')
 
 
 def arming():
@@ -73,17 +73,17 @@ def build(path):
     s = [mcu(), arming()]
     s.append(ic('TPS62933', 9, 10, [('L', 2, 3, 'VIN', pw), ('L', 4, 2, 'EN', i), ('L', 5, 1, 'RT', ps), ('L', 7, 7, 'SS', ps),
              ('R', 2, 6, 'BST', ps), ('R', 4, 5, 'SW', o), ('R', 7, 8, 'FB', i), ('B', 5, 4, 'GND', pw)], '3 A step-down converter, 3.8 to 30 V in'))
-    s.append(ic('BMI088', 11, 13, [('L', 2, 14, '~{CSB1} accel', i), ('L', 3, 5, '~{CSB2} gyro', i), ('L', 4, 8, 'SCK', i), ('L', 5, 9, 'SDI', b),
-             ('L', 6, 15, 'SDO1', o), ('L', 7, 10, 'SDO2', o), ('L', 9, 16, 'INT1', b), ('L', 10, 12, 'INT3', b),
-             ('R', 9, 1, 'INT2', b), ('R', 10, 13, 'INT4', b), ('T', 3, 3, 'VDD', pw), ('T', 8, 11, 'VDDIO', pw),
+    s.append(ic('BMI088', 13, 13, [('L', 2, 14, '~{CSB1}/ACC', i), ('L', 3, 5, '~{CSB2}/GYR', i), ('L', 4, 8, 'SCK', i), ('L', 5, 9, 'SDI', b),
+             ('L', 6, 15, 'SDO1', 'tri_state'), ('L', 7, 10, 'SDO2', 'tri_state'), ('L', 9, 16, 'INT1', b), ('L', 10, 12, 'INT3', b),
+             ('R', 9, 1, 'INT2', b), ('R', 10, 13, 'INT4', b), ('T', 8, 3, 'VDD', pw), ('T', 11, 11, 'VDDIO', pw),
              ('B', 3, 7, 'PS', i), ('B', 5, '4 2', 'GNDA', pw), ('B', 8, 6, 'GNDIO', pw)], '3-axis accelerometer and 3-axis gyroscope'))
     s.append(ic('BMP384', 9, 8, [('L', 2, 6, '~{CSB}', i), ('L', 3, 2, 'SCK', i), ('L', 4, 4, 'SDI', b), ('L', 5, 5, 'SDO', b), ('R', 5, 7, 'INT', o),
-             ('T', 2, 10, 'VDD', pw), ('T', 7, 1, 'VDDIO', pw), ('B', 4, '3 8 9', 'VSS', pw)], 'Gel-filled barometric pressure sensor'))
-    s.append(ic('SAM-M10Q', 13, 10, [('L', 2, 14, 'RXD', i), ('L', 3, 13, 'TXD', o), ('L', 5, 18, '~{RESET}', i), ('L', 6, 8, '~{SAFEBOOT}', i),
+             ('T', 4, 10, 'VDD', pw), ('T', 7, 1, 'VDDIO', pw), ('B', 4, '3 8 9', 'VSS', pw)], 'Gel-filled barometric pressure sensor'))
+    s.append(ic('SAM-M10Q', 15, 10, [('L', 2, 14, 'RXD', i), ('L', 3, 13, 'TXD', o), ('L', 5, 18, '~{RESET}', i), ('L', 6, 8, '~{SAFEBOOT}', i),
              ('R', 2, 7, 'TIMEPULSE', o), ('R', 3, 19, 'EXTINT', i), ('R', 5, 9, 'SDA', b), ('R', 6, 12, 'SCL', i), ('R', 8, 3, 'V_BCKP', ps),
-             ('T', 3, 17, 'VCC', pw), ('T', 10, 2, 'V_IO', pw), ('B', 6, '1 4 5 6 10 11 15 16 20', 'GND', pw)], 'GPS receiver with its own antenna'))
+             ('T', 4, 17, 'VCC', pw), ('T', 8, 2, 'V_IO', pw), ('B', 6, '1 4 5 6 10 11 15 16 20', 'GND', pw)], 'GPS receiver with its own antenna'))
     s.append(ic('W25Q128JVS', 10, 8, [('L', 2, 1, '~{CS}', i), ('L', 3, 6, 'CLK', i), ('L', 4, 5, 'DI', b), ('L', 5, 2, 'DO', b),
-             ('R', 3, 3, '~{WP}', b), ('R', 5, 7, '~{HOLD}', b), ('T', 5, 8, 'VCC', pw), ('B', 5, 4, 'GND', pw)], '16 MB flash memory for the flight log'))
+             ('R', 3, 3, '~{WP}', i), ('R', 5, 7, '~{HOLD}', i), ('T', 5, 8, 'VCC', pw), ('B', 5, 4, 'GND', pw)], '16 MB flash memory for the flight log'))
     s.append(ic('USBLC6-2SC6', 8, 6, [('L', 2, 1, 'I/O1', ps), ('L', 4, 3, 'I/O2', ps), ('R', 2, 6, 'I/O1', ps), ('R', 4, 4, 'I/O2', ps),
              ('T', 4, 5, 'VBUS', ps), ('B', 4, 2, 'GND', ps)], 'Static protection for USB'))
     s.append(ic('USB_C', 8, 16, [('R', 2, 'A4 A9 B4 B9', 'VBUS', ps), ('R', 4, 'A5', 'CC1', b), ('R', 5, 'B5', 'CC2', b),

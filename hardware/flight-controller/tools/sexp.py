@@ -76,9 +76,9 @@ def load(lib_path, lib, name):
 
 def xform(px, py, X, Y, rot, mirror_x=False):
     """Symbol-space point (y up) to schematic (y down)."""
-    if mirror_x:
-        py = -py
     a = math.radians(rot)
     rx = px * math.cos(a) - py * math.sin(a)
     ry = px * math.sin(a) + py * math.cos(a)
+    if mirror_x:   # KiCad turns the symbol first, then mirrors it
+        ry = -ry
     return (round(X + rx, 4), round(Y - ry, 4))
