@@ -36,7 +36,13 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     Ground ground(truth, rng);
     ThrustCurve ascent_curve = curve;
     if (!truth.lab_ascent_motor.empty()) { ascent_curve = ThrustCurve(); ascent_curve.load(truth.lab_ascent_motor); }
-    FlightComputer computer(nominal, curve);
+    Config known = nominal;
+    if (nominal.lab_aim_T > 0) {  // the wind read off a pocket wind meter at the pad and typed in, with reading errors
+        std::mt19937 own((unsigned)(truth.wind_speed * 1e6) + 17u); std::normal_distribution<double> g(0.0, 1.0);
+        double e = nominal.lab_wind_err, sp = std::max(0.0, truth.wind_speed * (1 + 0.6 * e * g(own)) + 1.2 * e * g(own)), a = (truth.wind_direction_deg + 40 * e * g(own)) * DEG;
+        known.lab_wx = sp * std::cos(a); known.lab_wy = sp * std::sin(a);
+    }
+    FlightComputer computer(known, curve);
     computer.setAscentMotor(ascent_curve);
     Mechanism mech(vehicle, truth, nominal, rng);
     ThrustNoise flutter;

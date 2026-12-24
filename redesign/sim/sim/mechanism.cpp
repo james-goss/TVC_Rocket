@@ -411,7 +411,7 @@ Vec3 Mechanism::legAeroForce(int i, const Vec3& cg, const Vec3& velocity_rel_air
     Vec3 spin = g.hinge_axis * leg[i].rate;  // the leg's own swing
     Vec3 total, tq;
     const int pieces = 4;
-    double s0 = 0.010, s1 = truth.lab_legs_down > 0 ? length(foot_rel[i]) - truth.lab_foot_r : 0.272, len = (s1 - s0) / pieces;
+    double s0 = 0.010, s1 = (truth.lab_legs_down > 0 || truth.lab_foot_r > 0) ? length(foot_rel[i]) - truth.lab_foot_r : 0.272, len = (s1 - s0) / pieces;
     for (int k = 0; k < pieces; k++) {
         Vec3 p = g.hinge_origin + e * (s0 + len * (k + 0.5));
         Vec3 v = velocity_rel_air + cross(omega, p - cg) + cross(spin, p - g.hinge_origin);
@@ -423,7 +423,7 @@ Vec3 Mechanism::legAeroForce(int i, const Vec3& cg, const Vec3& velocity_rel_air
     }
     Vec3 pf = footCentre(i);
     Vec3 v = velocity_rel_air + cross(omega, pf - cg) + cross(spin, pf - g.hinge_origin);
-    double r = truth.lab_legs_down > 0 ? truth.lab_foot_r : vehicle.legs.foot_radius;
+    double r = truth.lab_foot_r > 0 ? truth.lab_foot_r : vehicle.legs.foot_radius;
     Vec3 f = v * (-0.5 * rho * truth.cd_foot * PI * r * r * length(v));
     total += f;
     tq += cross(pf - cg, f);
@@ -451,7 +451,7 @@ void Mechanism::updateLegs(double t, double dt, const MechanismMotion& m) {
 
         // 1. the deploy spring
         const bool down = truth.lab_legs_down > 0;  // opens by swinging UP and out from hanging, onto a plain stop: no latch
-        double tau = down ? -truth.lab_leg_spring : truth.leg_spring_k * std::max(0.0, spring_free_angle - L.angle);
+        double tau = down ? -truth.lab_leg_spring : truth.lab_upspring > 0 ? truth.lab_upspring : truth.leg_spring_k * std::max(0.0, spring_free_angle - L.angle);
 
         // 2. weight and the rocket's own acceleration: gravity minus the CG's acceleration, plus centrifugal and
         //    Euler forces from the rocket turning
@@ -465,7 +465,7 @@ void Mechanism::updateLegs(double t, double dt, const MechanismMotion& m) {
             Vec3 e = R * Vec3{1, 0, 0};
             Vec3 spin = a * L.rate;
             const int pieces = 4;
-            double s0 = 0.010, s1 = truth.lab_legs_down > 0 ? length(foot_rel[i]) - truth.lab_foot_r : 0.272, len = (s1 - s0) / pieces;
+            double s0 = 0.010, s1 = (truth.lab_legs_down > 0 || truth.lab_foot_r > 0) ? length(foot_rel[i]) - truth.lab_foot_r : 0.272, len = (s1 - s0) / pieces;
             for (int k = 0; k < pieces; k++) {
                 Vec3 p = e * (s0 + len * (k + 0.5));  // from the hinge
                 Vec3 vv = m.air + cross(m.omega, g.hinge_origin + p - props_.cg) + cross(spin, p);
@@ -475,7 +475,7 @@ void Mechanism::updateLegs(double t, double dt, const MechanismMotion& m) {
             }
             Vec3 pf = R * foot_rel[i];
             Vec3 vv = m.air + cross(m.omega, g.hinge_origin + pf - props_.cg) + cross(spin, pf);
-            double rr = truth.lab_legs_down > 0 ? truth.lab_foot_r : v.legs.foot_radius;
+            double rr = truth.lab_foot_r > 0 ? truth.lab_foot_r : v.legs.foot_radius;
             Vec3 f = vv * (-0.5 * m.air_density * truth.cd_foot * PI * rr * rr * length(vv));
             tau += dot(cross(pf, f), a);
         }

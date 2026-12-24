@@ -34,7 +34,10 @@ Commands FlightComputer::update(const SensorData& data) {
         case FlightState::Boost:
             // Only a small lean: holding over the pad in wind means flying at an angle to the air,
             // which makes the coast tumble worse
-            steer(data, padDirection(data, cfg.pad_return, cfg.boost_max_lean_deg), cmd);
+            if (cfg.lab_aim_stop > 0 && data.time - state_start > cfg.lab_aim_stop) {  // straighten up before the motor stops, so it leaves the burn calm: 0 = straight up, 1 = straight into the air it feels
+                Vec3 air = velocity - Vec3{cfg.lab_wx, cfg.lab_wy, 0};
+                steer(data, normalize(normalize(air) * cfg.lab_aim_mix + Vec3{0, 0, 1} * (1 - cfg.lab_aim_mix)), cmd);
+            } else steer(data, padDirection(data, cfg.pad_return, cfg.boost_max_lean_deg), cmd);  // (with lab_aim_T: climb slightly upwind, so the wind carries it back over the pad)
             // Burnout: the push along the nose drops off
             if (data.time - state_start > 1.0 && data.accel.x < 5.0) changeState(FlightState::Coast, data.time);
             break;
@@ -43,7 +46,7 @@ Commands FlightComputer::update(const SensorData& data) {
             if (cfg.lab_fin_ctrl > 0) steer(data, Vec3{0, 0, 1}, cmd);
             // Past the top and starting to fall: let the legs go while the air is still slow enough for their springs
             if (velocity.z < -cfg.leg_release_speed) sleeve_dropped = true;
-            if (velocity.z < -cfg.leg_release_speed || cfg.lab_release_at_burnout > 0) releaseLegs();
+            if (cfg.lab_leg_alt <= 0 && (velocity.z < -cfg.leg_release_speed || cfg.lab_release_at_burnout > 0)) releaseLegs();
             if (cfg.landing_motor && timeToLight(data)) {
                 cmd.fire_landing = true;
                 landing_lit_at = data.time + cfg.landing_ignition_delay;
@@ -52,7 +55,7 @@ Commands FlightComputer::update(const SensorData& data) {
             break;
 
         case FlightState::LandingBurn:
-            releaseLegs();  // in case the coast was too short to do it
+            if (cfg.lab_leg_alt <= 0 || (altitude < cfg.lab_leg_alt && data.time > landing_lit_at + 0.1)) releaseLegs();  // in case the coast was too short to do it
             sleeve_dropped = true;
             // Fly toward the pad up high, but arrive with no sideways speed
             steer(data, padDirection(data, cfg.pad_return * std::clamp(altitude / cfg.pad_return_height, 0.0, 1.0),
@@ -241,6 +244,7 @@ void FlightComputer::steer(const SensorData& data, Vec3 target, Commands& cmd) {
 Vec3 FlightComputer::padDirection(const SensorData& data, double return_gain, double max_lean_deg) const {
     double push = std::max(data.accel.x, 1.0);  // what the motor gives us right now, m/s^2
     Vec3 want = Vec3{-position.x, -position.y, 0} * return_gain;
+    if (state == FlightState::Boost && cfg.lab_aim_T > 0) want = Vec3{-position.x - cfg.lab_aim_c * cfg.lab_wx * easeWind(), -position.y - cfg.lab_aim_c * cfg.lab_wy * easeWind(), 0} * (1 / cfg.lab_aim_T);
     Vec3 side = (want - Vec3{velocity.x, velocity.y, 0}) * (1 / cfg.drift_kill_time);
     double most = push * std::sin(max_lean_deg * DEG);
     if (length(side) > most) side = normalize(side) * most;
@@ -271,7 +275,11 @@ bool FlightComputer::timeToLight(const SensorData& data) const {
             if (v > 0 && h > 0 && t > bt) break;  // dry and still up: overshoot, no problem
         }
         double arrive = (h <= 0) ? -v : 0;
-        if (arrive < cfg.predict_speed) return false;
+        if (cfg.lab_plan > 0) {  // light when full braking would bring us to the settling speed just above the grass
+            h = height; v = -speed; t = 0;
+            while (h > 0 && v < -cfg.touchdown_speed && t < bt) { v += (cfg.predict_share * curve.thrust(t) / std::max(mass, 0.1) - GRAVITY) * dt; h += v * dt; t += dt; }
+            if (h > cfg.lab_flare + cfg.lab_plan_slack) return false;
+        } else if (arrive < cfg.predict_speed) return false;
     } else if (braking_needed < cfg.landing_brake) return false;
 
     // If the nose will be tipped way over by then, wait for the tumble to swing back, unless
@@ -291,8 +299,9 @@ double FlightComputer::landingThrottle(const SensorData& data) const {
     if (full_thrust <= 0) return 1;  // motor isn't burning yet (as far as we know)
 
     double height = std::max(altitude, 0.0);
-    double target_speed = -std::sqrt(2 * cfg.landing_brake * height) - cfg.touchdown_speed;
-    double braking = height > 0.2 ? cfg.landing_brake : 0;
+    double above = std::max(height - cfg.lab_flare, 0.0);  // flare: finish braking this far up, then settle at touchdown_speed
+    double target_speed = -std::sqrt(2 * cfg.landing_brake * above) - cfg.touchdown_speed;
+    double braking = (cfg.lab_flare > 0 ? above > 0 : height > 0.2) ? cfg.landing_brake : 0;
     if (cfg.lab_vcap > 0 && target_speed < -cfg.lab_vcap) { target_speed = -cfg.lab_vcap; braking = 0; }  // never fall faster than the motor can steer
     if (cfg.lab_share_plan > 0 && height > cfg.lab_share_low) {
         // Aim for the speed from which lab_share_plan of the motor's real remaining thrust just stops us at the ground,
@@ -308,10 +317,16 @@ double FlightComputer::landingThrottle(const SensorData& data) const {
     }
     if (cfg.lab_burn_margin > 0) {  // be down before the motor runs out: slowing evenly to a stop takes 2 h / v, so never fall slower than that allows
         double left = curve.burnTime() - (data.time - landing_lit_at) - cfg.lab_burn_margin;
-        double need = left > 0.15 ? 2 * height / left : 0;
+        double need = left > 0.15 ? 2 * height / left - cfg.lab_need_td : 0;
+        if (cfg.lab_plan > 0) {  // brake first, settle last: fall no slower than gets us down in time at a steady speed
+            left = std::max(left, 0.12);
+            need = height / left;
+            double vmax = std::sqrt(2 * cfg.landing_brake * height);  // but never faster than the motor can still stop
+            need = std::min(need, std::max(vmax, cfg.touchdown_speed));
+        }
         if (need > -target_speed && height > 0.3) { target_speed = -std::min(need, 25.0); braking = std::min(cfg.landing_brake, target_speed * target_speed / (2 * height)); }
     }
-    double wanted_accel = braking + 3.0 * (target_speed - velocity.z);
+    double wanted_accel = braking + (cfg.lab_td_gain > 0 ? cfg.lab_td_gain : 3.0) * (target_speed - velocity.z);
 
     // Only the upward part of the thrust slows us down
     double pointing_up = std::max(rotate(attitude, {1, 0, 0}).z, 0.5);

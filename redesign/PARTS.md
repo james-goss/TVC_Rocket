@@ -6,13 +6,13 @@ Heights are in mm above the landing motor's nozzle. Weights are estimates.
 
 | Part | Qty | Size and notes | Weight |
 |---|---|---|---|
-| Tail | 1 | -6 to 154. 79.4 mm outside, 1.6 mm wall, 2.8 mm around the leg hinges (84 to 136). Four gas vents at 117. Ledge for the tray at 124. Print upside down | 112 g |
-| Body and nose | 1 | 136 to 453 (317 mm tall, printer limit 325). 1.2 mm wall. Small barometer holes at the electronics | 89 g |
-| Electronics tray | 1 | Floor at 124 to 127, collar to 151, 56 mm wide plate to 290. Metal foil under the floor | 35 g |
+| Tail | 1 | -6 to 205. 79.4 mm outside, 1.6 mm wall, 2.8 mm around the leg hinges (84 to 136). Four gas vents at 117. Ledge for the tray at 124. Print upside down | 133 g |
+| Body and nose | 1 | 205 to 508, plus an 18 mm collar that slides into the tail (321 mm tall, printer limit 325). 1.0 mm wall. Small barometer holes at the electronics | 78 g |
+| Electronics tray | 1 | Floor at 124 to 127, side ribs to 187, 56 mm wide plate to about 240. The body's collar holds it down. Metal foil under the floor | 26 g |
 | Motor holder | 1 | Holds the landing motor, claws and claw servos | |
 | Leg knuckle | 4 | Rests flat on the tail when open | |
 | Foot socket | 4 | | |
-| Drop-off fins and sleeve | 1 | Four 45 cm2 fins, falls away with the first motor | 32 g |
+| Drop-off fins and sleeve | 1 | Four 68 cm2 fins, falls away with the first motor | 40 g |
 
 ## Order from JLC
 
@@ -35,7 +35,7 @@ Heights are in mm above the landing motor's nozzle. Weights are estimates.
 | Carbon tube 14 x 12 mm | 4 | Legs, 305 mm from hinge to foot |
 | Leg pin and spring | 4 each | 4 mm pin, spring at least 0.10 N m |
 | Foam ball, 40 mm | 4 | Feet |
-| M3 x 8 screw | 3 | The body joint: each goes through body, tail and tray |
+| M3 x 8 screw | 3 | The body joint: through the tail into the body's collar, at 196 |
 | Flight computer and GPS | 1 | Not chosen. 40 g allowed |
 | 2S battery, about 450 mAh | 1 | 35 g allowed, two straps |
 | M2 screw | 4 | Flight computer |

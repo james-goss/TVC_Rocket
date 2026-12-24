@@ -67,6 +67,7 @@ private:
     void releaseLegs();
 
     Config cfg;
+    double easeWind() const { double w = std::hypot(cfg.lab_wx, cfg.lab_wy); return cfg.lab_aim_wmax > 0 && w > cfg.lab_aim_wmax ? cfg.lab_aim_wmax / w : 1; }  // on windy days aim no further upwind than this
     ThrustCurve curve, ascent_curve;
     bool sleeve_dropped = false;
     double last_time = 0;

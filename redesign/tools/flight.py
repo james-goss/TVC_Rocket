@@ -1,9 +1,9 @@
 import csv,math,json,bisect
 O='/private/tmp/claude-501/s/789459579476/scratchpad/'
-R0={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/h1.csv'))}
+R0={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/L2.csv'))}
 def qm(a,b): w,x,y,z=a;W,X,Y,Z=b; return (w*W-x*X-y*Y-z*Z,w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W)
 def rot(q,v): return qm(qm(q,(0,*v)),(q[0],-q[1],-q[2],-q[3]))[1:]
-RW={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/h1w.csv'))}
+RW={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/L2.csv'))}
 s=math.sqrt(.5)
 QW=(s,-s,0,0)              # sim world (z up) -> page world (y up): -90 deg about x
 QB=(0,s,s,0)               # page rocket axes -> sim body: half turn about (1,1,0): x<->y, z->-z
@@ -22,7 +22,7 @@ def petal(q,v,w,i):       # same balance of light spring against the air as the 
         else: hi=c
     return lo
 out=[]
-for run,cf,name in((6047,'h1','Light wind'),(6293,'h1','Medium wind'),(6315,'h1','Windy'),(6004,'h1w','Very windy'),(6100,'h1','Rare: tips right over'),(6270,'h1','Rare: lands too hard')):
+for run,cf,name in ((12007,'h1','Light wind'),(12334,'h1','Medium wind'),(12056,'h1','Strongest wind'),(12072,'h1','Rare: tips right over'),(12114,'h1','Rare: lands too hard')):
     d=O+f'tr/s{run}/'; L=[{k:(v if k=='state' else float(v)) for k,v in r.items()} for r in csv.DictReader(open(d+'flight.csv'))]
     T=[r['time'] for r in L]; c=(RW if cf=='h1w' else R0)[run]; mc=max(r['altitude'] for r in L)
     slope=[float(x) for x in open(d+'terrain.csv').read().split('\n')[1].split(',')][2:]
@@ -41,6 +41,6 @@ for run,cf,name in((6047,'h1','Light wind'),(6293,'h1','Medium wind'),(6315,'h1'
         t+=1/30
     st=lambda n:next((round(r['time']-t0,2) for r in L if r['state']==n),None)
     dr=next((round(r['time']-t0,2) for r in L if r['case_out']>0),None)
-    e=dict(name=name,run=run,good=int(c['good']),wind=round(c['wind_speed'],1),apogee=round(c['apogee'],1),lean=round(max(c['climb_max_tilt'],c['descent_max_tilt'])),td=round(c['touchdown_speed'],1),coast=st('Coast'),burn=st('LandingBurn'),drop=dr,land=round(td-t0,2) if td else None,slope=[round(x,4) for x in slope],f=fr); out.append(e)
+    e=dict(name=name,miss=round(math.hypot(c['landing_x'],c['landing_y'])),run=run,good=int(c['good']),wind=round(c['wind_speed'],1),apogee=round(c['apogee'],1),lean=round(max(c['climb_max_tilt'],c['descent_max_tilt'])),td=round(c['touchdown_speed'],1),coast=st('Coast'),burn=st('LandingBurn'),drop=dr,land=round(td-t0,2) if td else None,slope=[round(x,4) for x in slope],f=fr); out.append(e)
     print({k:v for k,v in e.items() if k!='f'},len(fr),'log apogee %.1f vs %.1f'%(mc,c['apogee']),'end',fr[-1][:3],fr[-1][11:20],fr[-1][23:]); print(sorted({r['state'] for r in L}),end)
 json.dump(out,open(O+'page/fl.json','w'),separators=(',',':'))

@@ -302,6 +302,7 @@ static Derivative derivative(const Config& cfg, const StepInputs& in, const Rigi
                 double xt = cfg.body_length - x;
                 return std::max(0.0, std::sqrt(std::max(rho_og * rho_og - (Ln - xt) * (Ln - xt), 0.0)) + Rb - rho_og);
             }
+            if (x < cfg.aero_body_start && cfg.lab_lowfix > 0 && in.case_out) return x < 0.089 ? 0.0 : 0.016;  // first motor gone: only the claws are left down there
             return x < cfg.aero_body_start ? cfg.aero_low_radius : Rb;
         };
         double kvis = 0.5 * rho_air * cfg.aero_eta * cfg.cd_crossflow;
@@ -338,6 +339,12 @@ static Derivative derivative(const Config& cfg, const StepInputs& in, const Rigi
             double fy = -(kf + kc) * vny, fz = -(kf + kc) * vnz;
             F_side += Vec3{0, fy, fz};
             M_side += Vec3{0, -fz * px, fy * px};
+        }
+        if (cfg.lab_gf_A > 0 && in.fallen) {  // fold-out grid fins near the nose, open only on the way down
+            double px = cfg.lab_gf_x - b.cg.x, vny = air_velocity.y + w.z * px, vnz = air_velocity.z - w.y * px, vnm = std::hypot(vny, vnz);
+            double k = 0.5 * rho_air * cfg.lab_gf_A * std::min(std::fabs(air_velocity.x), 2.5 * vnm);  // stalls past about 22 deg
+            double fy = -k * vny, fz = -k * vnz;
+            F_side += Vec3{-0.5 * rho_air * cfg.lab_gf_cds * std::fabs(air_velocity.x) * air_velocity.x, fy, fz}; M_side += Vec3{0, -fz * px, fy * px};
         }
         force += F_side;
         torque += M_side;

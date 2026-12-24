@@ -1,9 +1,9 @@
 import re
-s=open('index_v13_final.html').read()
+s=open('index_v14_final.html').read()
 def R(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
 # rocket pieces go in their own group so a flight can move them
-i=s.index("const M=(c,o)");j=s.index("let th=.62") if "let th=.62" in s else s.index("let th=.6,")
+i=s.index("const M=(c,o)");j=s.index("let lock=false") if "let lock=false" in s else s.index("let th=.6,")
 s=s[:i]+"const RK=new THREE.Group();S.add(RK);\n"+s[i:j].replace("S.add(","RK.add(").replace("const ground=add(S,","const ground=add(RK,")+s[j:]
 R("function draw(){const W0","function drawParts(){const W0")
 i=s.index(" drives.forEach(q=>{const r=solve(0,0,q.k);");j=s.index("\n",i)
@@ -49,7 +49,7 @@ function drawFly(){const W0=w.clientWidth,h=w.clientHeight;if(!W0)return;R.setSi
  const burnt=!!a[19],th1=g(9),since=ft-f.drop;
  claws.forEach(c=>c.rotation.z=(burnt?mix(24.8,4.5*Math.min(1,Math.abs(g(10))/55),ease(since/.8)):mix(20.6,24.8,ease((since+.12)/.12)))*D);
  legs.forEach((q,n)=>q.v.rotation.z=g(11+n)*D);noseG.position.y=trayG.position.y=0;flagG.visible=false;screwG.children.forEach(o=>o.position.set(0,0,0));
- body.visible=true;ground.visible=spot.visible=false;
+ body.visible=true;ground.visible=spot.visible=false;gridOn.visible=false;clawM.forEach(m=>m.geometry=shells[0]);
  // first motor
  const fl=1+.12*Math.sin(ft*91)+.08*Math.sin(ft*57);
  bjet.visible=!burnt&&th1>1;bjet.scale.set(1,Math.max(1,th1*17*fl),1);
@@ -76,7 +76,7 @@ const draw=()=>mode==='fly'?drawFly():drawParts();
 function tick(t){if(!run)return;const dt=lastT?Math.min(.1,(t-lastT)/1000):0;lastT=t;ft=Math.min(dur(),ft+dt*speed);if(ft>=dur())setRun(false);draw();if(run)requestAnimationFrame(tick);}
 function setRun(v){run=v;lastT=0;$('fplay').textContent=v?'Pause':ft>=dur()?'Play again':'Play';if(v)requestAnimationFrame(tick);}
 FL.forEach((f,i)=>{const o=document.createElement('option');o.value=i;o.textContent=f.name+' ('+Math.round(f.wind)+' m/s)';$('fsel').append(o);});
-const facts=()=>{const f=F();$('ffact').textContent='Reached '+Math.round(f.apogee)+' m, leaned '+f.lean+'° at most, touched down at '+f.td.toFixed(1)+' m/s. '+(f.good?'Good landing.':'Too hard: the limit is 4 m/s.');};
+const facts=()=>{const f=F();$('ffact').textContent='Reached '+Math.round(f.apogee)+' m, leaned '+f.lean+'° at most, touched down at '+f.td.toFixed(1)+' m/s, '+f.miss+' m from the pad. '+(f.good?'Good landing.':'Too hard: the limit is 4 m/s.');};
 $('fsel').onchange=()=>{fi=+$('fsel').value;ft=0;prep();facts();setRun(true);};
 $('fplay').onclick=()=>{if(!run&&ft>=dur())ft=0;setRun(!run);};
 $('ft').oninput=()=>{setRun(false);ft=$('ft').value/1000*dur();setRun(false);draw();};
@@ -95,7 +95,7 @@ R("if(pts.size===1){th-=(n[0]-o[0])*.009;ph=Math.max(.12,Math.min(3.05,ph-(n[1]-
 R("if(gap)dist=Math.max(90,Math.min(2600,dist*gap/g));","if(gap){if(mode!=='fly')dist=Math.max(90,Math.min(2600,dist*gap/g));else if(cam==='follow')fdist=Math.max(.7,Math.min(40,fdist*gap/g));else wz=Math.max(.25,Math.min(2,wz*gap/g));}")
 R("\n draw();};\nw.onpointerup","\n if(!run)draw();};\nw.onpointerup")
 # page
-i=s.index('<div class="ctl one">');j=s.index("</main>")
+i=s.index('<h2>Two ideas');j=s.index("</main>")
 parts=s[i:j]
 s=s[:i]+'''<div id="uiF">
 <div class="ctl fly"><button id="fplay" class="go">Play</button><input type="range" id="ft" min="0" max="1000" step="1" value="0" aria-label="Flight time"><span id="ftv">0.0 s</span></div>
@@ -108,7 +108,7 @@ s=s[:i]+'''<div id="uiF">
 R('<div id="wrap12">','<div class="btn tabs"><button id="mF" aria-pressed="true">Watch a flight</button><button id="mP" aria-pressed="false">Look at the parts</button></div>\n<div id="wrap12"><div id="hud"><div id="hud1"></div><div id="hud2"></div></div>')
 R("canvas{width","#wrap12{position:relative}#wrap12.sky{background:linear-gradient(#8fbfdd,#cfe3ee 70%)}#hud{position:absolute;left:12px;top:10px;pointer-events:none;color:#14222c;font-size:14px;line-height:1.45;background:rgba(255,255,255,.72);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}#hud1{font-weight:600;font-size:15px}[hidden]{display:none!important}.tabs{margin:0 0 10px}.fly{grid-template-columns:auto minmax(0,1fr) 3.4em}.go{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#120d0b);min-width:104px}.sel{font-size:14px;color:var(--soft)}select{width:100%;min-height:44px;margin:2px 0 10px;padding:8px 10px;font:600 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}#ffact{margin:12px 0 0}\ncanvas{width")
 s=re.sub(r"<title>.*?</title>","<title>Rocket flight replay</title>",s)
-s=re.sub(r"<h1>.*?</h1>\n<p>.*?</p>","<h1>Rocket flight replay</h1>\n<p>Press Play. Drag to look around, pinch to zoom.<br>Version 13: finished design</p>",s)
+s=re.sub(r"<h1>.*?</h1>\n<p>.*?</p>","<h1>Rocket flight replay</h1>\n<p>Press Play. Drag to look around, pinch to zoom.<br>Version 14: long body, softer and closer landings. Two ideas to approve are in Look at the parts.</p>",s)
 s=re.sub(r'(<meta name="claude:search" content=").*?"',r'\1Interactive 3D replay of simulated flights of a hobby landing rocket, from launch to touchdown. Choose a flight by wind strength, play, scrub or slow it down, and follow the rocket or see the whole path. A parts viewer shows the legs, fins, claws and gimbal."',s)
 R('<button id="rs12">Reset view</button>','<button id="rs12">Reset view</button>\n<button id="seeP" class="wide" aria-pressed="false">See inside the tail</button>')
 R("canvas{width",".wide{grid-column:1/-1}#fsel{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}canvas{width")
