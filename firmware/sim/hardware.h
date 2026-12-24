@@ -15,17 +15,20 @@ struct Motor {
     const ThrustCurve* curve = nullptr;
     double thrust_scale = 1.0;  // real motors are a few percent off the datasheet
     double ignition_time = -1;  // sim time it actually lights, -1 = not lit
+    double time_scale = 1.0;    // burns this much longer than the datasheet, with the same impulse
 
     double thrust(double t) const {
         if (ignition_time < 0 || t < ignition_time) return 0;
-        return thrust_scale * curve->thrust(t - ignition_time);
+        return thrust_scale / time_scale * curve->thrust((t - ignition_time) / time_scale);
     }
 
     // Share of the propellant burned so far, 0 to 1
     double burned(double t) const {
         if (ignition_time < 0 || t <= ignition_time) return 0;
-        return curve->impulseUpTo(t - ignition_time) / curve->totalImpulse();
+        return curve->impulseUpTo((t - ignition_time) / time_scale) / curve->totalImpulse();
     }
+
+    bool burntOut(double t) const { return ignition_time >= 0 && t > ignition_time + time_scale * curve->burnTime(); }
 
     double mass(double t) const {
         double burned = 0;
@@ -113,7 +116,8 @@ public:
         crooked = fromAxisAngle(noise(1.0), cfg.imu_misalignment_deg * DEG);  // IMU mounted slightly off
     }
 
-    SensorData read(double time, const RigidBodyState& s, Vec3 acceleration, bool burning, double airspeed) {
+    // acceleration is the CG's (world frame), spin_up the angular acceleration (body frame), cg_x where the CG is
+    SensorData read(double time, const RigidBodyState& s, Vec3 acceleration, Vec3 spin_up, double cg_x, bool burning, double airspeed) {
         SensorData d;
         d.time = time;
         double dt = last_time < 0 ? 0 : time - last_time;
@@ -127,7 +131,10 @@ public:
 
         // Accelerometer: feels every force except gravity, so sitting still it reads 1 g up
         Vec3 felt = acceleration + Vec3{0, 0, GRAVITY};
-        d.accel = rotateBack(crooked, rotateBack(s.attitude, felt)) + accel_bias + noise(cfg.accel_noise);
+        // The IMU sits up in the nose, not at the CG, so it also feels the rocket turning around the CG
+        Vec3 arm{cfg.imu_position - cg_x, 0, 0};
+        Vec3 at_imu = rotateBack(s.attitude, felt) + cross(spin_up, arm) + cross(s.angular_velocity, cross(s.angular_velocity, arm));
+        d.accel = rotateBack(crooked, at_imu) + accel_bias + noise(cfg.accel_noise);
         if (burning) d.accel += noise(cfg.vibration_accel);
 
         // Barometer: airflow over the rocket lowers the pressure it sees, so it reads high when
@@ -154,6 +161,9 @@ private:
         if (time >= outage_until && chance(rng) < cfg.gps_outage_rate / cfg.gps_rate)
             outage_until = time + 1 + 2 * chance(rng);  // lost lock for 1-3 s
         if (time < outage_until || chance(rng) < cfg.gps_dropout) return;
+        // The antenna looks out of the nose. Tipped too far from the sky it loses lock, and takes a moment to get it back
+        if (rotate(s.attitude, {1, 0, 0}).z < std::cos(cfg.gps_max_tilt_deg * DEG)) blind_until = time + cfg.gps_relock_time;
+        if (time < blind_until) return;
 
         double age = cfg.gps_latency + cfg.gps_latency_jitter * (2 * chance(rng) - 1);
         Vec3 then = history.front().velocity;
@@ -186,4 +196,5 @@ private:
     std::deque<Past> history;
     double next_fix = 0;
     double outage_until = 0;
+    double blind_until = 0;
 };

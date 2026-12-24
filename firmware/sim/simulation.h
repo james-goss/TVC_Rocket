@@ -35,6 +35,7 @@ struct FlightResult {
     int legs_latched_at_touchdown = 0;  // how many were locked out when the rocket first touched down
     bool plunger_failed = false;   // a plunger hole or pin gave way (the leg folds)
     double peak_plunger_load = 0;  // N, worst of the four
+    double body_hit_speed = 0;     // m/s, hardest the nozzle, aft rim, cheeks or nose hit the ground
     double gimbal_stop_time = 0;   // seconds the gimbal sat on its hard stop
 
     // Ascent attitude (tilt = angle of the nose from vertical, true state)
@@ -46,6 +47,8 @@ struct FlightResult {
     double boost_sat_time = 0;        // seconds the steering asked for 8 deg or more during Boost
     double coast_peak_tilt_deg = 0;   // worst tilt between burnout and apogee
     double apogee_tilt_deg = 0;       // tilt when the rocket starts to fall
+    double climb_worst_tilt_deg = 0;    // worst tilt from liftoff to the top
+    double descent_worst_tilt_deg = 0;  // worst tilt from the top to touchdown
 };
 
 // Fly the rocket once.

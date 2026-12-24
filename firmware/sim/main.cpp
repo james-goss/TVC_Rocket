@@ -16,7 +16,8 @@
 
 // Good landing: it came down, nothing broke, and it's still standing at the end
 static bool goodLanding(const FlightResult& r, const Config& cfg) {
-    return r.touched_down && r.hardest_impact < cfg.max_touchdown_speed && !r.tipped_over && !r.plunger_failed;
+    return r.touched_down && r.hardest_impact < cfg.max_touchdown_speed && !r.tipped_over && !r.plunger_failed &&
+           r.body_hit_speed < 1.0;  // a scrape is fine, landing on the nozzle or claws is not
 }
 
 // The CAD rocket's mass, CG and inertia with the motors and legs as asked
@@ -87,7 +88,8 @@ static void printResult(const FlightResult& r, const Config& cfg) {
     if (goodLanding(r, cfg)) std::printf("\nGOOD LANDING\n");
     else if (r.plunger_failed) std::printf("\nCRASH (a leg plunger sheared)\n");
     else if (r.hardest_impact >= cfg.max_touchdown_speed) std::printf("\nCRASH (hit too hard for the legs)\n");
-    else std::printf("\nCRASH (tipped over)\n");
+    else if (r.tipped_over) std::printf("\nCRASH (tipped over)\n");
+    else std::printf("\nCRASH (the body hit the ground)\n");
 }
 
 // Make a slightly different rocket and a different day for one Monte Carlo run
@@ -138,6 +140,15 @@ static Config randomize(const Config& nominal, std::mt19937& rng) {
     return c;
 }
 
+// Some motors burn a bit longer or shorter for the same impulse. Drawn from the flight's own seed, so adding this
+// didn't reshuffle every other random number.
+static void randomizeBurnTimes(Config& c, const Config& nominal, unsigned seed) {
+    std::mt19937 rng(seed * 7919u);
+    std::normal_distribution<double> gauss(0.0, 1.0);
+    c.ascent_burn_time_scale = std::max(0.5, 1 + nominal.mc_burn_time_percent / 100 * gauss(rng));
+    c.landing_burn_time_scale = std::max(0.5, 1 + nominal.mc_burn_time_percent / 100 * gauss(rng));
+}
+
 // Show what a random flight changed compared to rocket.cfg
 static void printConditions(const Config& c, const Config& nominal, unsigned seed) {
     std::printf("Random flight, seed %u:\n", seed);
@@ -169,16 +180,17 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
            "apogee,fire_altitude,fire_speed,fire_tilt,touchdown_speed,sideways_speed,tilt_deg,burn_left,"
            "hardest_impact,hop_height,tipped_over,landing_x,landing_y,"
            "legs_latched,plunger_failed,peak_plunger_load,foot_crush_mm,gimbal_stop_s,"
-           "burnout_tilt,burnout_rate,boost_peak_tilt,boost_mean_tilt,boost_sat_s,coast_peak_tilt,apogee_tilt\n";
+           "burnout_tilt,burnout_rate,boost_peak_tilt,boost_mean_tilt,boost_sat_s,coast_peak_tilt,apogee_tilt,climb_worst_tilt,descent_worst_tilt,body_hit_speed\n";
 
     std::mt19937 rng(12345);
     std::vector<double> touchdown_speeds, apogees, drifts;
-    int good = 0, tipped = 0, hard = 0, sheared = 0, legs_short = 0, no_touchdown = 0;
+    int good = 0, tipped = 0, hard = 0, sheared = 0, body_hit = 0, legs_short = 0, no_touchdown = 0;
     auto started = std::chrono::steady_clock::now();
 
     for (int run = 0; run < runs; run++) {
         Config truth = randomize(nominal, rng);
         if (run < first || run >= last) continue;
+        randomizeBurnTimes(truth, nominal, run + 1);
         FlightResult r = runFlight(truth, nominal, vehicle, curve, run + 1, "");
 
         bool ok = goodLanding(r, nominal);
@@ -186,7 +198,8 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
         else if (!r.touched_down) no_touchdown++;
         else if (r.plunger_failed) sheared++;
         else if (r.hardest_impact >= nominal.max_touchdown_speed) hard++;
-        else tipped++;
+        else if (r.tipped_over) tipped++;
+        else body_hit++;
         if (r.touched_down && r.legs_latched_at_touchdown < 4) legs_short++;
         apogees.push_back(r.apogee);
         if (r.touched_down) {
@@ -203,15 +216,16 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
             << r.legs_latched_at_touchdown << "," << r.plunger_failed << "," << r.peak_plunger_load << ","
             << r.foot_crush_used * 1e3 << "," << r.gimbal_stop_time << ","
             << r.burnout_tilt_deg << "," << r.burnout_rate_dps << "," << r.boost_peak_tilt_deg << "," << r.boost_mean_tilt_deg << ","
-            << r.boost_sat_time << "," << r.coast_peak_tilt_deg << "," << r.apogee_tilt_deg << "\n";
+            << r.boost_sat_time << "," << r.coast_peak_tilt_deg << "," << r.apogee_tilt_deg << ","
+            << r.climb_worst_tilt_deg << "," << r.descent_worst_tilt_deg << "," << r.body_hit_speed << "\n";
     }
     double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
 
     int flown = std::min(last, runs) - first;
     std::printf("Monte Carlo: %d runs (%.1f s, %.0f ms a run)\n", flown, seconds, 1e3 * seconds / std::max(flown, 1));
     std::printf("Good landings:     %d (%.1f%%)\n", good, 100.0 * good / std::max(flown, 1));
-    std::printf("Failures:          %d tipped over, %d hit too hard, %d plunger sheared, %d never touched down\n",
-                tipped, hard, sheared, no_touchdown);
+    std::printf("Failures:          %d tipped over, %d hit too hard, %d plunger sheared, %d landed on the body, %d never touched down\n",
+                tipped, hard, sheared, body_hit, no_touchdown);
     std::printf("Legs short:        %d runs touched down with fewer than 4 legs locked out\n", legs_short);
     std::printf("Apogee:            %.1f to %.1f m (median %.1f)\n",
                 percentile(apogees, 0), percentile(apogees, 100), percentile(apogees, 50));
@@ -275,6 +289,7 @@ int main(int argc, char* argv[]) {
         std::mt19937 rng(12345);
         Config truth = cfg;
         for (int run = 0; run <= std::max(number, 0); run++) truth = randomize(cfg, rng);
+        randomizeBurnTimes(truth, cfg, number + 1);
         printConditions(truth, cfg, number + 1);
         FlightResult r = runFlight(truth, cfg, vehicle, curve, number + 1, "flight.csv");
         printResult(r, cfg);
@@ -283,6 +298,7 @@ int main(int argc, char* argv[]) {
         unsigned seed = number >= 0 ? number : std::random_device{}();
         std::mt19937 rng(seed);
         Config truth = randomize(cfg, rng);
+        randomizeBurnTimes(truth, cfg, seed);
         printConditions(truth, cfg, seed);
         FlightResult r = runFlight(truth, cfg, vehicle, curve, seed, "flight.csv");
         printResult(r, cfg);

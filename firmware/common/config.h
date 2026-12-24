@@ -17,15 +17,17 @@ struct Config {
 
     // Aerodynamics
     double cd_nose_first, cd_tail_first, cn_alpha, cd_crossflow, cp_nose_first, cp_tail_first;
-    double cd_leg, cd_foot;
+    double cd_leg, cd_foot, stowed_leg_drag;
     // Strip aerodynamics (aero_model = 1): slender-body nose lift + Allen-Perkins crossflow on the body, see tools/aero_strip.py
-    double aero_model, aero_eta, aero_body_start, aero_low_radius, aero_nose_base, aero_tail_potential, aero_strips;
+    double aero_model, aero_eta, aero_body_start, aero_low_radius, aero_nose_base, aero_tail_potential, aero_aft_face, aero_strips;
     double aero_finA_area, aero_finA_x, aero_finA_cross, aero_finB_area, aero_finB_x, aero_finB_cross;
 
     // Motors: the landing motor sits above the ascent motor and kicks it out when it lights
     std::string motor_file;
     double motor_position, motor_length, motor_gap, eject_speed;
+    bool burn_through;
     double ascent_ignition_delay, landing_ignition_delay, ascent_thrust_scale, landing_thrust_scale;
+    double ascent_burn_time_scale = 1, landing_burn_time_scale = 1;  // set by the Monte Carlo, not in rocket.cfg
     bool landing_motor;
     double thrust_roughness, roll_torque;
 
@@ -57,10 +59,10 @@ struct Config {
 
     // Sensors
     double gyro_noise_deg, gyro_bias_deg, gyro_scale_error, vibration_gyro_deg;
-    double accel_noise, accel_bias, vibration_accel, imu_misalignment_deg;
+    double accel_noise, accel_bias, vibration_accel, imu_misalignment_deg, imu_position;
     double baro_noise, baro_lag, baro_airspeed_error;
     double gps_rate, gps_latency, gps_latency_jitter, gps_velocity_noise;
-    double gps_dropout, gps_outage_rate, gps_multipath_height, gps_glitch;
+    double gps_dropout, gps_outage_rate, gps_multipath_height, gps_glitch, gps_max_tilt_deg, gps_relock_time;
 
     // Flight computer
     bool tvc_enabled;
@@ -82,7 +84,7 @@ struct Config {
     double physics_dt, max_time;
 
     // Monte Carlo spreads
-    double mc_dry_mass_percent, mc_dry_cg, mc_thrust_percent, mc_ignition_delay, mc_misalignment_deg;
+    double mc_dry_mass_percent, mc_dry_cg, mc_thrust_percent, mc_burn_time_percent, mc_ignition_delay, mc_misalignment_deg;
     double mc_launch_tilt_deg, mc_max_wind, mc_blocker_effect, mc_baro_airspeed, mc_max_slope_deg;
     double mc_backlash_spread, mc_servo_offset_deg, mc_leg_spring_percent, mc_foot_crush_percent, mc_plunger_limit_percent;
 };

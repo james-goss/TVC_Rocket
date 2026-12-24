@@ -183,40 +183,24 @@ static void groundForces(const Config& cfg, const StepInputs& in, const RigidBod
     const BodyProps& b = in.body;
     const Ground& ground = *in.ground;
 
-    // How easily a point on the rocket moves when pushed in a (world) direction, counting the
-    // rocket turning about its CG. Used to keep the ground forces from overshooting in one time step.
-    auto give = [&](const Vec3& arm, Vec3 direction) {
-        Vec3 turn = cross(arm, rotateBack(s.attitude, direction));
-        return 1 / b.mass + dot(turn, b.inverse_inertia * turn);
-    };
-
     // One contact: push is the springy force along the normal, before damping
-    auto apply = [&](const Vec3& arm, const Vec3& out, double push_in, double stiffness, double depth, int foot, bool crushing) {
+    auto apply = [&](const Vec3& arm, const Vec3& out, double push_in, int foot, bool crushing) {
         Vec3 v = s.velocity + rotate(s.attitude, cross(s.angular_velocity, arm));
         double sinking = dot(v, out);  // negative while going in
 
-        // Pick the damping that gives the bounciness asked for, even if a single point takes the
-        // whole rocket. With several points touching it's deader still, which suits grass.
-        double loss = -std::log(std::clamp(cfg.bounciness, 0.001, 0.999));
-        double damping_ratio = loss / std::sqrt(PI * PI + loss * loss);
-        double damping = 2 * damping_ratio * std::sqrt(stiffness * b.mass);
+        // Hunt-Crossley damping: it grows with the squeeze, so the force starts from zero at first touch, and there is
+        // no time step in it (the old damper was capped by the step size, so the leg loads changed with physics_dt).
+        // 1.5 (1 - bounciness) per m/s gives the bounciness asked for at the 1-2 m/s of a normal landing.
+        double damping = crushing ? 0.0 : 1.5 * (1 - cfg.bounciness);
+        double push = std::max(push_in * (1 - damping * sinking), 0.0);
 
-        // The damper stops this point sinking in, but can't fling it back out, so it's capped at the
-        // force that would just stop the point within one time step (keeps hard crashes stable)
-        double most = 0.2 * std::fabs(sinking) / (give(arm, out) * cfg.physics_dt);
-        double damper = crushing ? 0.0 : std::clamp(damping * sinking, -most, most);
-        double push = std::max(push_in - damper, 0.0);
-        (void)depth;
-
-        // Friction fights sliding. It can stop a sliding foot but never push it backwards, so it's
-        // capped at the force that would just stop this point within one time step.
+        // Friction fights sliding. It fades out below about 5 cm/s, so it can't push a resting foot back and forth.
         Vec3 f = out * push;
         Vec3 sliding = v - out * sinking;
         double slide = length(sliding);
         if (slide > 1e-6) {
             Vec3 direction = sliding / slide;
-            double stopping_force = 0.2 * slide / (give(arm, direction) * cfg.physics_dt);
-            double friction = std::min(cfg.ground_friction * push, stopping_force);
+            double friction = cfg.ground_friction * push * std::tanh(slide / 0.05);
             f = f - direction * friction;
         }
         force_world += f;
@@ -231,7 +215,7 @@ static void groundForces(const Config& cfg, const StepInputs& in, const RigidBod
             foot_out->point[i] = in.foot_centre[i];
             foot_out->compression[i] = f.compression;
         }
-        apply(f.arm, f.out, f.force, f.stiffness, f.compression, i, f.crushing);
+        apply(f.arm, f.out, f.force, i, f.crushing);
         if (foot_out) foot_out->point[i] = f.arm + b.cg;
     }
 
@@ -243,7 +227,7 @@ static void groundForces(const Config& cfg, const StepInputs& in, const RigidBod
         if (below <= 0) continue;
         Vec3 out = ground.normal(point.x, point.y);
         double k = ground.stiffness(point.x, point.y);
-        apply(arm, out, k * below * out.z, k, below * out.z, -1, false);
+        apply(arm, out, k * below * out.z, -1, false);
     }
 }
 
@@ -333,6 +317,16 @@ static Derivative derivative(const Config& cfg, const StepInputs& in, const Rigi
             double fy = -(kf + kc) * vny, fz = -(kf + kc) * vnz;
             F_side += Vec3{0, fy, fz};
             M_side += Vec3{0, -fz * px, fy * px};
+        }
+        // Falling tail first, the blunt aft end leads and deflects the air like a nose does (slender-body theory), which
+        // tries to swing the rocket round. Theory only holds to about 20 deg, so the push stops growing there.
+        if (tail_first && cfg.aero_aft_face > 0) {
+            double px = cfg.aero_body_start - b.cg.x;
+            double vny = air_velocity.y + w.z * px, vnz = air_velocity.z - w.y * px;
+            double limit = std::min(1.0, 0.36 * std::fabs(air_velocity.x) / std::max(1e-6, std::hypot(vny, vnz)));
+            double k = rho_air * air_velocity.x * PI * cfg.body_diameter * cfg.body_diameter / 4 * cfg.aero_aft_face * limit;
+            F_side += Vec3{0, k * vny, k * vnz};
+            M_side += Vec3{0, -k * vnz * px, k * vny * px};
         }
         force += F_side;
         torque += M_side;

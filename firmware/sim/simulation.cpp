@@ -46,6 +46,8 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
 
     Motor ascent{&curve, truth.ascent_thrust_scale};
     Motor landing{&curve, truth.landing_thrust_scale};
+    ascent.time_scale = truth.ascent_burn_time_scale;
+    landing.time_scale = truth.landing_burn_time_scale;
     double exhaust_speed = curve.totalImpulse() / curve.propellantMass();  // thrust / exhaust_speed = kg/s burned
 
     // The spent ascent motor, once the landing motor has kicked it out
@@ -185,11 +187,13 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             flutter.update(truth.thrust_roughness, steps_per_control * dt, rng);
             bool burning = ascent_now + landing_now > 1.0;
             double airspeed = length(state.velocity - wind.velocity(state.position.z));
-            next_cmd = computer.update(sensors.read(t, state, acceleration, burning, airspeed));
+            next_cmd = computer.update(sensors.read(t, state, acceleration, angular_acceleration, mp.cg.x, burning, airspeed));
             next_cmd_at = t + truth.control_delay;
 
             if (next_cmd.fire_ascent) ascent.ignition_time = t + truth.ascent_ignition_delay;
-            if (next_cmd.fire_landing) {
+            // An F15-0 has no delay grain: it burns through forward at burnout, straight at the landing motor
+            if (truth.burn_through && truth.landing_motor && landing.ignition_time < 0 && ascent.burntOut(t)) landing.ignition_time = t;
+            if (next_cmd.fire_landing && landing.ignition_time < 0) {
                 landing.ignition_time = t + truth.landing_ignition_delay;
                 result.landing_fire_time = t;
                 result.landing_fire_altitude = state.position.z - start_cg;
@@ -256,10 +260,12 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         for (int i = 0; i < 4; i++) {
             in.foot_centre[i] = mech.footCentre(i);
             in.leg_dir[i] = normalize(in.foot_centre[i] - vehicle.legs.leg[i].hinge_origin);
-            if (mech.leg[i].released) {  // drag on the leg tubes and feet once they are out in the air
+            // Drag on the leg tubes and feet. Folded they lie against the body, so they may see less of the wind
+            double exposed = mech.leg[i].released ? 1.0 : truth.stowed_leg_drag;
+            if (exposed > 0) {
                 Vec3 tq;
-                in.leg_force += mech.legAeroForce(i, in.body.cg, motion.air, state.angular_velocity, rho, tq);
-                in.leg_torque += tq;
+                in.leg_force += mech.legAeroForce(i, in.body.cg, motion.air, state.angular_velocity, rho, tq) * exposed;
+                in.leg_torque += tq * exposed;
             }
         }
 
@@ -275,6 +281,11 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         acceleration = (state.velocity - old_velocity) / dt;
         angular_acceleration = (state.angular_velocity - old_rate) / dt;
         if (mech.tvc_at_stop) result.gimbal_stop_time += dt;
+
+        if (!result.touched_down) {
+            double& worst = falling ? result.descent_worst_tilt_deg : result.climb_worst_tilt_deg;
+            worst = std::max(worst, tiltDegrees(state.attitude));
+        }
 
         // Ascent attitude bookkeeping (log only, nothing here feeds back)
         if (!falling) {
@@ -305,6 +316,14 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         crushFeet(truth, ground, in, state, crush);
         double lowest = lowestPoint(truth, ground, in, state);
         bool was_touching = touching;
+        if (lowest <= 0)  // did anything but a foot hit the ground, and how hard?
+            for (const Vec3& p : body_points) {
+                Vec3 arm = p - in.body.cg;
+                Vec3 w = state.position + rotate(state.attitude, arm);
+                if (w.z >= ground.height(w.x, w.y)) continue;
+                double down = -(state.velocity + rotate(state.attitude, cross(state.angular_velocity, arm))).z;
+                result.body_hit_speed = std::max(result.body_hit_speed, down);
+            }
         touching = lowest <= 0;
 
         // A new hit on the ground (the first touchdown, or coming back down after a bounce)
@@ -323,7 +342,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
                 for (int i = 0; i < 4; i++) result.legs_latched_at_touchdown += mech.leg[i].latched;
 
                 // Keep going so we see the bounce, until it settles and the motor is done
-                double burnout = landing.ignition_time >= 0 ? landing.ignition_time + curve.burnTime() : t;
+                double burnout = landing.ignition_time >= 0 ? landing.ignition_time + landing.time_scale * curve.burnTime() : t;
                 result.landing_burn_left = std::max(0.0, burnout - t);
                 end_time = std::min(truth.max_time, std::max(t + 3.0, burnout + 1.5));
             }

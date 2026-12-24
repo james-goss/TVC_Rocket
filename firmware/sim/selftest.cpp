@@ -20,7 +20,7 @@ static double run(Mechanism& m, double t0, double seconds, const ServoTargets& t
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Check 1: mass properties and foot positions against the CAD numbers
+// Check 1: mass properties and foot positions against the CAD numbers (Fusion v17, the self_check table in vehicle.json)
 // ---------------------------------------------------------------------------------------------------------------
 static void testMass(const Config& cfg, const VehicleData& v) {
     std::printf("Mass properties and geometry (CAD, neutral pose, both motors loaded, legs stowed)\n");
@@ -33,10 +33,10 @@ static void testMass(const Config& cfg, const VehicleData& v) {
     std::printf("  mass %.5f kg, CG x %.5f m (y %.1f z %.1f mm), I_roll %.6f, I_pitch %.6f kg m^2\n", p.mass, p.cg.x,
                 p.cg.y * 1e3, p.cg.z * 1e3, p.inertia.m[0][0], I_pitch);
     auto within = [](double a, double b, double tol) { return std::fabs(a - b) <= tol * std::fabs(b); };
-    check(within(p.mass, 0.94029, 0.005), "mass within 0.5% of the CAD table (0.94029 kg)");
-    check(within(p.cg.x, 0.22662, 0.005), "CG within 0.5% of the CAD table (0.22662 m)");
-    check(within(p.inertia.m[0][0], 0.00097825, 0.005), "roll inertia within 0.5% of the CAD table (0.00097825)");
-    check(within(I_pitch, 0.020178, 0.005), "pitch inertia within 0.5% of the CAD table (0.020178)");
+    check(within(p.mass, 0.94668, 0.005), "mass within 0.5% of the CAD table (0.94668 kg)");
+    check(within(p.cg.x, 0.22586, 0.005), "CG within 0.5% of the CAD table (0.22586 m)");
+    check(within(p.inertia.m[0][0], 0.0010309, 0.005), "roll inertia within 0.5% of the CAD table (0.0010309)");
+    check(within(I_pitch, 0.020290, 0.005), "pitch inertia within 0.5% of the CAD table (0.020290)");
 
     // Feet: stowed and deployed
     double worst_stowed = 0;

@@ -174,6 +174,8 @@ def main():
     # Make tvc_sim fly the way RocketPy does: no TVC, one motor, no wind, no igniter delay,
     # same drag going up and down, and none of the hardware messiness RocketPy doesn't model
     same_as_rocketpy = {
+        # the plain rocket RocketPy gets: the dry_* numbers and one CP, not the CAD parts, legs and strip aero
+        "vehicle_model": 0, "aero_model": 0, "stowed_leg_drag": 0,
         "tvc_enabled": 0, "landing_motor": 0, "wind_speed": 0, "gust_strength": 0,
         "ascent_ignition_delay": 0, "launch_time": 2, "cd_tail_first": cfg["cd_nose_first"],
         "cd_crossflow": 0, "thrust_roughness": 0, "roll_torque": 0,
