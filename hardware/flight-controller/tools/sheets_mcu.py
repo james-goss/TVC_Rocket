@@ -7,7 +7,8 @@ def computer():
     s.notes(['Every supply pin has its own 100 nF capacitor right beside it. C16 and C17 (2.2 uF) serve the processor core.',
              'No crystal: the chip has its own clock, trimmed over USB when plugged in.',
              'The two igniter pins sit on different ports (PC3 and PA1), so one bad write cannot turn both on.',
-             'Load software over USB (hold BOOT while plugging in) or through the J2 pads with a TC2030 cable.'], at=(203.2, 205.74))
+             'Load software over USB (hold BOOT while plugging in) or through the J2 pads with a TC2030 cable.',
+             'The GPS is on PA0 and PB8 because the chip\'s USB loader also listens on PA3, and GPS chatter there could stop it.'], at=(203.2, 205.74))
     s.box(15.24, 20.32, 403.86, 190.5, 'Processor, its capacitors, programming pads and BOOT button')
     X, Y = 170.18, 60.96
     s.part('U2', (X, Y), refpos=(X, Y - 3.81), valpos=(X, Y - 1.27), justify='left')
@@ -31,20 +32,20 @@ def computer():
         x, y = s.P('U2', n); s.wire((x, y), (x, y + 2.54)); s.vpart(c, x, y + 2.54); s.gnd((x, y + 10.16))
     # ---- signals to other sheets ----
     xl, xr = X - 27.94, X + 41 * 2.54 + 20.32
-    left = [('USB_DP', 45, 'bidirectional'), ('USB_DM', 44, 'bidirectional'), ('VBAT_SENSE', 8, 'input'), ('ARMED_SENSE', 9, 'input'),
+    left = [('USB_DP', 45, 'bidirectional'), ('USB_DM', 44, 'bidirectional'), ('USB_SENSE', 42, 'input'), ('VBAT_SENSE', 8, 'input'), ('ARMED_SENSE', 9, 'input'),
             ('IGN_SENSE', 10, 'input'), ('IGN_HIGH', 11, 'output'), ('IGN_LOW', 15, 'output')]
     for net, n, sh in left:
         p = s.P('U2', n); s.wire((xl, p[1]), p); s.hl(net, (xl, p[1]), sh)
     o, i = 'output', 'input'
     right = [('IMU_CS_ACCEL', 20, o), ('IMU_CS_GYRO', 24, o), ('IMU_SCK', 21, o), ('IMU_MOSI', 23, o), ('IMU_MISO', 22, i), ('IMU_INT_ACCEL', 25, i), ('IMU_INT_GYRO', 26, i),
-             ('BARO_CS', 33, o), ('BARO_SCK', 34, o), ('BARO_MOSI', 36, o), ('BARO_MISO', 35, i), ('GPS_RX', 16, o), ('GPS_TX', 17, i),
+             ('BARO_CS', 33, o), ('BARO_SCK', 34, o), ('BARO_MOSI', 36, o), ('BARO_MISO', 35, i), ('GPS_RX', 14, o), ('GPS_TX', 61, i),
              ('LOG_CS', 54, o), ('LOG_SCK', 51, o), ('LOG_MOSI', 53, o), ('LOG_MISO', 52, i),
              ('SERVO_1', 37, o), ('SERVO_2', 38, o), ('SERVO_3', 39, o), ('SERVO_4', 40, o)]
     for net, n, sh in right:
         p = s.P('U2', n); s.wire(p, (xr, p[1])); s.hl(net, (xr, p[1]), sh, side='right')
     for t, k in (('Motion sensor', 5), ('Height sensor', 12.5), ('GPS', 17.5), ('Flight log', 22.5), ('Servos', 28.5)):
         s.text(t, (xr + 30.48, Y + k * 2.54), 1.524, bold=True, justify='left')
-    for n in (2, 3, 4, 5, 6, 14, 27, 28, 29, 42, 43, 50, 56, 58, 59, 61): s.nc(s.P('U2', n))
+    for n in (2, 3, 4, 5, 6, 16, 17, 28, 29, 43, 50, 56, 57, 58, 59): s.nc(s.P('U2', n))
     # ---- programming pads, wired straight across ----
     sw = s.P('U2', 46)
     s.part('J2', (40.64, sw[1] - 5.08), refpos=(25.4, sw[1] - 1.27), valpos=(25.4, sw[1] + 1.27), justify='left')
@@ -61,13 +62,13 @@ def computer():
     s.wire((114.3, bt[1]), bt)
     s.vpart('R5', 134.62, bt[1]); s.gnd((134.62, bt[1] + 7.62))
     # ---- light and buzzer, labels across to their own box ----
-    for net, n in (('LED', 57), ('BUZZER', 41)):
+    for net, n in (('LED', 27), ('BUZZER', 41)):
         p = s.P('U2', n); s.wire((p[0] - 12.7, p[1]), p); s.lbl(net, (p[0] - 12.7, p[1]))
     s.box(15.24, 198.12, 193.04, 248.92, 'Status light and buzzer')
     y = 220.98
     s.lbl('LED', (27.94, y)); s.wire((27.94, y), (38.1, y))
     s.hpart('R6', 38.1, y, refpos=(41.91, y - 5.08), valpos=(41.91, y - 2.54))
-    s.part('D3', (55.88, y), rot=180, refpos=(55.88, y - 5.08), valpos=(55.88, y - 2.54))
+    s.part('D2', (55.88, y), rot=180, refpos=(55.88, y - 5.08), valpos=(55.88, y - 2.54))
     s.wire((45.72, y), (52.07, y)); s.wire((59.69, y), (66.04, y), (66.04, y + 5.08)); s.gnd((66.04, y + 5.08))
     s.lbl('BUZZER', (86.36, y + 10.16))
     s.part('Q1', (114.3, y + 10.16), refpos=(120.65, y + 8.89), valpos=(120.65, y + 11.43), justify='left')
@@ -78,7 +79,7 @@ def computer():
     yt = bp[1]
     s.wire(d1, (d1[0], bm[1]), bm); s.wire((d1[0], yt), bp)
     s.nc(s.P('BZ1', 1))
-    s.part('D4', (d1[0], yt + 3.81), rot=270, refpos=(d1[0] - 3.81, yt + 2.54), valpos=(d1[0] - 3.81, yt + 5.08), justify='right')
+    s.part('D1', (d1[0], yt + 3.81), rot=270, refpos=(d1[0] - 3.81, yt + 2.54), valpos=(d1[0] - 3.81, yt + 5.08), justify='right')
     s.rail('+3V3', (d1[0], yt))
     s.finish()
     return s

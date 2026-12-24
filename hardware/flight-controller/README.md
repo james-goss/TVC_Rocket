@@ -16,12 +16,12 @@ A small flight computer for the landing model rocket. It reads the sensors, move
 | Sheet | What is on it |
 |---|---|
 | `flight-controller` | Block diagram. Every signal between blocks is a wire |
-| `usb` | USB-C plug and static protection |
-| `power` | Battery plug, voltage reading, 3.3 V supply |
+| `usb` | USB-C socket (works both ways up), static protection, cable-plugged-in reading |
+| `power` | Battery plug, backwards-battery block, voltage reading, battery to 5 V, power chooser, 5 V to 3.3 V |
 | `igniter` | Arming switch, two transistors in series, readings for armed and igniter connected |
 | `computer` | Processor, its capacitors, programming pads, BOOT button, light, buzzer |
 | `sensors` | Motion, height, GPS and flight log memory |
-| `servos` | Four servo plugs on battery power |
+| `servos` | 5 V signal buffer and four servo plugs on battery power |
 
 Every part, footprint and LCSC number is in `tools/parts.py`.
 
@@ -32,19 +32,32 @@ Every part, footprint and LCSC number is in `tools/parts.py`.
 | Motion sensor, SPI1 | PA5 clock, PA6 in, PA7 out, PA4 accel select, PC4 gyro select, PC5 accel ready, PB0 gyro ready |
 | Height sensor, SPI2 | PB13 clock, PB14 in, PB15 out, PB12 select |
 | Flight log, SPI3 | PC10 clock, PC11 in, PC12 out, PD2 select |
-| GPS, USART2 | PA2 to GPS, PA3 from GPS |
+| GPS, UART4 | PA0 to GPS, PB8 from GPS |
 | Servos 1 to 4, TIM3 | PC6, PC7, PC8, PC9 |
 | Igniter | PC3 high side, PA1 low side (two ports, so one bad write cannot turn on both) |
 | Readings | PC0 battery, PC1 armed, PC2 igniter, all through 22k and 10k |
-| USB, light, buzzer | PA11 and PA12, PB5, PA8 |
+| USB, light, buzzer | PA11 and PA12, PA9 cable plugged in, PB1, PA8 |
 | Programming | PA13, PA14, PB3 |
+
+The GPS and the light stay off PA2, PA3 and PB5 on purpose. The chip's built-in USB loader also listens on those pins ([ST AN2606](https://www.st.com/resource/en/application_note/cd00167594-stm32-microcontroller-system-memory-boot-mode-stmicroelectronics.pdf)), and GPS messages there could stop software loading.
+
+## Power path
+
+- Battery, Q5, then VBAT. VBAT feeds the servos and the igniter. Q5 stays off if the battery is wired backwards.
+- VBAT, U1, then 5V_BATTERY (4.88 V).
+- 5V_BATTERY and USB_5V go into U8 (TPS2121). It picks one, never joins them, and lets no current flow back into either.
+- U8 makes the +5V rail. That feeds U9 (3.3 V for the computer and sensors) and U10 (servo signals).
+- U10 is there because KST asks for a servo signal of at least 3.3 V, which is all the computer gives.
+- USB alone runs the computer and sensors. It cannot reach the servos or the igniter.
 
 ## Igniter path
 
-Battery, SW1 pin 1 to 3, R17 (1 ohm, limits the current to about 4 A), Q2, J7, the igniter, J7, Q4, ground. The switch never breaks the current, the transistors do. R23 (100k from 3.3 V) sends about 25 uA through the igniter so the computer can tell it is connected before arming.
+VBAT, SW1 pin 1 to 3, R17 (1 ohm, limits the current to about 4 A), Q2, J7, the igniter, J7, Q4, ground. The switch never breaks the current, the transistors do. R23 (100k from 3.3 V) sends about 25 uA through the igniter so the computer can tell it is connected before arming.
 
 ## Still to do
 
+- Software: refuse to arm or launch while PA9 reads high (USB cable plugged in), and send no servo pulses while there is no battery.
+- Layout: give U9 a good patch of ground copper, since it turns about 0.2 to 0.5 W into heat.
 - Board layout, then 3D models for the GPS, height sensor, arming switch, screw terminal and buzzer.
 - Have someone who knows electronics check the schematic before ordering.
 - On the first board, check the battery plug's plus and minus with a meter before plugging in a battery.

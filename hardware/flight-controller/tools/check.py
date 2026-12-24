@@ -7,7 +7,7 @@ H = os.path.dirname(os.path.abspath(__file__)); K = '/Applications/KiCad/KiCad.a
 bad = 0
 norm = lambda s: re.sub(r'[~{}_ ]', '', s).upper()
 for mine, lib, theirs in (('STM32H562RGT6', 'MCU_ST_STM32H5', 'STM32H562RGTx'), ('BMI088', 'Sensor_Motion', 'BMI088'), ('SAM-M10Q', 'RF_GPS', 'SAM-M8Q'),
-                          ('TPS62933', 'Regulator_Switching', 'TPS62933'), ('W25Q128JVS', 'Memory_Flash', 'W25Q128JVS')):
+                          ('TPS62933', 'Regulator_Switching', 'TPS62933'), ('AP2112K-3.3', 'Regulator_Linear', 'AP2112K-3.3'), ('W25Q128JVS', 'Memory_Flash', 'W25Q128JVS')):
     a = {p['num']: p['name'] for p in load(H + '/../FC.kicad_sym', 'FC', mine).pins}
     raw = open(K + lib + '.kicad_sym').read(); blk = find_block(raw, theirs)
     m = re.search(r'\(extends "([^"]+)"\)', blk)

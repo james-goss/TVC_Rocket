@@ -19,9 +19,9 @@ def build():
     R = lambda n, sh, off: (n, sh, 'right', off)
     xa, xb, xc, y0 = 30.48, 114.3, 213.36, 33.02
     us = block(sheets_io.usb(), 'USB', (xa, y0), (45.72, 25.4),
-               [R('USB_DP', B, 5.08), R('USB_DM', B, 8.89), R('USB_5V', O, 20.32)], 2, ['USB-C plug'])
+               [R('USB_DP', B, 5.08), R('USB_DM', B, 8.89), R('USB_SENSE', O, 12.7), R('USB_5V', O, 20.32)], 2, ['USB-C plug,', 'either way up'])
     pw = block(sheets.power(), 'Power', (xa, 71.12), (45.72, 25.4),
-               [R('USB_5V', I, 5.08), R('VBAT_SENSE', O, 17.78), L('VBAT', O, 12.7)], 3, ['Battery in', '3.3 V out'])
+               [R('USB_5V', I, 5.08), R('VBAT_SENSE', O, 17.78), L('VBAT', O, 12.7)], 3, ['Battery in', '5 V, 3.3 V out'])
     ig = block(sheets_io.igniter(), 'Landing motor igniter', (xa, 109.22), (45.72, 27.94),
                [R('ARMED_SENSE', O, 7.62), R('IGN_SENSE', O, 11.43), R('IGN_HIGH', I, 15.24), R('IGN_LOW', I, 19.05), L('VBAT', I, 13.97)], 4, ['Arming pin', 'Firing'])
     imu = ['IMU_CS_ACCEL', 'IMU_CS_GYRO', 'IMU_SCK', 'IMU_MOSI', 'IMU_MISO', 'IMU_INT_ACCEL', 'IMU_INT_GYRO']
@@ -34,14 +34,14 @@ def build():
         k += 2.54
     to_mcu = {'IMU_MISO', 'IMU_INT_ACCEL', 'IMU_INT_GYRO', 'BARO_MISO', 'GPS_TX', 'LOG_MISO'}
     cp = block(sheets_mcu.computer(), 'Computer', (xb, y0), (48.26, 116.84),
-               [L('USB_DP', B, 5.08), L('USB_DM', B, 8.89), L('VBAT_SENSE', I, 55.88), L('ARMED_SENSE', I, 83.82), L('IGN_SENSE', I, 87.63),
+               [L('USB_DP', B, 5.08), L('USB_DM', B, 8.89), L('USB_SENSE', I, 12.7), L('VBAT_SENSE', I, 55.88), L('ARMED_SENSE', I, 83.82), L('IGN_SENSE', I, 87.63),
                 L('IGN_HIGH', O, 91.44), L('IGN_LOW', O, 95.25)] + [R(n, I if n in to_mcu else O, v) for n, v in off.items()], 5, [])
     se = block(sheets_mcu.sensors(), 'Sensors and flight log', (xc, y0), (48.26, 81.28),
                [L(n, O if n in to_mcu else I, v) for n, v in off.items() if not n.startswith('SERVO')], 6, [])
     ys = off['SERVO_1']
     sv = block(sheets_io.servos(), 'Servos', (xc, y0 + ys - 5.08), (48.26, 27.94),
                [L(n, I, round(off[n] - ys + 5.08, 4)) for n in groups[4]] + [L('VBAT', I, 22.86)], 7, [])
-    for n in ('USB_DP', 'USB_DM'): r.wire(us[n], cp[n])
+    for n in ('USB_DP', 'USB_DM', 'USB_SENSE'): r.wire(us[n], cp[n])
     x = 86.36
     r.wire(us['USB_5V'], (x, us['USB_5V'][1]), (x, pw['USB_5V'][1]), pw['USB_5V'])
     r.wire(pw['VBAT_SENSE'], cp['VBAT_SENSE'])
@@ -54,6 +54,6 @@ def build():
     r.lbl('VBAT', (91.44, yb))
     r.notes(['Each block is its own sheet: double-click to open it. Every signal between blocks is a wire on this page.',
              'VBAT is battery power (up to 8.4 V). It feeds the servos and the igniter directly.',
-             '3.3 V and ground reach every sheet through their power symbols.'], at=(17.78, 166.37))
+             '5 V, 3.3 V and ground reach every sheet through their power symbols.'], at=(17.78, 166.37))
     r.finish()
     return r, out
