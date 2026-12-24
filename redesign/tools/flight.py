@@ -1,9 +1,9 @@
 import csv,math,json,bisect
 O='/private/tmp/claude-501/s/789459579476/scratchpad/'
-R0={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/a1c.csv'))}
+R0={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/h1.csv'))}
 def qm(a,b): w,x,y,z=a;W,X,Y,Z=b; return (w*W-x*X-y*Y-z*Z,w*X+x*W+y*Z-z*Y,w*Y-x*Z+y*W+z*X,w*Z+x*Y-y*X+z*W)
 def rot(q,v): return qm(qm(q,(0,*v)),(q[0],-q[1],-q[2],-q[3]))[1:]
-RW={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/a1w.csv'))}
+RW={int(float(x['run'])):{k:float(v) for k,v in x.items()} for x in csv.DictReader(open(O+'res/h1w.csv'))}
 s=math.sqrt(.5)
 QW=(s,-s,0,0)              # sim world (z up) -> page world (y up): -90 deg about x
 QB=(0,s,s,0)               # page rocket axes -> sim body: half turn about (1,1,0): x<->y, z->-z
@@ -22,9 +22,9 @@ def petal(q,v,w,i):       # same balance of light spring against the air as the 
         else: hi=c
     return lo
 out=[]
-for run,cf,name in((5251,'a1c','Light wind'),(5416,'a1c','Medium wind'),(5017,'a1c','Windy'),(4027,'a1w','Very windy'),(5317,'a1c','Rare: tips almost flat'),(5182,'a1c','Rare: lands too hard')):
+for run,cf,name in((6047,'h1','Light wind'),(6293,'h1','Medium wind'),(6315,'h1','Windy'),(6004,'h1w','Very windy'),(6100,'h1','Rare: tips right over'),(6270,'h1','Rare: lands too hard')):
     d=O+f'tr/s{run}/'; L=[{k:(v if k=='state' else float(v)) for k,v in r.items()} for r in csv.DictReader(open(d+'flight.csv'))]
-    T=[r['time'] for r in L]; c=(RW if cf=='a1w' else R0)[run]; mc=max(r['altitude'] for r in L)
+    T=[r['time'] for r in L]; c=(RW if cf=='h1w' else R0)[run]; mc=max(r['altitude'] for r in L)
     slope=[float(x) for x in open(d+'terrain.csv').read().split('\n')[1].split(',')][2:]
     lift=next(r['time'] for r in L if r['altitude']>.03); t0=lift-1; fr=[]; q0=None; t=t0; cg0=L[0]['cg']
     td=next((r['time'] for r in L if r['time']>lift+4 and r['altitude']<3 and max(r[f'foot{i}_n'] for i in(1,2,3,4))>1),None)

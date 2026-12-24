@@ -1,5 +1,5 @@
 import re
-s=open('index_v9_plain.html').read()
+s=open('index_v13_final.html').read()
 def R(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
 # rocket pieces go in their own group so a flight can move them
@@ -21,7 +21,7 @@ const field=add(FLY,new THREE.PlaneGeometry(1000,1000),new THREE.MeshLambertMate
 const pad=add(FLY,new THREE.CylinderGeometry(.45,.45,.012,48),M(0x6b6f73,1),0,.004,0);
 const rail=add(FLY,new THREE.CylinderGeometry(.006,.006,1.5,12),M(0x9aa0a5,1),.056,.75,.024);
 const label=t=>{const c=document.createElement('canvas');c.width=256;c.height=96;const g=c.getContext('2d');g.font='700 60px sans-serif';g.fillStyle='#22303a';g.textAlign='center';g.fillText(t,128,70);const p=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true}));p.scale.set(4.4,1.65,1);return p;};
-const POLE=[-12,-5];for(let i=0;i<6;i++){add(FLY,new THREE.CylinderGeometry(.07,.07,10,16),M(i%2?0xffffff:0xe2562b,1),POLE[0],i*10+5,POLE[1]);const q=label((i+1)*10+' m');q.position.set(POLE[0]-2.6,(i+1)*10,POLE[1]);FLY.add(q);}
+const POLE=[-12,-5];for(let i=0;i<7;i++){add(FLY,new THREE.CylinderGeometry(.07,.07,10,16),M(i%2?0xffffff:0xe2562b,1),POLE[0],i*10+5,POLE[1]);const q=label((i+1)*10+' m');q.position.set(POLE[0]-2.6,(i+1)*10,POLE[1]);FLY.add(q);}
 const flag=add(FLY,(()=>{const g=new THREE.ConeGeometry(.3,2,20,1,true);g.rotateZ(-PI/2);g.translate(1,0,0);return g;})(),M(0xe2562b,1),0,2.4,0);const flagP=add(FLY,new THREE.CylinderGeometry(.02,.02,2.5,10),M(0x777777,1),0,1.2,0);[flag,flagP].forEach(o=>{o.position.x=-1.6;o.position.z=-1.1;});
 const shade=add(FLY,new THREE.CircleGeometry(1,40),new THREE.MeshBasicMaterial({color:0x203018,transparent:true,opacity:.3,depthWrite:false}));
 const puffT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d'),r=g.createRadialGradient(32,32,2,32,32,31);r.addColorStop(0,'rgba(255,255,255,.75)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64);return new THREE.CanvasTexture(c);})();
@@ -48,7 +48,7 @@ function drawFly(){const W0=w.clientWidth,h=w.clientHeight;if(!W0)return;R.setSi
  const ax=g(7)*D,az=-g(8)*D;setGimbal(ax,az);
  const burnt=!!a[19],th1=g(9),since=ft-f.drop;
  claws.forEach(c=>c.rotation.z=(burnt?mix(24.8,4.5*Math.min(1,Math.abs(g(10))/55),ease(since/.8)):mix(20.6,24.8,ease((since+.12)/.12)))*D);
- legs.forEach((q,n)=>q.v.rotation.z=g(11+n)*D);noseG.position.y=0;
+ legs.forEach((q,n)=>q.v.rotation.z=g(11+n)*D);noseG.position.y=trayG.position.y=0;flagG.visible=false;screwG.children.forEach(o=>o.position.set(0,0,0));
  body.visible=true;ground.visible=spot.visible=false;
  // first motor
  const fl=1+.12*Math.sin(ft*91)+.08*Math.sin(ft*57);
@@ -67,7 +67,7 @@ function drawFly(){const W0=w.clientWidth,h=w.clientHeight;if(!W0)return;R.setSi
  flag.rotation.y=-g(27)*D;
  C.up.set(0,1,0);
  if(cam==='follow'){const cy=Y+.18;C.position.set(X+fdist*Math.sin(fph)*Math.sin(fth),Math.max(f.gh(X,Z)+.12,cy+fdist*Math.cos(fph)),Z+fdist*Math.sin(fph)*Math.cos(fth));C.lookAt(X,cy,Z);}
- else{const B=f.box,mx=(B[0]+B[1])/2,mz=(B[2]+B[3])/2,sp=Math.hypot(B[1]-B[0],B[3]-B[2])+14,d=wz*Math.max(76/(2*Math.tan(15*D)),sp/(2*Math.tan(15*D)*C.aspect));C.position.set(mx+d*Math.sin(wph)*Math.sin(wth),Math.max(1.6,31+d*Math.cos(wph)),mz+d*Math.sin(wph)*Math.cos(wth));C.lookAt(mx,31,mz);}
+ else{const B=f.box,mx=(B[0]+B[1])/2,mz=(B[2]+B[3])/2,sp=Math.hypot(B[1]-B[0],B[3]-B[2])+14,d=wz*Math.max(86/(2*Math.tan(15*D)),sp/(2*Math.tan(15*D)*C.aspect));C.position.set(mx+d*Math.sin(wph)*Math.sin(wth),Math.max(1.6,35+d*Math.cos(wph)),mz+d*Math.sin(wph)*Math.cos(wth));C.lookAt(mx,35,mz);}
  fog.near=cam==='follow'?60:300;fog.far=cam==='follow'?330:800;
  R.render(S,C);
  const done=ft>=f.land;$('hud1').textContent=phase(ft);$('hud2').innerHTML='<b>'+num(Math.max(0,ft>=f.land?0:g(23)),0)+' m</b> up &nbsp; <b>'+num(Math.abs(g(24)),1)+' m/s</b> '+(g(24)>.3?'down':g(24)<-.3?'up':'')+'<br><b>'+num(g(25),0)+'°</b> lean &nbsp; <b>'+num(g(26),0)+' m/s</b> wind'+(cam==='follow'?'':'<br>Rocket drawn bigger here');
@@ -108,7 +108,7 @@ s=s[:i]+'''<div id="uiF">
 R('<div id="wrap12">','<div class="btn tabs"><button id="mF" aria-pressed="true">Watch a flight</button><button id="mP" aria-pressed="false">Look at the parts</button></div>\n<div id="wrap12"><div id="hud"><div id="hud1"></div><div id="hud2"></div></div>')
 R("canvas{width","#wrap12{position:relative}#wrap12.sky{background:linear-gradient(#8fbfdd,#cfe3ee 70%)}#hud{position:absolute;left:12px;top:10px;pointer-events:none;color:#14222c;font-size:14px;line-height:1.45;background:rgba(255,255,255,.72);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}#hud1{font-weight:600;font-size:15px}[hidden]{display:none!important}.tabs{margin:0 0 10px}.fly{grid-template-columns:auto minmax(0,1fr) 3.4em}.go{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#120d0b);min-width:104px}.sel{font-size:14px;color:var(--soft)}select{width:100%;min-height:44px;margin:2px 0 10px;padding:8px 10px;font:600 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}#ffact{margin:12px 0 0}\ncanvas{width")
 s=re.sub(r"<title>.*?</title>","<title>Rocket flight replay</title>",s)
-s=re.sub(r"<h1>.*?</h1>\n<p>.*?</p>","<h1>Rocket flight replay</h1>\n<p>Press Play. Drag to look around, pinch to zoom.<br>Version 12: calmer gimbal</p>",s)
+s=re.sub(r"<h1>.*?</h1>\n<p>.*?</p>","<h1>Rocket flight replay</h1>\n<p>Press Play. Drag to look around, pinch to zoom.<br>Version 13: finished design</p>",s)
 s=re.sub(r'(<meta name="claude:search" content=").*?"',r'\1Interactive 3D replay of simulated flights of a hobby landing rocket, from launch to touchdown. Choose a flight by wind strength, play, scrub or slow it down, and follow the rocket or see the whole path. A parts viewer shows the legs, fins, claws and gimbal."',s)
 R('<button id="rs12">Reset view</button>','<button id="rs12">Reset view</button>\n<button id="seeP" class="wide" aria-pressed="false">See inside the tail</button>')
 R("canvas{width",".wide{grid-column:1/-1}#fsel{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}canvas{width")
