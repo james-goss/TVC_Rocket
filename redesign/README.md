@@ -6,36 +6,42 @@ To see it in 3D, open `page/index.html` in a browser.
 
 ## What changed
 
-| | Old design | Redesign |
+| | Original | Redesign |
 |---|---|---|
 | Length, nose tip to first motor | 639 mm | 639 mm |
-| Weight at liftoff | about 970 g | about 920 g |
-| Pieces, without electronics and motors | 153 | about 66 |
+| Weight at liftoff | 947 g | about 910 g |
+| Pieces, without electronics and motors | about 150 | about 66 |
+| Printed parts | 16 | 13 |
+| Servos | 5 | 4 |
 | Outside shells | 3 | 2 |
 | Body joint | 2 joints, 12 screws, 12 inserts | 1 joint, 3 screws |
 | Legs | fold up, held by a fifth servo and four locks | fold down, held by the drop-off fins, no locks |
+| Claws | machined ceramic, moved by links | interlocking 3D printed steel, straight on the servos |
 
 The parts and sizes are in [PARTS.md](PARTS.md).
 
-## Simulated landings (settings in `config/wind_to_7.cfg`)
+## Original against redesign, in the simulator
 
-All in wind of 0 to 7 m/s, on flights that were not used for tuning.
+700 flights each on the same days, wind 0 to 7 m/s, in the corrected simulator. The original flies its own software and settings (`config/original_to_7.cfg`). The redesign uses `config/wind_to_7.cfg`.
 
-| | Final design | Short version before it |
+| | Original | Redesign |
 |---|---|---|
-| Landed well | 99.8% of 420 | 97.9% of 420 |
-| Typical touchdown speed | 0.7 m/s | 1.7 m/s |
-| Touchdowns under 1 m/s | 73% | 22% |
-| Typical worst lean in a flight | 43 degrees | 61 degrees |
-| Typical distance from the pad | 4 m | 12 m |
-| Worst tenth of flights land further than | 20 m | 33 m |
-| Height | 60 m | 62 m |
+| Landed well | 71.0% | 99.9% |
+| Landed well, wind 0 to 3 / 3 to 5 / 5 to 7 m/s | 81% / 76% / 49% | 99.7% / 100% / 100% |
+| Tipped past 90 degrees in the air | 700 of 700 | 10 of 700 |
+| Typical worst lean in a flight | 177 degrees | 43 degrees |
+| Typical distance from the pad | 18 m | 5 m |
+| Typical distance, wind 5 to 7 m/s | 40 m | 18 m |
+| Worst tenth of flights land further than | 44 m | 21 m |
+| Typical touchdown speed | 2.1 m/s | 0.7 m/s |
+| Touchdowns under 1 m/s | 12% | 77% |
+| Typical height | 53 m | 61 m |
 
-"Landed well" means under 4 m/s and still standing. 3 of the 420 flights leaned past 90 degrees near the top and recovered. In wind of 5 to 7 m/s it typically lands about 15 m from the pad.
+"Landed well" means under 4 m/s and still standing. A second set of 420 flights gave the redesign 99.3%, so a little over 99% is the fair number. The comparison is kind to the original: it ignores that its claw servos sit beside the exhaust, about 26 mm below the nozzle. In the simulator the original was designed with, it lands 82% of 280 flights.
 
-With an airframe 12% heavier it landed 99.6% of 280 flights and reached 52 m.
+With plain claws and an airframe 12% heavier, the redesign landed 99.6% of 280 flights and reached 52 m.
 
-These numbers depend on guesses that only tests can settle, mainly how much thrust the claws really block, how loose their linkage is, and how fast the igniters are. With a loose claw linkage (0.5 degrees of play, 0.4 degrees of zero error) it landed 95.5%.
+These numbers depend on guesses that only tests can settle, mainly how much thrust the claws really block, how loose their linkage is, and how fast the igniters are. With a loose claw linkage (0.5 degrees of play, 0.4 degrees of zero error) the interlocking claws landed 99.3% and the plain claws 95.5%, which is why the interlocking ones were chosen.
 
 ## What changed in the software
 
@@ -43,12 +49,10 @@ These numbers depend on guesses that only tests can settle, mainly how much thru
 2. **The claws correct themselves** by comparing the push they feel with the push they asked for (`lab_trim`).
 3. **Climb slightly into the wind**, so the wind carries it back over the pad (`lab_aim_*`). This needs the wind speed and direction typed in at the pad. The tests assume that reading is about 30% off in speed and 20 degrees off in direction.
 
-## Ideas shown for approval, not in the design
+## Decided on 24 December 2026
 
-| Idea | Effect in 420 flights | Cost |
-|---|---|---|
-| Interlocking claws | 99.8%, the same, with a careful build. 99.3% against 95.5% with a loose linkage | Same number of parts, a new claw shape, opens further (36 degrees, not 25) |
-| Fold-out grid fins near the nose | Lean when the landing motor lights 11 degrees, not 38. No more landings | 4 fins, 4 pins, about 18 g, 3 m less height |
+- **Interlocking claws: in.** They hold the first motor at 35.5 degrees and open to 40 to let it go. To make room, the grip collar and fins sit lower, the tail wall ends 9 mm higher and the gimbal ring has four notches. The claws may only open to 40 degrees with the gimbal centred (within about 5 degrees), or they touch the ring.
+- **Fold-out grid fins: out.** They cut the lean when the landing motor lights, but did not raise the landings.
 
 ## Run it
 

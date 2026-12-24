@@ -6,20 +6,20 @@ Heights are in mm above the landing motor's nozzle. Weights are estimates.
 
 | Part | Qty | Size and notes | Weight |
 |---|---|---|---|
-| Tail | 1 | -6 to 205. 79.4 mm outside, 1.6 mm wall, 2.8 mm around the leg hinges (84 to 136). Four gas vents at 117. Ledge for the tray at 124. Print upside down | 133 g |
+| Tail | 1 | 3 to 205. 79.4 mm outside, 1.6 mm wall, 2.8 mm around the leg hinges (84 to 136). Four gas vents at 117. Ledge for the tray at 124. Print upside down | 127 g |
 | Body and nose | 1 | 205 to 508, plus an 18 mm collar that slides into the tail (321 mm tall, printer limit 325). 1.0 mm wall. Small barometer holes at the electronics | 78 g |
 | Electronics tray | 1 | Floor at 124 to 127, side ribs to 187, 56 mm wide plate to about 240. The body's collar holds it down. Metal foil under the floor | 26 g |
 | Motor holder | 1 | Holds the landing motor, claws and claw servos | |
 | Leg knuckle | 4 | Rests flat on the tail when open | |
 | Foot socket | 4 | | |
-| Drop-off fins and sleeve | 1 | Four 68 cm2 fins, falls away with the first motor | 40 g |
+| Drop-off fins and sleeve | 1 | Four 67 cm2 fins, falls away with the first motor. Grip collar, 38 mm across, at -33 to -37 | 40 g |
 
 ## Order from JLC
 
 | Part | Qty | How |
 |---|---|---|
-| Claw, 5 mm thick | 2 (same part) | 3D printed 316L steel |
-| Gimbal ring | 1 | CNC aluminium |
+| Interlocking claw, 5 mm thick | 2 (same part, one turned half a turn) | 3D printed 316L steel, 44 g each. Holds the first motor at 35.5 degrees, opens to 40 |
+| Gimbal ring | 1 | CNC aluminium, 30.8 to 35 mm radius, 8 mm tall. Four notches in the lower inside edge, 4 mm tall and out to 34 mm radius, 18 to 30 degrees either side of the claw arms' centre line, so the claws clear it |
 | Heat shield | 1 | Flat, laser cut steel |
 
 ## Buy
