@@ -1,0 +1,12 @@
+partdown 2
+part "Servo screw" {
+  bought
+  designation "1.5 x 6 mm self-tapping screw, supplied with the servo"
+  material "steel"
+  color "#7d8388"
+  // rough: measure the supplied screws
+  param length: length = 6 in 3..8 "Under the head. The steering servos' four are nipped down to 4.5 mm"
+  sketch half_view on xz { half = polygon([[0, -length], [0.6, 0.6 - length], [0.6, 0], [1.4, 0], [1.4, 0.7], [1, 1.1], [0, 1.1]]) }
+  screw = revolve(half_view, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,16 +1,16 @@
 # Rocket redesign
 
-A simpler version of the rocket, worked out on 24 December 2026. It is a **concept design**: shapes, sizes, weights and simulated flights. There are no print or order files yet, and nothing has been built or tested.
+A simpler version of the rocket, worked out on 24 December 2026. The CAD is drawn (`cad/`) and reviewed on paper ([REVIEW.md](REVIEW.md)). Nothing has been printed, built or tested, and **the safety check is not done**.
 
-To see it in 3D, open `page/index.html` in a browser.
+The files in `cad/` are the source of the 3D Builds model called Landing rocket. `cad/ready-to-fly.png` and `cad/landed.png` show it. The older concept is in `page/index.html`.
 
 ## What changed
 
 | | Original | Redesign |
 |---|---|---|
 | Length, nose tip to first motor | 639 mm | 639 mm |
-| Weight at liftoff | 947 g | about 910 g |
-| Pieces, without electronics and motors | about 150 | about 62 |
+| Weight at liftoff | 947 g | about 917 g |
+| Pieces, without motors | about 150 | 84, counting every screw |
 | Printed parts | 16 | 13 |
 | Servos | 5 | 4 |
 | Outside shells | 3 | 2 |
@@ -38,6 +38,10 @@ The parts and sizes are in [PARTS.md](PARTS.md).
 | Typical height | 53 m | 60 m |
 
 "Landed well" means under 4 m/s and still standing. A second set of 420 flights gave the redesign 98.8%, so about 99% is the fair number. The comparison is kind to the original: it ignores that its claw servos sit beside the exhaust, about 26 mm below the nozzle. In the simulator the original was designed with, it lands 82% of 280 flights.
+
+## With the CAD's real weights
+
+`config/v16_cad.cfg` flies the CAD's weights and its slightly bigger fins. 1,400 flights each on the same days: 98.9% landed (Version 16: 99.1%), 57 m high (60 m), 35 tipped past 90 degrees (24). The full table is in [REVIEW.md](REVIEW.md).
 
 ## Version 16 against Version 15
 
@@ -89,10 +93,10 @@ lab_sim redesign/config/v16.cfg replay 74136
 
 In this order, so the biggest unknowns are settled before money goes into the rest.
 
-1. **Real CAD of the claws, gimbal ring, motor holder and heat shield**, plus a simple stand to hold them for a test firing.
-2. **Claw test firing.** Measure how much thrust the closed claws really block, whether they move freely when hot, and how much steel is lost. Every landing number depends on this.
-3. **Flight controller.** Board up to about 36 x 76 mm with a motion chip, barometer, GPS chip, four servo outputs, an igniter output for the landing motor, arming, and 7.4 V for the servos. This can run alongside steps 1 and 2.
-4. **Real CAD and prints of the rest**: tail, body, tray, legs, feet, drop-off fins.
+1. **A safety check by someone qualified in rocketry**, before anything is built around a motor.
+2. **Claw test firing**, on a simple stand that still has to be designed. Measure how much thrust the closed claws really block, whether they move freely when hot, and how much steel is lost. Every landing number depends on this.
+3. **Flight controller.** The schematic is drawn (`hardware/flight-controller`). Next is the layout: a 72 mm round board. This can run alongside steps 1 and 2.
+4. **Prints**: one leg and hinge first, to break on purpose, then the rest.
 5. **Ground tests:** leg opening, drop test, fin swing test, gimbal check with a dummy motor, and the hot gas from the top of the landing motor.
 6. **Port the software** from `sim/flight_software` into `firmware/flight_software`, without the lab-only options, and run it on the real board against the simulator.
 7. **First flights climb only, with a parachute.** This design has none and the one-piece nose cannot eject one, so it needs a separate test nose. Landing attempts come after that. Check the launch rules with a local rocketry club first.

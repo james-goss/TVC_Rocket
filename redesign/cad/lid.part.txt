@@ -1,0 +1,12 @@
+partdown 2
+part "Steel lid" {
+  material "304 stainless"
+  color "#5f6a70"
+  made by laser
+  // One stops the first motor's flame reaching the landing motor, one covers the tray floor. A plain flat disc
+  param across: length = 32 in 28..40 "Across"
+  param thick: length = 0.6 in 0.5..1 "Thickness"
+  sketch plan on xy { disc = circle(d: across) }
+  disc = extrude(plan, thick)
+  frame top_face = place(origin: [0, 0, thick], z: [0, 0, 1], x: [1, 0, 0])
+}

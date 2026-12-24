@@ -1,0 +1,73 @@
+partdown 2
+part "Electronics tray" {
+  material "PAHT-CF"
+  color "#2b2e32"
+  made by print(walls: 4, infill: 100) then drill
+  // Heights are measured up from the end of the landing motor's nozzle. It prints standing on its floor
+  param floor_t: length = 1.6 in 1.6..3 "Floor thickness"
+  param wall_t: length = 2.4 in 1.2..3.2 "Square walls' thickness"
+  param deck_t: length = 1.8 in 1.2..3 "Deck thickness"
+  param rib_t: length = 2.4 in 1.6..3.2 "Rib thickness"
+  param board_z: length = 210.4 in 206..214 "Underside of the flight computer"
+  param post_r: length = 32.5 in 30..33 "Flight computer's screws, from the middle"
+  param crush: length = 0.5 in 0..1 "How far the three small ridges stand up, before the body squashes them"
+
+  // The floor stiffens the tail where an open leg's heel pushes
+  sketch floor_plan on xy(124) {
+    disc = circle(r: 37.9)
+    wires = repeat(slot(from: [-7, 0], to: [7, 0], width: 6.4), at: [[0, 32], [0, -32]])
+    outline = disc - wires
+  }
+  floor = extrude(floor_plan, floor_t)
+
+  // Four pads behind the leg hinges: an open leg's stop arm presses on the tail wall there.
+  // Four walls and a deck join them into a stiff box round the battery, so the push crosses to the far side.
+  // The deck bridges 19 mm at most, from the pocket to the walls, so it needs no supports
+  sketch stop_plan on xy(125) { pad = (circle(r: 38) - circle(r: 35.4)) & turn(rect(20, 28, center: [37, 0]), 45 deg) }
+  stop_pad = extrude(stop_plan, 28)
+  sketch side_view on xz(26.4) {
+    // The windows have pointed roofs, so they need no supports
+    window = polygon([[-6, 133], [6, 133], [6, 138], [0, 144], [-6, 138]])
+    side = rect(52.8, 28, center: [0, 139]) - window
+  }
+  side_wall = extrude(side_view, wall_t, down: true)
+  stops = spin(stop_pad + side_wall, count: 4, about: z)
+
+  // Three posts carry the flight computer. The joint screws come in from outside, through the tail and the body, into them
+  sketch post_rib_view on xz {
+    rib = polygon([[25, 125], [37.7, 125], [37.7, 187], [31, 187], [31, 163], [25, 153]])
+  }
+  post_rib = extrude(post_rib_view, rib_t, both: true)
+  sketch ridge_plan on xy(187) { ridge = rect(1.2, 0.6, center: [37, 0]) }
+  ridge = extrude(ridge_plan, crush)
+  frame post_axis = place(origin: [post_r, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  sketch post_view on post_axis { half = polygon([[0, 176], [1.2, 176], [3.2, 179.5], [3.2, board_z], [0, board_z]]) }
+  post = revolve(post_view, axis: y)
+  sketch pad_plan on xy(188) { pad = rect(6, 6.4, center: [33.1, 0]) }
+  pad = extrude(pad_plan, 13)
+  frame post_top = place(origin: [post_r, 0, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  board_pilot = hole(post_top, at: [0, 0], d: 1.6, depth: 7)
+  frame joint_side = place(origin: [36.1, 0, 196], z: [1, 0, 0], x: [0, 1, 0])
+  joint_pilot = hole(joint_side, at: [0, 0], d: 1.6, depth: 6)
+  posts = spin(post_rib + ridge + post + pad + board_pilot + joint_pilot, count: 3, about: z)
+
+  sketch deck_plan on xy(153) { deck = rect(52.8, 52.8) - rect(19.2, 14.2) }
+  deck = extrude(deck_plan, deck_t, down: true)
+
+  // Battery pocket in the middle. Two springy clips reach over its top
+  sketch pocket_plan on xy(125) { outer = rect(20.8, 15.8) }
+  pocket = extrude(pocket_plan, 28)
+  sketch hollow_plan on xy(190) { hollow = rect(17.8, 12.8) }
+  hollow = cut(hollow_plan, depth: 66 - floor_t)
+  sketch clip_view on yz {
+    clip = polygon([[6.4, 150], [7.9, 150], [7.9, 175.6], [7, 175.6], [5.2, 173.8], [5.2, 173.3], [6.4, 172.1]])
+    clips = clip + mirror(clip, across: y)
+  }
+  clips = extrude(clip_view, 8, both: true)
+
+  frame print_bed = place(origin: [0, 0, 124], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 124], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_screws = spin(place(origin: [post_r, 0, board_z + 1.6], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame battery_seat = place(origin: [0, -6.2, 124 + floor_t], z: [0, 0, 1], x: [1, 0, 0])
+}

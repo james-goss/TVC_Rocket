@@ -1,0 +1,51 @@
+partdown 2
+part "Drop-off fins" {
+  material "ASA Aero" (density: 0.00065 g/mm3)
+  color "#e0dcd5"
+  made by print(walls: 3, infill: 100, supports: true)
+  // Heights are measured from the end of the landing motor's nozzle, so most of this part is below zero
+  param bore_r: length = 14.7 in 14.5..15 "Motor bore radius"
+  param wall: length = 1.3 in 1.2..2 "Sleeve wall"
+  param fin_t: length = 1.6 in 1.2..2.4 "Fin thickness"
+  param grip_z: length = -35.3 in -42..-30 "Collar that the claws hold, middle"
+param ball_r: length = 46.04 in 44..49 "Leg catch, radius about the steering pivot"
+  param dish_low: angle = 34.38 in 30..40 "Leg catch, how far below level"
+  param dish_half: angle = 12.6 in 11..14 "Leg catch, half its spread"
+  param dish_t: length = 1.8 in 1.2..2.4 "Leg catch thickness"
+
+  // Sleeve. Its top edge pushes on the heat shield, and the steel lid stops against the step inside
+  sketch sleeve_view on xz {
+    sleeve = polygon([[bore_r, -126], [bore_r + wall, -126], [bore_r + wall, grip_z - 4], [19, grip_z - 2], [19, grip_z + 2], [bore_r + wall, grip_z + 4], [bore_r + wall, 0.7], [12.6, 0.7], [12.6, -11], [bore_r, -11]])
+  }
+  sleeve = revolve(sleeve_view, axis: y)
+
+  // Windows for gas and the landing igniter's wires
+  sketch window_view on yz { window = rect(12, 7.5, center: [0, -6], corner: 1.5) }
+  windows_x = cut(window_view)
+  windows_y = spin(windows_x, count: 2, step: 90 deg, about: z)
+
+  sketch fin_view on xz {
+    fin = path([15.500, -46.000], spline([[31.921, -57.505], [48.341, -69.428], [65.808, -82.816], [84.320, -98.086], [103.879, -115.029]]), spline([[104.532, -132.352], [104.402, -150.852], [103.486, -170.527], [101.787, -191.380]]), spline([[83.609, -175.524], [65.891, -161.426], [48.634, -149.084], [31.837, -138.499], [15.500, -125.400]]))
+  }
+  fin = extrude(fin_view, fin_t, both: true)
+  fins = spin(fin, count: 4, about: z)
+
+  // Four small dishes hold the legs' fingers in until the fins fall. Each is part of a ball around the
+  // steering pivot, so the legs stay still when the motor tilts, and its slope lets the leg springs push the fins off
+  frame dish_plane = place(origin: [0, 0, 8], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg) * cos(dish_low), sin(45 deg) * cos(dish_low), -sin(dish_low)])
+  sketch dish_view on dish_plane {
+    dish = path([ball_r, 0], line([ball_r + dish_t, 0]), arc([(ball_r + dish_t) * cos(dish_half), (ball_r + dish_t) * sin(dish_half)], center: [0, 0], way: ccw), line([ball_r * cos(dish_half), ball_r * sin(dish_half)]), arc([ball_r, 0], center: [0, 0], way: cw))
+  }
+  dish = revolve(dish_view, axis: x)
+  frame arm_plane = place(origin: [0, 0, 0], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0])
+  sketch arm_view on arm_plane {
+    arm = polygon([[15.2, -15], [24, -24], [28.3, -28.3], [31.8, -25.9], [38.7, -18.5], [39.6, -20.8], [34.7, -28], [29, -33], [15.2, -31]])
+  }
+  arm = extrude(arm_view, 4.8, both: true)
+  catches = spin(dish + arm, count: 4, about: z)
+
+  frame print_bed = place(origin: [0, 0, 0.7], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0.7], z: [0, 0, -1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, -11], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [0, 0, -125.6], z: [0, 0, 1], x: [1, 0, 0])
+}

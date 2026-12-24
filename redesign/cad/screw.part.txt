@@ -1,0 +1,11 @@
+partdown 2
+part "M2 screw" {
+  bought
+  designation "M2 x {length} pan head screw"
+  material "304 stainless"
+  color "#7d8388"
+  param length: length = 6 in 3..10 "Length"
+  sketch half_view on xz { half = polygon([[0, -length], [0.79, -length], [0.79, 0], [1.85, 0], [1.85, 0.8], [1.4, 1.2], [0, 1.2]]) }
+  screw = revolve(half_view, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

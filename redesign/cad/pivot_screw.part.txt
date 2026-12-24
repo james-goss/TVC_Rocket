@@ -1,0 +1,15 @@
+partdown 2
+part "Shoulder screw" {
+  bought
+  designation "Shoulder screw, 4 mm shoulder x 4 mm, M3 x 5"
+  material "304 stainless"
+  color "#7d8388"
+  param shoulder: length = 4 in 4..10 "Shoulder length"
+  param thread: length = 4.2 in 4..7 "Thread length"
+  sketch half_view on xz {
+    half = polygon([[0, -shoulder - thread], [1.24, -shoulder - thread], [1.24, -shoulder], [1.99, -shoulder], [1.99, 0], [3.5, 0], [3.5, 2.1], [3.2, 2.4], [0, 2.4]])
+  }
+  screw = revolve(half_view, axis: y)
+  socket = hole(screw.top, at: [0, 0], d: 2.3, depth: 1.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

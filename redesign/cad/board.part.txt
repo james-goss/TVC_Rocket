@@ -1,0 +1,30 @@
+partdown 2
+part "Flight computer" {
+  bought
+  designation "Own design, being drawn: 72 mm round board, about 26 g with parts"
+  color "#1f7a4d"
+  mass 26 g
+  // It lies flat across the rocket with the GPS facing the nose. Its underside is the plane z = 0
+  // rough: only the main parts and the space for the plugs are drawn
+  sketch plan on xy {
+    disc = circle(d: 72)
+    screws = spin(circle(d: 2.2, center: [32.5, 0]), count: 3)
+    outline = disc - screws
+  }
+  board = extrude(plan, 1.6)
+  sketch gps_plan on xy(1.6) { gps = rect(15.5, 15.5, corner: 0.8) }
+  gps = extrude(gps_plan, 6.3)
+  // Arming switch, Omron D2F-L3, with its lever held down by the arming pin
+  sketch switch_plan on xy(1.6) { switch = rect(5.8, 12.8, center: [0, -28.6]) }
+  switch = extrude(switch_plan, 6.5)
+  sketch lever_view on yz { lever = polygon([[-34.4, 8], [-34.4, 8.4], [-28.6, 9.6], [-27.5, 9.9], [-26.4, 9.6], [-26.4, 9.3], [-33.6, 8]]) }
+  lever = extrude(lever_view, 3.6, both: true)
+  sketch chip_plan on xy(1.6) { chips = rect(12, 8, center: [0, 28]) + rect(8, 12, center: [-27, -8]) + rect(8, 10, center: [24, 18]) }
+  chips = extrude(chip_plan, 3)
+  // Underneath: the servo plugs hang down in the middle, the battery plug and the igniter's screw block lie nearer the edge
+  sketch servo_plug_plan on xy { plugs = rect(16, 12, corner: 1) }
+  servo_plugs = extrude(servo_plug_plan, 24, down: true)
+  sketch flat_plug_plan on xy { plugs = rect(16, 9, center: [0, 24], corner: 1) + rect(10, 8, center: [0, -25], corner: 1) }
+  flat_plugs = extrude(flat_plug_plan, 12, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

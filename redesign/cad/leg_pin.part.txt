@@ -1,0 +1,10 @@
+partdown 2
+part "Leg pin" {
+  bought
+  designation "Hardened steel dowel pin, 4 x 36 mm"
+  material "alloy steel"
+  color "#7d8388"
+  sketch plan on xy(-20.8) { pin = circle(d: 4) }
+  pin = extrude(plan, 36)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

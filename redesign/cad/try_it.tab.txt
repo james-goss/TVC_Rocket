@@ -1,0 +1,519 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "simulated",
+ "about": "A calm-day flight with simple steering. The small push that frees the first motor is assumed, and the air is a rough estimate.",
+ "place": "meadow",
+ "design": {
+  "at": [
+   0,
+   0,
+   "40.3 - all.zmin"
+  ],
+  "loose": [
+   "fins"
+  ],
+  "standIns": {
+   "claw": [
+    {
+     "prism": [
+      [
+       1.77,
+       -20.71
+      ],
+      [
+       0.21,
+       -29.81
+      ],
+      [
+       -4.53,
+       -28.99
+      ],
+      [
+       -2.97,
+       -19.89
+      ]
+     ],
+     "width": 26
+    },
+    {
+     "prism": [
+      [
+       -0.11,
+       -30.64
+      ],
+      [
+       -5.15,
+       -38.99
+      ],
+      [
+       -9.25,
+       -36.51
+      ],
+      [
+       -4.21,
+       -28.16
+      ]
+     ],
+     "width": 26
+    },
+    {
+     "prism": [
+      [
+       -5.95,
+       -39.8
+      ],
+      [
+       -14.4,
+       -44.95
+      ],
+      [
+       -16.9,
+       -40.85
+      ],
+      [
+       -8.45,
+       -35.7
+      ]
+     ],
+     "width": 26
+    },
+    {
+     "prism": [
+      [
+       -15.75,
+       -45.3
+      ],
+      [
+       -25.7,
+       -44.9
+      ],
+      [
+       -25.5,
+       -40.1
+      ],
+      [
+       -15.55,
+       -40.5
+      ]
+     ],
+     "width": 26
+    },
+    {
+     "prism": [
+      [
+       -26.71,
+       -44.63
+      ],
+      [
+       -31.11,
+       -42.33
+      ],
+      [
+       -28.89,
+       -38.07
+      ],
+      [
+       -24.49,
+       -40.37
+      ]
+     ],
+     "width": 26
+    }
+   ],
+   "fins": [
+    {
+     "cylinder": [
+      29,
+      126
+     ],
+     "at": [
+      0,
+      0,
+      -62.6
+     ]
+    },
+    {
+     "cylinder": [
+      38,
+      4.4
+     ],
+     "at": [
+      0,
+      0,
+      -35.3
+     ]
+    },
+    {
+     "box": [
+      76,
+      1.6,
+      62
+     ],
+     "at": [
+      60,
+      0,
+      -127
+     ]
+    },
+    {
+     "box": [
+      1.6,
+      76,
+      62
+     ],
+     "at": [
+      0,
+      60,
+      -127
+     ]
+    },
+    {
+     "box": [
+      76,
+      1.6,
+      62
+     ],
+     "at": [
+      -60,
+      0,
+      -127
+     ]
+    },
+    {
+     "box": [
+      1.6,
+      76,
+      62
+     ],
+     "at": [
+      0,
+      -60,
+      -127
+     ]
+    }
+   ],
+   "first_motor": [],
+   "sleeve_lid": [],
+   "finger": [],
+   "shield_screw": [],
+   "claw_arm": [],
+   "claw_arm_screw": [],
+   "claw_point": []
+  },
+  "flexible": [
+   "rod",
+   "arm_ball",
+   "holder_ball",
+   "steer_arm",
+   "leg_spring",
+   "leg_pin"
+  ]
+ },
+ "let": {
+  "booster": "fins.grams + sleeve_lid.grams + first_motor.grams",
+  "ztd": "300 mm"
+ },
+ "props": {
+  "pad": {
+   "fixed": true,
+   "at": [
+    0,
+    0,
+    20
+   ],
+   "material": "Concrete",
+   "shapes": [
+    {
+     "box": [
+      2400,
+      2400,
+      40
+     ],
+     "round": 4,
+     "color": "#b9b7b0"
+    },
+    {
+     "cylinder": [
+      1260,
+      1
+     ],
+     "at": [
+      0,
+      0,
+      20.4
+     ],
+     "color": "#f2f2ee",
+     "ghost": true
+    },
+    {
+     "cylinder": [
+      1180,
+      1.2
+     ],
+     "at": [
+      0,
+      0,
+      20.5
+     ],
+     "color": "#b9b7b0",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   28,
+   7
+  ],
+  "at": [
+   "tail",
+   0,
+   0,
+   130
+  ],
+  "span": 1500
+ },
+ "electronics": {
+  "sensors": {
+   "pos": {
+    "track": "tail",
+    "from": [
+     0,
+     0,
+     0
+    ]
+   },
+   "lean": {
+    "tilt": "tail"
+   },
+   "bst": {
+    "track": "fins",
+    "from": [
+     "tail",
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "loop": {
+   "go": "max(go, lit)",
+   "t1": "held(go)",
+   "f1": "go * (if(t1 < 0.35 s, 25 N * t1 / 0.35 s, if(t1 < 0.7 s, 25 N - 10.7 N * (t1 - 0.35 s) / 0.35 s, if(t1 < 3.3 s, 14.3 N, max(0 N, 14.3 N * (3.45 s - t1) / 0.15 s)))) + (60 g as mass) * newtons_per_gram * min(1, t1 / 3.45 s) * (t1 < 3.45 s))",
+   "x": "pos.x",
+   "y": "pos.y",
+   "h": "pos.z - ztd",
+   "vx": "smooth(rate(x), 0.03 s)",
+   "vy": "smooth(rate(y), 0.03 s)",
+   "vz": "smooth(rate(h), 0.03 s)",
+   "drop": "max(drop, t1 > 3.5 s)",
+   "W": "(all.grams - booster) * newtons_per_gram",
+   "fire": "max(fire, drop * (vz < 0) * (vz^2 / (2 * max(h, 1 mm)) > 6.6 m/s2))",
+   "t2": "held(fire)",
+   "f2": "fire * (if(t2 < 0.35 s, 25 N * t2 / 0.35 s, if(t2 < 0.7 s, 25 N - 10.7 N * (t2 - 0.35 s) / 0.35 s, if(t2 < 3.3 s, 14.3 N, max(0 N, 14.3 N * (3.45 s - t2) / 0.15 s)))) + (60 g as mass) * newtons_per_gram * min(1, t2 / 3.45 s) * (t2 < 3.45 s))",
+   "need": "W * (1 + 1.25 * vz^2 / (2 * max(h, 30 mm) * 9.81 m/s2)) / max(0.6, cos(lean))",
+   "down": "max(down, fire * (h < 12 mm))",
+   "part": "if(down, 0.13, if(lean > 200 deg, 0.91, clamp(need / max(f2, 1 N), 0.28, 0.91)))",
+   "gap": "if(fire, if(part < 0.45, 4 deg + 6 deg * (part - 0.13) / 0.32, if(part < 0.77, 10 deg + 10 deg * (part - 0.45) / 0.32, 20 deg + 15.5 deg * (part - 0.77) / 0.14)), if(drop, if(vz > -10 m/s, 40 deg, 30 deg), 35.5 deg))",
+   "on": "max(f1 > 0.5 N, f2 > 0.5 N)",
+   "hd": "lean.heading",
+   "steer": "not(down) * if(fire, min(18 deg, 2 deg + h / 1 mm * 0.006 deg), 8 deg * (t1 < 2.2 s))",
+   "ex": "x / 1 mm * if(fire, 0.003 deg, 0.002 deg) + vx / 1 mm/s * if(fire, 0.006 deg, 0.006 deg)",
+   "ey": "y / 1 mm * if(fire, 0.003 deg, 0.002 deg) + vy / 1 mm/s * if(fire, 0.006 deg, 0.006 deg)",
+   "cx": "-(ex * cos(hd) + ey * sin(hd)) * (steer > 0.01 deg) / max(1, sqrt(ex^2 + ey^2) / max(steer, 0.01 deg))",
+   "cy": "(ey * cos(hd) - ex * sin(hd)) * (steer > 0.01 deg) / max(1, sqrt(ex^2 + ey^2) / max(steer, 0.01 deg))",
+   "phi": "-lean.x",
+   "psi": "lean.y",
+   "kick": "drop * ((tf > 0.012 s) * (tf < 0.055 s) * 1 N + 0.0003 N * (vz > 0) * (vz / 1 m/s)^2 * (tf < 2 s))",
+   "legs": "max(legs, drop * (bst.z < -98.8 mm))",
+   "tf": "if(fire, tf, tf + drop * dt)",
+   "wy": "0.6 * (phi - cx) + 0.1 s * rate(phi)",
+   "wx": "0.6 * (psi - cy) + 0.1 s * rate(psi)",
+   "wm": "max(1, sqrt(wx^2 + wy^2) / 10 deg)",
+   "gy": "on * wy / wm",
+   "gx": "on * wx / wm"
+  },
+  "outputs": [
+   {
+    "motor": "tilt_a",
+    "to": "gx",
+    "speed": 400,
+    "most": "0.4 N·m"
+   },
+   {
+    "motor": "tilt_b",
+    "to": "gy",
+    "speed": 400,
+    "most": "0.4 N·m"
+   },
+   {
+    "motor": "claw_a",
+    "to": "gap",
+    "speed": 400,
+    "most": "0.27 N·m"
+   },
+   {
+    "motor": "claw_b",
+    "to": "gap",
+    "speed": 400,
+    "most": "0.27 N·m"
+   },
+   {
+    "motor": "leg_a",
+    "to": "4 deg + 51 deg * legs",
+    "speed": 300,
+    "most": "0.3 N·m"
+   },
+   {
+    "motor": "leg_b",
+    "to": "4 deg + 51 deg * legs",
+    "speed": 300,
+    "most": "0.3 N·m"
+   },
+   {
+    "motor": "leg_c",
+    "to": "4 deg + 51 deg * legs",
+    "speed": 300,
+    "most": "0.3 N·m"
+   },
+   {
+    "motor": "leg_d",
+    "to": "4 deg + 51 deg * legs",
+    "speed": 300,
+    "most": "0.3 N·m"
+   },
+   {
+    "jet": "",
+    "at": [
+     "fins",
+     104,
+     0,
+     -190
+    ],
+    "toward": [
+     0,
+     0,
+     1
+    ],
+    "d": 30,
+    "force": "kick",
+    "most": "1 N",
+    "celsius": 20
+   },
+   {
+    "jet": "",
+    "at": [
+     "fins",
+     -104,
+     0,
+     -190
+    ],
+    "toward": [
+     0,
+     0,
+     1
+    ],
+    "d": 30,
+    "force": "kick",
+    "most": "1 N",
+    "celsius": 20
+   },
+   {
+    "jet": "First motor",
+    "at": [
+     "first_motor",
+     0,
+     0,
+     2
+    ],
+    "toward": [
+     0,
+     0,
+     -1
+    ],
+    "d": 8,
+    "force": "f1",
+    "most": "25 N",
+    "celsius": 1500
+   },
+   {
+    "jet": "Landing motor",
+    "at": [
+     "landing_motor",
+     0,
+     0,
+     2
+    ],
+    "toward": [
+     0,
+     0,
+     -1
+    ],
+    "d": 8,
+    "force": "f2 * part",
+    "most": "25 N",
+    "celsius": 1500
+   }
+  ]
+ },
+ "grips": {
+  "design": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    300
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "scenes": [
+  {
+   "title": "Fly and land",
+   "seconds": 13,
+   "expect": [
+    "design on pad",
+    "design stays upright",
+    "speed of tail under 0.1 m/s",
+    "tilt of tail under 5 deg"
+   ],
+   "inputs": [
+    "860 <= all.grams <= 1010",
+    "-36 mm <= fins.grip_z <= -34.6 mm"
+   ],
+   "readouts": [
+    {
+     "name": "Height",
+     "rise": "tail"
+    },
+    {
+     "name": "Speed",
+     "speed": "tail"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0.0,
+     "for": 0.05,
+     "set": "lit",
+     "to": 1,
+     "button": "Launch",
+     "restarts": true
+    }
+   ]
+  }
+ ]
+}

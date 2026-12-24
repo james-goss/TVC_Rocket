@@ -1,0 +1,1320 @@
+{
+ "title": "Build it",
+ "about": "What to buy, order and assemble",
+ "show": "build",
+ "format": "3.154",
+ "made": {
+  "leg_tube.part": "saw"
+ },
+ "inputs": [
+  "260 mm <= leg_tube.length <= 310 mm",
+  "6.5 mm <= claw.hub_d <= 7.6 mm",
+  "1.2 mm <= body.wall <= 2 mm",
+  "18 mm <= foot.ball_r <= 22 mm"
+ ],
+ "buy": [
+  {
+   "name": "{material}, 12 mm outside, 10 mm inside, 1 m long",
+   "size": [
+    "1000 mm",
+    "12 mm",
+    "12 mm"
+   ],
+   "color": "#3a3e44",
+   "holdable": [
+    "60 mm",
+    "0 mm"
+   ],
+   "kerf": "1.5 mm",
+   "pieces": [
+    "leg_tube.part"
+   ],
+   "note": "Woven or pull-wound, not the cheap pultruded kind that splits.",
+   "step": {
+    "mark": {
+     "title": "Mark the carbon tubes",
+     "note": "Four legs, {leg_tube.length as length} each.\nWrap masking tape round each cut line, so the ends don’t fray.",
+     "do": [
+      "tape_measure"
+     ]
+    },
+    "title": "Cut the leg tubes",
+    "note": "Fine hacksaw blade, light strokes.\nWear a mask and gloves, and keep the cut wet: carbon dust is bad for you.\nSand the ends smooth.\nFour legs need two 1 m tubes, so test a spare piece first: clamp its end, hang 10 kg from it 265 mm out, and wear glasses. That’s a little more than a hard landing. If it cracks, don’t use that tube.",
+    "do": {
+     "tool": "hacksaw",
+     "in": "vise"
+    }
+   }
+  },
+  {
+   "name": "Slow epoxy, 24 hour",
+   "note": "Only takes up the slack in the legs. A screw holds each joint."
+  },
+  {
+   "name": "High-temperature silicone, 300 °C",
+   "note": "Sticks the steel lid under the tray."
+  },
+  {
+   "name": "Aluminium foil tape",
+   "note": "Heat protection on the tail’s rim and the feet."
+  },
+  {
+   "name": "Masking tape, 24 mm"
+  },
+  {
+   "name": "Medium threadlocker",
+   "note": "Only where steel or aluminium holds the thread. Keep it off the nylon."
+  },
+  {
+   "name": "Wide rubber band",
+   "note": "Holds the legs shut while you work."
+  },
+  {
+   "name": "Motor igniters",
+   "count": 2,
+   "note": "Usually packed with the motors."
+  }
+ ],
+ "tools": [
+  "Calipers",
+  "Servo tester",
+  "Drill, with 1.2, 1.6, 2.2, 2.5, 3.2 and 3.3 mm bits",
+  "4 mm hand reamer",
+  "M2 and M4 taps",
+  "Hacksaw with a fine blade",
+  "Small Phillips screwdriver",
+  "2 mm hex key, and one for the shoulder screws",
+  "Flush cutters",
+  "Long bent-nose pliers",
+  "Clamp",
+  "Dust mask and gloves",
+  "Charger for the 2-cell battery",
+  "Fire extinguisher"
+ ],
+ "before": [
+  {
+   "title": "Buy and measure the servo arms",
+   "note": "Buy the servos, arms, ball links (MP JET 2408, two packs of 2, or 2409, one pack of 6) first.\nLean a link on its ball: it must go 22 degrees each way.\nMeasure the round hub under an arm. The claw’s bore is printed small, at {claw.hub_d as length (mm):1}, and you open it to fit that hub.",
+   "do": {
+    "tool": "calipers",
+    "scrap": [
+     7,
+     4.5,
+     "steel"
+    ],
+    "on": "all"
+   }
+  },
+  {
+   "title": "Order the metal parts",
+   "note": "JLC3DP, one order in 316L steel: the two claws.\nJLCCNC, one order: the aluminium ring, the heat shield laser-cut from 0.8 mm 304 steel, and two lids laser-cut from 0.6 mm 304 steel.\nEverything plastic is printed at home on the Bambu H2D, in three filaments: carbon nylon (PAHT-CF), white foaming ASA (ASA Aero) and TPU 95A.\nDry the carbon nylon at 80 °C for 8 to 12 hours first, and print the knuckles and the tray solid.",
+   "do": {
+    "tool": "laptop"
+   }
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "servo.part"
+   ],
+   "inputs": [
+    "method = buy"
+   ],
+   "steps": [
+    {
+     "title": "Trim one ear off two servos",
+     "note": "Only on the two servos for the claws.\nCut off the ear nearest the shaft, flush with the case. Label them CLAW.",
+     "do": {
+      "tool": "wire_cutters",
+      "on": "near_ear"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "claw.part"
+   ],
+   "inputs": [
+    "method = SLM print"
+   ],
+   "steps": [
+    {
+     "title": "Print the claws in steel",
+     "note": "Ask for the tip down, leaning back about 38 degrees, so the face the flame hits needs no supports.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    },
+    {
+     "title": "Clear and tap the claw’s holes",
+     "note": "Drill 3.3 mm through the far arm and tap it M4.\nDrill 1.6 mm through the ear and tap it M2.\nUse oil, and back off every quarter turn: small taps snap.\nThe big bore is printed small. File it out a little at a time until a servo arm’s hub just turns in it, with no rattle.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "pivot_screw + arm_screw",
+       "in": "vise"
+      },
+      {
+       "tool": "tap",
+       "on": "pivot_screw + arm_screw",
+       "in": "vise"
+      },
+      {
+       "tool": "round_file",
+       "on": "hub_bore",
+       "in": "vise"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "ring.part"
+   ],
+   "inputs": [
+    "method = machine"
+   ],
+   "steps": [
+    {
+     "title": "Have the ring machined",
+     "note": "Send the drawing with the file.\nAsk for the two plain holes reamed to 4.00 mm, +0.02 / −0.\nAsk for M3 threads in the other two, with no coating in any of the four.",
+     "do": [
+      {
+       "tool": "cnc_mill"
+      },
+      {
+       "tool": "drill_press",
+       "on": "inner_bores",
+       "up": "+y",
+       "in": "vise"
+      },
+      {
+       "tool": "drill_press",
+       "on": "outer_taps",
+       "up": "+x",
+       "in": "vise"
+      },
+      {
+       "tool": "tap",
+       "on": "outer_taps",
+       "up": "+x",
+       "in": "vise"
+      },
+      {
+       "tool": "dip_tank"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tail.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Drill the tail to size",
+     "note": "It prints standing up. Snap off the two small supports inside, under the upper servo brackets.\nReam the two steering pivots and the four leg hinges to 4 mm. Stop at the far cheek’s floor.\nClear the servo holes with 1.2 mm and the joint holes with 2.2 mm.",
+     "do": [
+      {
+       "tool": "reamer",
+       "does": "drill",
+       "on": "pivots + pin_bores",
+       "where": "abs(z - 8) < 2.2 or abs(z - 100) < 2.2"
+      },
+      {
+       "tool": "drill",
+       "on": "driver_top + driver_low + joint_holes"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "holder.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Drill the motor holder’s holes",
+     "note": "Snap off the two tiny supports in the servo pockets first, and scrape the shelf above each one flat.\nReam the mouths of the two steering pivots to 4 mm, only 1 mm deep, then clear them with 2.5 mm.\nBall studs and heat shield: 1.6 mm.\nServo ears: 1.2 mm.\nClean out the two small cones that the claws turn in.",
+     "do": {
+      "tool": "drill",
+      "in": "vise",
+      "on": "pivot_bore + pivot_bore_2 + ball_pilot_a + ball_pilot_b + shield_pilot + shield_pilot_2 + ear_pilot + ear_pilot_2"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "knuckle.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Ream the knuckles",
+     "note": "They print lying on their side, so the layers run along the load.\n4 mm, straight through all four.\nA pin should turn in it with no rattle.\nTry a tube in the socket. Sand the tube, not the knuckle, if it’s tight.",
+     "do": {
+      "tool": "reamer",
+      "does": "drill",
+      "on": "pin_bore",
+      "in": "vise"
+     }
+    }
+   ]
+  },
+  {
+   "parts": [
+    "body.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Drill the body’s holes",
+     "note": "It’s 321 mm tall and only just fits the printer. Use a brim.\n2.2 mm for the three joint screws.\nReam the arming pin’s guide to 4 mm: the pin should slide with no wobble.\n2 mm for the two air holes. The height sensor needs them open.",
+     "do": [
+      {
+       "tool": "drill",
+       "on": "joint_holes + air_holes"
+      },
+      {
+       "tool": "reamer",
+       "does": "drill",
+       "on": "arm_hole"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Centre the two steering servos",
+   "note": "Plug each one into the servo tester and set it to 1500.\nLeave the shaft there until its arm is on.\nUse the two servos that still have both ears.",
+   "show": [
+    "steer_servo"
+   ]
+  },
+  {
+   "title": "Screw a ball into each arm",
+   "note": "All four ball studs are the same part, and each comes with its snap-on end.\nCut two of them down to 2.5 mm of thread, so they don’t stick out behind the arm.\nScrew one into each arm’s threaded hole, 10 mm from the middle, with a drop of threadlocker, until its base touches.",
+   "moves": [
+    {
+     "add": "arm_ball[0]",
+     "on": "steer_arm[0]",
+     "from": "+x",
+     "by": "screw",
+     "with": "pliers"
+    },
+    {
+     "add": "arm_ball[1]",
+     "on": "steer_arm[1]",
+     "from": "+x",
+     "by": "screw",
+     "with": "pliers"
+    }
+   ]
+  },
+  {
+   "title": "Fit the arms and rods",
+   "note": "Cut the snap-on ends’ barrels from 15.5 to 12.5 mm. Screw two onto each 15 mm rod until the ball centres are 26 mm apart.\nPush each arm on square to its servo, pointing in, then fit the servo’s own centre screw.\nSnap a rod on each ball.\nLean each rod 22 degrees both ways on its ball. If its end touches the stud’s neck before that, stop: the steering would jam.",
+   "moves": [
+    {
+     "add": "steer_arm[0]",
+     "on": "steer_servo[0]",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "rod[0]",
+     "on": "arm_ball[0]",
+     "from": "+x",
+     "by": "snap"
+    },
+    {
+     "add": "steer_arm[1]",
+     "on": "steer_servo[1]",
+     "from": "+x",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "rod[1]",
+     "on": "arm_ball[1]",
+     "from": "+x",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Tape the tail’s bottom rim",
+   "note": "Wrap foil tape over the bottom 10 mm, inside and out.\nLeave the two steering holes open.",
+   "do": {
+    "tool": "tape",
+    "along": [
+     [
+      [
+       39.8,
+       0.0,
+       8
+      ],
+      [
+       38.44,
+       10.3,
+       8
+      ],
+      [
+       34.47,
+       19.9,
+       8
+      ],
+      [
+       28.14,
+       28.14,
+       8
+      ],
+      [
+       19.9,
+       34.47,
+       8
+      ],
+      [
+       10.3,
+       38.44,
+       8
+      ],
+      [
+       0.0,
+       39.8,
+       8
+      ],
+      [
+       -10.3,
+       38.44,
+       8
+      ],
+      [
+       -19.9,
+       34.47,
+       8
+      ],
+      [
+       -28.14,
+       28.14,
+       8
+      ],
+      [
+       -34.47,
+       19.9,
+       8
+      ],
+      [
+       -38.44,
+       10.3,
+       8
+      ],
+      [
+       -39.8,
+       0.0,
+       8
+      ],
+      [
+       -38.44,
+       -10.3,
+       8
+      ],
+      [
+       -34.47,
+       -19.9,
+       8
+      ],
+      [
+       -28.14,
+       -28.14,
+       8
+      ],
+      [
+       -19.9,
+       -34.47,
+       8
+      ],
+      [
+       -10.3,
+       -38.44,
+       8
+      ],
+      [
+       -0.0,
+       -39.8,
+       8
+      ],
+      [
+       10.3,
+       -38.44,
+       8
+      ],
+      [
+       19.9,
+       -34.47,
+       8
+      ],
+      [
+       28.14,
+       -28.14,
+       8
+      ],
+      [
+       34.47,
+       -19.9,
+       8
+      ],
+      [
+       38.44,
+       -10.3,
+       8
+      ],
+      [
+       39.8,
+       -0.0,
+       8
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Screw the balls into the holder",
+   "note": "Use the two you didn’t cut. They cut their own thread in the nylon.\nStop when the base touches, and don’t back them out again: the thread is only nylon.",
+   "moves": [
+    {
+     "add": "holder_ball",
+     "on": "holder",
+     "from": "+x",
+     "by": "screw",
+     "with": "pliers"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two claw servos",
+   "note": "Slide each in sideways, motor end first, with the trimmed end down behind the lip.\nStop when its back rests on the plate.\nOne screw holds each, through the ear at the top.",
+   "moves": [
+    {
+     "add": "claw_servo[0]",
+     "on": "holder",
+     "from": "-y"
+    },
+    {
+     "add": "claw_servo_screw[0]",
+     "on": "claw_servo[0]",
+     "from": "+x",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "claw_servo[1]",
+     "on": "holder",
+     "from": "+y"
+    },
+    {
+     "add": "claw_servo_screw[1]",
+     "on": "claw_servo[1]",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Slide the claws on",
+   "note": "Come in from outside and a little above, with the claw swung open.\nThe slot in the big bore passes over the servo’s shaft.\nBoth claws are the same part, turned round.",
+   "moves": [
+    {
+     "add": "claw[0]",
+     "on": "claw_servo[0]",
+     "from": [
+      0.8141,
+      0,
+      0.5807
+     ]
+    },
+    {
+     "add": "claw[1]",
+     "on": "claw_servo[1]",
+     "from": [
+      -0.8141,
+      0,
+      0.5807
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Lock the claws to the servos",
+   "note": "Set each servo to 1500 on the tester.\nHold the claw half open, then push the arm through its bore onto the nearest tooth. The software trims the rest.\nFit the centre screw, then the M2 screw with threadlocker.",
+   "moves": [
+    {
+     "add": "claw_arm[0]",
+     "on": "claw[0]",
+     "from": "-y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "claw_arm_screw[0]",
+     "on": "claw_arm[0]",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "claw_arm[1]",
+     "on": "claw[1]",
+     "from": "+y",
+     "by": "press",
+     "with": "hand"
+    },
+    {
+     "add": "claw_arm_screw[1]",
+     "on": "claw_arm[1]",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Set the pointed pivot screws",
+   "note": "Threadlocker on the thread, none on the point.\nTighten until the claw stops rattling, then back off until it just swings freely.\nLet it set for a day.",
+   "moves": [
+    {
+     "add": "claw_point[0]",
+     "on": "claw[0]",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "claw_point[1]",
+     "on": "claw[1]",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Hang the holder in the ring",
+   "note": "Lower the ring over the holder, notches down.\nThe plain 4 mm holes go to the holder’s two posts.\nTighten until the shoulder seats, and no further: the thread is nylon.",
+   "moves": [
+    {
+     "add": "ring",
+     "on": "holder",
+     "from": "+z"
+    },
+    {
+     "add": "holder_screws[0]",
+     "on": "ring",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "holder_screws[1]",
+     "on": "ring",
+     "from": "+y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Snap the rods onto the holder",
+   "note": "Do this on the bench, with everything still in the open.\nPress each rod’s lower end onto its ball until it clicks. The two steering servos now hang from the rods.",
+   "show": [
+    "rod",
+    "holder_ball"
+   ]
+  },
+  {
+   "title": "Slide the steering unit into the tail",
+   "note": "Feed all four servo leads up first.\nHold both steering servos in against the motor holder, and push everything up from below.\nOnce their ears pass the upper brackets, slide each servo out against the wall. Turn its motor end inward a little as it goes, then slide it toward the side its arm is on.\nThreadlocker on none of these: it attacks some plastics.",
+   "moves": [
+    {
+     "add": "holder",
+     "on": "tail",
+     "from": "-z"
+    },
+    {
+     "add": "steer_servo[0]",
+     "on": "tail",
+     "from": "-z"
+    },
+    {
+     "add": "steer_servo[1]",
+     "on": "tail",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw it in from outside",
+   "note": "Two shoulder screws hold the ring. Stop when the shoulder seats: the thread is nylon.\nNip the four small servo screws down to {steer_screw.length as length (mm):1} first. Left longer, they stick out where the landing motor swings.\nThey go in through the holes in the tail’s wall. Look for the ear’s hole through each one first.",
+   "moves": [
+    {
+     "add": "ring_screws[0]",
+     "on": "tail",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "ring_screws[1]",
+     "on": "tail",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "steer_screw[0]",
+      "steer_screw[1]"
+     ],
+     "on": "steer_servo[0]",
+     "from": "+y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "steer_screw[2]",
+      "steer_screw[3]"
+     ],
+     "on": "steer_servo[1]",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Check that it swings freely",
+   "note": "Tilt the holder 10 degrees each way, in both directions.\nNothing may touch the tail. No wire may pull or rub.\nHold it still and try to wiggle it: you should feel almost nothing.",
+   "show": [
+    "holder",
+    "ring"
+   ]
+  },
+  {
+   "title": "Fix the tubes in the knuckles",
+   "note": "Sand {knuckle.socket as length} of one end of each tube, and coat it with epoxy.\nPush it right in, then drill 1.6 mm through the knuckle’s small hole into the tube.\nThe M2 screw holds the leg. The epoxy only takes up the slack.",
+   "moves": [
+    {
+     "add": "leg_tube[0]",
+     "on": "knuckle[0]",
+     "from": [
+      0.0493,
+      0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "leg_tube[1]",
+     "on": "knuckle[1]",
+     "from": [
+      -0.0493,
+      0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "leg_tube[2]",
+     "on": "knuckle[2]",
+     "from": [
+      -0.0493,
+      -0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "leg_tube[3]",
+     "on": "knuckle[3]",
+     "from": [
+      0.0493,
+      -0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "leg_screw[0]",
+     "on": "knuckle[0]",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "leg_screw[1]",
+     "on": "knuckle[1]",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "leg_screw[2]",
+     "on": "knuckle[2]",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "leg_screw[3]",
+     "on": "knuckle[3]",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Fix the leg fingers",
+   "note": "Slide each up from the foot end.\nIts ring’s lower edge goes {leg_tube.length - 93.4 as length} from that end.\nThe finger points down, on the side that faces the rocket.\nA smear of epoxy, then drill 1.6 mm into the tube and fit the M2 screw.",
+   "moves": [
+    {
+     "add": "finger[0]",
+     "on": "leg_tube[0]",
+     "from": [
+      0.0493,
+      0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "finger[1]",
+     "on": "leg_tube[1]",
+     "from": [
+      -0.0493,
+      0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "finger[2]",
+     "on": "leg_tube[2]",
+     "from": [
+      -0.0493,
+      -0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "finger[3]",
+     "on": "leg_tube[3]",
+     "from": [
+      0.0493,
+      -0.0493,
+      -0.9976
+     ],
+     "glue": true
+    },
+    {
+     "add": "finger_screw[0]",
+     "on": "finger[0]",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "finger_screw[1]",
+     "on": "finger[1]",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "finger_screw[2]",
+     "on": "finger[2]",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "finger_screw[3]",
+     "on": "finger[3]",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Snap on the feet",
+   "note": "Drill 3.2 mm across each tube, 8.5 mm from its end, in line with the hinge pin.\nPush the foot on until its two bumps click into the holes. No glue.\nStick foil tape on the side that faces the rocket.",
+   "moves": [
+    {
+     "add": "foot[0]",
+     "on": "leg_tube[0]",
+     "from": [
+      0.0493,
+      0.0493,
+      -0.9976
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "foot[1]",
+     "on": "leg_tube[1]",
+     "from": [
+      -0.0493,
+      0.0493,
+      -0.9976
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "foot[2]",
+     "on": "leg_tube[2]",
+     "from": [
+      -0.0493,
+      -0.0493,
+      -0.9976
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "foot[3]",
+     "on": "leg_tube[3]",
+     "from": [
+      0.0493,
+      -0.0493,
+      -0.9976
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Check a foot on a kitchen scale",
+   "note": "Stand the foot on the scale with the leg leaning as it lands, 55 degrees from upright.\nPress down until the tube’s end has sunk 25 mm. The scale should read 7 to 8 kg.\nLess: print the feet again with more infill. More: use less. Don’t fly until it’s right."
+  },
+  {
+   "title": "Put the springs on the knuckles",
+   "note": "One end hooks into the small hole in the knuckle’s side.\nThe other end will rest on the tail and push the leg open.",
+   "moves": [
+    {
+     "add": "leg_spring[0]",
+     "on": "knuckle[0]",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_spring[1]",
+     "on": "knuckle[1]",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_spring[2]",
+     "on": "knuckle[2]",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_spring[3]",
+     "on": "knuckle[3]",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pin the legs to the tail",
+   "note": "Push the knuckle and its spring in between the cheeks, with the leg folded, so the spring winds up.\nSqueeze the pin in with the clamp, through the spring too. It goes in from one side only, until it stops, about 2 mm below the surface.\nThe leg should spring open to about 55 degrees by itself, and stop with its long arm flat on the tail.",
+   "moves": [
+    {
+     "add": "knuckle[0]",
+     "on": "tail",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_pin[0]",
+     "on": "tail",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "press",
+     "with": "clamp"
+    },
+    {
+     "add": "knuckle[1]",
+     "on": "tail",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_pin[1]",
+     "on": "tail",
+     "from": [
+      0.7071,
+      0.7071,
+      0
+     ],
+     "by": "press",
+     "with": "clamp"
+    },
+    {
+     "add": "knuckle[2]",
+     "on": "tail",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_pin[2]",
+     "on": "tail",
+     "from": [
+      -0.7071,
+      0.7071,
+      0
+     ],
+     "by": "press",
+     "with": "clamp"
+    },
+    {
+     "add": "knuckle[3]",
+     "on": "tail",
+     "from": [
+      0.7071,
+      -0.7071,
+      0
+     ]
+    },
+    {
+     "add": "leg_pin[3]",
+     "on": "tail",
+     "from": [
+      -0.7071,
+      -0.7071,
+      0
+     ],
+     "by": "press",
+     "with": "clamp"
+    }
+   ]
+  },
+  {
+   "title": "Band the legs shut",
+   "note": "Fold all four and put the rubber band round them until the fins go on."
+  },
+  {
+   "title": "Stick the steel lid under the tray",
+   "note": "In the middle of the floor, with the high-temperature silicone.\nIt’s meant to shield the electronics from the landing motor’s last puff.",
+   "moves": [
+    {
+     "add": "tray_lid",
+     "on": "tray",
+     "from": "-z",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the battery",
+   "note": "Slide it in until the two clips snap over its top. Leave it unplugged for now.\nPad it with a strip of foam if it can move.",
+   "moves": [
+    {
+     "add": "battery",
+     "on": "tray",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the flight computer",
+   "note": "It lies flat on the three posts, with the GPS facing up.\nThe arming switch goes on the side facing you, between two posts.\nThree M2 screws hold it.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "tray",
+     "from": "+z"
+    },
+    {
+     "add": "board_screw",
+     "on": "board",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Lower the tray into the tail",
+   "note": "Feed the servo wires and the landing igniter’s lead up through the two slots at the floor’s edge, and plug them in underneath the flight computer as you go.\nThe arming switch faces you, and both steering rods are on your right.\nIt sits on the ledge inside the tail. Its four pads must sit behind the legs.",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "tail",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Plug in and test the servos",
+   "note": "Label every plug.\nPlug in the battery with no motors fitted, and check that each servo moves the right way.\nUnplug it again.",
+   "show": [
+    "board",
+    "battery"
+   ]
+  },
+  {
+   "title": "Screw on the body",
+   "note": "The arming pin’s hole goes over the switch.\nPush down hard: it squashes three small ridges on the tray, so that it can’t rattle.\nHold it down while you fit the three screws. They go through the tail and the body into the tray’s posts.",
+   "moves": [
+    {
+     "add": "body",
+     "on": "tail",
+     "from": "+z"
+    },
+    {
+     "add": "joint_screw[0]",
+     "on": "tail",
+     "from": [
+      1,
+      0,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "joint_screw[1]",
+     "on": "tail",
+     "from": [
+      -0.5,
+      0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "joint_screw[2]",
+     "on": "tail",
+     "from": [
+      -0.5,
+      -0.866,
+      0
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Push in the arming pin",
+   "note": "It slides over the switch’s lever and holds it down: pin in is safe, pin out is armed.\nCheck with a meter that it really switches.\nIt stays in whenever a motor is fitted. Pull it only on the pad, with everyone clear.",
+   "moves": [
+    {
+     "add": "arming_pin",
+     "on": "body",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Test on the ground before flying",
+   "note": "Nothing here has flown yet.\nHave someone qualified in rocketry check the build and your plan.\nFire the claws, the steel lid and one leg on a test stand first."
+  },
+  {
+   "title": "Launch day: set up the site",
+   "note": "Use a stand with an open hole or an angled deflector under the motor, never a flat plate.\nLand on bare or wet ground: dry grass will light.\nHave the extinguisher ready, and never fly on a fire-ban day."
+  },
+  {
+   "title": "Tape the landing motor",
+   "note": "Only at the launch site, with the arming pin in.\nBuild a ring of masking tape {landing_motor.tape as length (mm):1} thick and 6 mm wide round the nozzle end. It carries the motor’s push.\nPut one wrap round the top so it’s snug."
+  },
+  {
+   "title": "Load the landing motor",
+   "note": "Open the claws fully by hand.\nPush the motor up into the holder until the tape ring stops.",
+   "moves": [
+    {
+     "add": "landing_motor",
+     "on": "holder",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Screw on the heat shield",
+   "note": "Open the claws fully. Bring it up between them with its long ends crosswise.\nJust below the holder, turn it a quarter turn, then lift it on.\nA fibreglass washer goes between it and each post.\nTake it off again to change the motor.",
+   "moves": [
+    {
+     "add": "shield_washer",
+     "on": "holder",
+     "from": "-z"
+    },
+    {
+     "add": "shield",
+     "on": "shield_washer",
+     "from": "-z"
+    },
+    {
+     "add": "shield_screw",
+     "on": "shield",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Load the first motor in the fins",
+   "note": "Drop the steel lid in first, up against the step.\nThen the motor, nozzle down, with one wrap of tape so it’s snug.\nThe lid is meant to stop it lighting the landing motor.",
+   "moves": [
+    {
+     "add": "sleeve_lid",
+     "on": "fins",
+     "from": "-z"
+    },
+    {
+     "add": "first_motor",
+     "on": "fins",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "On the pad: fit the landing igniter",
+   "note": "Arming pin in, everyone else clear.\nPush it into the landing motor and tape its wires so they lead out sideways.\nPlug it into the lead from the tray.",
+   "do": {
+    "tool": "hand",
+    "does": "nothing",
+    "at": [
+     [
+      0,
+      0,
+      1
+     ]
+    ],
+    "from": "-z"
+   }
+  },
+  {
+   "title": "Clip on the drop-off fins",
+   "note": "Hold the legs folded and take off the rubber band.\nSlide the fins up until each finger sits inside its small dish and the sleeve touches the heat shield. The igniter wires leave through a sleeve window.\nClose the claws round the collar.\nThe leg springs push the fins down a little: that’s what frees them later.",
+   "moves": [
+    {
+     "add": "fins",
+     "on": "shield",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Fit the first motor’s igniter last",
+   "note": "Only once everything else is done and the rocket stands on its launch stand.\nClip on the launch controller with its key out. Pull the arming pin last, then walk well back.\nIf it doesn’t light, take the key out and wait a minute before you go near.",
+   "do": {
+    "tool": "hand",
+    "does": "nothing",
+    "at": [
+     [
+      0,
+      0,
+      -125
+     ]
+    ],
+    "from": "-z"
+   }
+  },
+  {
+   "title": "After it lands, wait ten minutes",
+   "note": "The claws stay hot enough to burn you.\nThen push the arming pin back in, open the claws and unplug the battery, so heat doesn’t soak into the claw servos.",
+   "show": [
+    "claw"
+   ]
+  }
+ ],
+ "flexible": [
+  "arm_ball",
+  "claw",
+  "rod",
+  "steer_arm",
+  "steer_servo"
+ ]
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Foot" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  color "#f3efe4"
+  made by print(walls: 3, infill: 8)
+  // Prints neck down. Three walls and a light gyroid infill push back 60 to 75 N once squashed 12 to 26 mm (an estimate: check it on a scale)
+  param ball_r: length = 22 in 18..24 "Ball radius"
+  param reach: length = 29 in 18..34 "Ball's middle, past the tube's end"
+  param neck: length = 14 in 12..24 "Neck length"
+  param bore_d: length = 12.2 in 12..12.6 "Tube socket"
+  // The tube's end is the origin. An open leg's tube end is 32.9 mm off the ground, so the foot can squash 28 mm
+  let edge = ball_r * cos(45 deg)
+  sketch half_view on xz {
+    half = path([0, -reach - ball_r], arc([edge, -reach + edge], center: [0, -reach], way: ccw), line([7.9, -reach + 2 * edge - 7.9]), line([7.5, neck]), line([bore_d / 2, neck]), line([bore_d / 2, 0]), line([0, 0]))
+  }
+  foot = revolve(half_view, axis: y)
+  // Two bumps click into holes in the tube, so the foot stays on without glue
+  sketch bump_view on xz(bore_d / 2 - 0.9) { bump = circle(d: 2.8, center: [0, 8.5]) }
+  bump = extrude(bump_view, 1.2)
+  bump_2 = spin(bump, count: 2, about: z)
+  frame print_bed = place(origin: [6.8, 0, neck], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

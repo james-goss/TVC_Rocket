@@ -1,0 +1,20 @@
+partdown 2
+part "Leg tube" {
+  bought
+  designation "Carbon fibre tube 12 x 10 mm, cut to {length} mm"
+  material "carbon fibre tube" (density: 0.00155 g/mm3)
+  color "#3a3e44"
+  param length: length = 269 in 200..320 "Length"
+  sketch plan on xy { ring = circle(d: 12) - circle(d: 10) }
+  tube = extrude(plan, length, down: true)
+  // Screw holes for the knuckle and the finger, on the side that bends least, and two for the foot's bumps
+  frame screw_side = place(origin: [0, -6, -8], z: [0, -1, 0], x: [1, 0, 0])
+  knuckle_hole = hole(screw_side, at: [0, 0], d: 1.6, depth: 3)
+  frame finger_side = place(origin: [0, -6, -87.5], z: [0, -1, 0], x: [1, 0, 0])
+  finger_hole = hole(finger_side, at: [0, 0], d: 1.6, depth: 3)
+  sketch foot_view on xz { holes = circle(d: 3.2, center: [0, 8.5 - length]) }
+  foot_holes = cut(foot_view)
+  frame top_end = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame foot_end = place(origin: [0, 0, -length], z: [0, 0, -1], x: [1, 0, 0])
+  frame tab = place(origin: [0, 0, -87], z: [0, 0, 1], x: [1, 0, 0])
+}

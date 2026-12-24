@@ -1,0 +1,20 @@
+partdown 2
+part "Leg finger" {
+  material "PAHT-CF"
+  color "#2b2e32"
+  made by print(walls: 4, infill: 100)
+  // Glued on the leg tube. Its rounded tip rests inside a dish on the fins, which holds the leg shut until they fall
+  sketch clip_plan on xy(-6.4) { ring = circle(r: 7.7) }
+  clip = extrude(clip_plan, 12)
+  sketch finger_view on xz {
+    finger = path([-5.227, 3.833], line([-7.92, 1.154]), line([-15.461, -6.338]), line([-18.206, -9.755]), line([-22.186, -16.494]), line([-24.206, -23.544]), arc([-20.419, -22.459], center: [-22.408, -22.668], way: ccw), line([-17.656, -18.028]), line([-13.813, -9.395]), line([-12.655, -5.134]), line([-5.897, -5.754]))
+  }
+  finger = extrude(finger_view, 6, both: true)
+  bore = hole(clip.top, at: [0, 0], d: 12.2)
+  // One M2 screw locks it to the tube
+  frame screw_face = place(origin: [0, -7.9, -0.5], z: [0, -1, 0], x: [1, 0, 0])
+  lock_hole = hole(screw_face, at: [0, 0], d: 1.6, depth: 3, counterbore_d: 4.4, counterbore_depth: 0.6)
+  frame lock = place(origin: [0, -7.3, -0.5], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(clip.top, at: [0, 0])
+}
