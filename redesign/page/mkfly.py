@@ -3,7 +3,7 @@ s=open('index_v16_final.html').read()
 def R(a,b,n=1):
     global s; assert s.count(a)==n,(s.count(a),a[:80]); s=s.replace(a,b)
 # rocket pieces go in their own group so a flight can move them
-i=s.index("const M=(c,o)");j=s.index("let wantF=false,")
+i=s.index("const M=(c,o)");j=s.index("let th=.6,")
 s=s[:i]+"const RK=new THREE.Group();S.add(RK);\n"+s[i:j].replace("S.add(","RK.add(").replace("const ground=add(S,","const ground=add(RK,")+s[j:]
 R("function draw(){const W0","function drawParts(){const W0")
 i=s.index(" drives.forEach(q=>{const r=solve(0,0,q.k);");j=s.index("\n",i)
@@ -49,7 +49,7 @@ function drawFly(){const W0=w.clientWidth,h=w.clientHeight;if(!W0)return;R.setSi
  const ax=g(7)*D,az=-g(8)*D;setGimbal(ax,az);
  const burnt=!!a[19],th1=g(9),since=ft-f.drop;
  claws.forEach(c=>c.rotation.z=(burnt?mix(CL1,2+9*Math.min(1,Math.abs(g(10))/55),ease(since/.8)):mix(CL0,CL1,ease((since+.12)/.12)))*D);
- legs.forEach((q,n)=>q.v.rotation.z=g(11+n)*D);noseG.position.y=trayG.position.y=0;{const up=mode==='fly'&&f.up;setAdd(up,up);if(up){grids.forEach(v=>v.rotation.z=(-90+90*ease((ft-f.drop-.15)/.5))*D);const on=ft>f.coast-.4&&ft<f.land;props.forEach((r,n)=>{if(on)r.rotation.z=ft*(n?41:37);});}}flagG.visible=false;screwG.children.forEach(o=>o.position.set(0,0,0));
+ legs.forEach((q,n)=>q.v.rotation.z=g(11+n)*D);noseG.position.y=trayG.position.y=0;flagG.visible=false;screwG.children.forEach(o=>o.position.set(0,0,0));
  body.visible=true;ground.visible=spot.visible=false;
  // first motor
  const fl=1+.12*Math.sin(ft*91)+.08*Math.sin(ft*57);
@@ -135,7 +135,7 @@ s=s[:i]+'''<div id="uiF">
 R('<div id="wrap12">','<div class="btn tabs"><button id="mF" aria-pressed="true">Flight</button><button id="mP" aria-pressed="false">Parts</button><button id="mV" aria-pressed="false">Old vs new</button></div>\n<div id="wrap12"><div id="hud"><div id="hud1"></div><div id="hud2"></div></div>')
 R("canvas{width","#wrap12{position:relative}#wrap12.sky{background:linear-gradient(#8fbfdd,#cfe3ee 70%)}#hud{position:absolute;left:12px;top:10px;pointer-events:none;color:#14222c;font-size:14px;line-height:1.45;background:rgba(255,255,255,.72);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}#hud1{font-weight:600;font-size:15px}[hidden]{display:none!important}.btn.tabs{margin:0 0 10px;grid-template-columns:repeat(3,minmax(0,1fr))}.tabs button{padding:8px 4px}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}table{width:100%;border-collapse:collapse;margin:6px 0 0;font-size:15px;line-height:1.35;font-variant-numeric:tabular-nums}th,td{text-align:left;vertical-align:top;padding:9px 8px 9px 0;border-bottom:1px solid var(--line);font-weight:400}thead th{font-weight:600;color:var(--soft)}td:last-child{font-weight:600}th:first-child{width:44%}.fly{grid-template-columns:auto minmax(0,1fr) 3.4em}.go{background:var(--hot);border-color:var(--hot);color:light-dark(#fff,#120d0b);min-width:104px}.sel{font-size:14px;color:var(--soft)}select{width:100%;min-height:44px;margin:2px 0 10px;padding:8px 10px;font:600 16px/1.2 inherit;font-family:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}#ffact{margin:12px 0 0}\ncanvas{width")
 s=re.sub(r"<title>.*?</title>","<title>Rocket flight replay</title>",s)
-s=re.sub(r"<h1>.*?</h1>\n<p>.*?</p>","<h1>Rocket flight replay</h1>\n<p>Press Play. Drag to look around, pinch to zoom.<br>Version 16: half the servo movement, no wind meter and fewer parts. Two add-ons that cut the lean are ready for you to look at, in Parts.</p>",s)
+s=re.sub(r"<h1>.*?</h1>\n<p>.*?</p>","<h1>Rocket flight replay</h1>\n<p>Press Play. Drag to look around, pinch to zoom.<br>Version 16, locked in: half the servo movement, no wind meter and fewer parts. No add-ons.</p>",s)
 s=re.sub(r'(<meta name="claude:search" content=").*?"',r'\1Interactive 3D replay of simulated flights of a hobby landing rocket, from launch to touchdown. Choose a flight by wind strength, play, scrub or slow it down, and follow the rocket or see the whole path. A parts viewer shows the legs, fins, claws and gimbal."',s)
 R('<button id="rs12">Reset view</button>','<button id="rs12">Reset view</button>\n<button id="seeP" class="wide" aria-pressed="false">See inside the tail</button>')
 R("canvas{width",".btn+p,table+p{margin-top:14px}.wide{grid-column:1/-1}#fsel{width:100%;max-width:100%;min-width:0;text-overflow:ellipsis}canvas{width")

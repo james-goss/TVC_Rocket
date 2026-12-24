@@ -53,7 +53,7 @@ The parts and sizes are in [PARTS.md](PARTS.md).
 | Typical distance, wind 5 to 7 m/s | 16 m | 22 m | 14 m |
 | Typical height | 61 m | 60 m | 54 m |
 
-The add-ons are **not in the design**. They wait for a yes or no: two side fans in cross tunnels (centres 288 and 330 mm up, 38 mm across, about 17 g of push each) and four fold-out grid fins (hinge 358 mm up). Settings are in `config/v16_with_addons.cfg`.
+**Decided: no add-ons.** Version 16 stays simple. What was tried: two side fans in cross tunnels (centres 288 and 330 mm up, 38 mm across, about 17 g of push each) and four fold-out grid fins (hinge 358 mm up). Settings are in `config/v16_with_addons.cfg`.
 
 Harder cases, 140 flights each, without and with the add-ons: 50 g heavier 99.3% and 99.3% (52 m and 48 m high), claws 15% weaker 97.9% and 99.3%, twice the play in every joint 98.6% and 99.3%. Add-ons at half strength: 100%, 25 degrees of lean.
 
@@ -72,7 +72,7 @@ These numbers depend on guesses that only tests can settle, mainly how much thru
 ## Decided on 24 December 2026
 
 - **Interlocking claws: in.** They hold the first motor at 35.5 degrees and open to 40 to let it go. To make room, the grip collar and fins sit lower, the tail wall ends 9 mm higher and the gimbal ring has four notches. The claws may only open to 40 degrees with the gimbal centred (within about 5 degrees), or they touch the ring.
-- **Fold-out grid fins: out for now.** Shown again in Version 16 together with the side fans, because the goal is now less lean. Waiting for a decision.
+- **Side fans and fold-out grid fins: out.** They cut the lean, but add too much to the rocket. The simple Version 16 is the design.
 - **Wind meter: out.** Too fiddly and unreliable. The rocket works out the wind itself.
 
 ## Run it
@@ -85,10 +85,14 @@ lab_sim redesign/config/v16.cfg replay 74136
 
 `motors/` must be reachable from the folder you run in (link it from `firmware/motors`). The scripts in `tools/` still contain paths from the temporary folder they were written in.
 
-## Still open
+## Next steps
 
-1. **Choose the flight computer.** The tray holds space for a board up to about 36 x 76 mm. It needs an IMU, barometer, GPS, four servo outputs, an igniter output for the landing motor and 7.4 V for the servos.
-2. **Real CAD.** Printable and orderable files for every custom part.
-3. **Port the software fixes** from `sim/flight_software` into `firmware/flight_software`, without the lab-only options.
-4. **Parachute for the first climb tests.** This design has none, and the one-piece nose cannot eject one. The first flights need a separate test nose.
-5. **Ground tests:** claw static fire, fin swing test, leg opening and drop test, gimbal check with a dummy motor, and the hot gas from the top of the landing motor.
+In this order, so the biggest unknowns are settled before money goes into the rest.
+
+1. **Real CAD of the claws, gimbal ring, motor holder and heat shield**, plus a simple stand to hold them for a test firing.
+2. **Claw test firing.** Measure how much thrust the closed claws really block, whether they move freely when hot, and how much steel is lost. Every landing number depends on this.
+3. **Flight controller.** Board up to about 36 x 76 mm with a motion chip, barometer, GPS chip, four servo outputs, an igniter output for the landing motor, arming, and 7.4 V for the servos. This can run alongside steps 1 and 2.
+4. **Real CAD and prints of the rest**: tail, body, tray, legs, feet, drop-off fins.
+5. **Ground tests:** leg opening, drop test, fin swing test, gimbal check with a dummy motor, and the hot gas from the top of the landing motor.
+6. **Port the software** from `sim/flight_software` into `firmware/flight_software`, without the lab-only options, and run it on the real board against the simulator.
+7. **First flights climb only, with a parachute.** This design has none and the one-piece nose cannot eject one, so it needs a separate test nose. Landing attempts come after that. Check the launch rules with a local rocketry club first.
