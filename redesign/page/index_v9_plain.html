@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Rocket nose petals</title>
+<meta name="claude:search" content="Interactive 3D model of a hobby landing rocket with four nose petals that lie flush in the skin and open like a shuttlecock on the way down. Play the first motor dropping away, zoom to the petals, see them from below, hide them to compare, or pull them apart. Folding legs and fins are in place.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d0b);--ink:light-dark(#171311,#f7f1ee);--soft:light-dark(#5c524d,#b9aca6);--line:light-dark(#d9d0cb,#40342f);--hot:light-dark(#d43a10,#ff6a40);--stage:light-dark(#f3eeeb,#1f1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1000px;margin:0 auto;padding:16px 16px 40px}
+h1{font:800 34px/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;margin:0 0 6px;text-wrap:balance}
+p{margin:0 0 12px;color:var(--soft);max-width:62ch}
+#wrap12{height:min(56vh,560px);min-height:300px;margin:0 -16px;background:var(--stage);touch-action:none;cursor:grab}
+canvas{width:100%;height:100%;display:block}
+.ctl{display:grid;grid-template-columns:auto minmax(0,1fr) 3em;gap:0 12px;align-items:center;margin:10px 0}
+.ctl span{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+input{width:100%;height:44px;margin:0;accent-color:var(--hot)}
+.btn{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+button{min-height:44px;padding:8px 12px;font:600 15px/1.2 inherit;font-family:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.one{grid-template-columns:auto minmax(0,1fr) 7em}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:18px 0 0;font-size:14px;color:var(--soft)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+</style></head><body><main>
+<h1>Landing rocket</h1>
+<p>Tap Drop motor and open. Drag to turn it, pinch to zoom.</p>
+<div id="wrap12"><canvas id="cv12" role="img" aria-label="3D model of the landing rocket with folding legs" style="width:100%;height:100%;display:block"></canvas></div>
+<div class="ctl one">
+<label for="fl12">Flight</label><input type="range" id="fl12" min="0" max="100" step="1" value="100"><span id="vf12">ready to land</span>
+</div>
+<div class="btn">
+<button id="go12">Drop motor and open</button>
+<button id="zh12">Zoom to the nose</button>
+<button id="zc12">View from below</button>
+<button id="px12" aria-pressed="false">Lift the nose off</button>
+<button id="rs12">Reset view</button>
+</div>
+<div class="key">
+<span><i style="background:#d3cec6;outline:1px solid var(--line)"></i>Body tube and nose cone</span>
+<span><i style="background:#e0dcd5;outline:1px solid var(--line)"></i>Fins, drop off with the first motor</span>
+<span><i style="background:#2b2e32;outline:1px solid var(--line)"></i>Folding legs (4)</span>
+</div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const $=i=>document.getElementById(i),w=$('wrap12'),cv=$('cv12'),sl=$('fl12'),D=Math.PI/180,PI=Math.PI,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(30,1,5,5000);
+S.add(new THREE.HemisphereLight(0xffffff,0x808080,.8));const l=new THREE.DirectionalLight(0xffffff,.65);l.position.set(80,120,90);S.add(l);const l2=new THREE.DirectionalLight(0xffffff,.45);l2.position.set(-60,-120,60);S.add(l2);
+const M=(c,o)=>new THREE.MeshStandardMaterial({color:c,roughness:.5,metalness:.1,transparent:o<1,opacity:o,side:THREE.DoubleSide,depthWrite:!(o<1)});
+const hold=M(0x9a9a9a,1),steel=M(0xc3c8cb,1),dark=M(0x5f6a70,1),blue=M(0x378ADD,1),blue2=M(0x85B7EB,1),pinM=M(0x7d8388,1),motor=M(0xb8876a,1),ringM=M(0x1D9E75,1),rodM=M(0x2f3236,1),bodyM=M(0x888780,.16),fire=M(0xEF9F27,.5),padM=M(0xE5B63C,1);
+const add=(p,g,m,x,y,z)=>{const o=new THREE.Mesh(g,m);o.position.set(x||0,y||0,z||0);p.add(o);return o;};
+const ex=(s,z0,z1,b)=>{b=b||0;const g=new THREE.ExtrudeGeometry(s,{depth:z1-z0-2*b,bevelEnabled:b>0,bevelSize:b,bevelOffset:-b,bevelThickness:b,bevelSegments:3,curveSegments:48});g.translate(0,0,z0+b);return g;};
+const up=(s,y0,y1,b)=>{const g=ex(s,-y1,-y0,b);g.rotateX(PI/2);return g;};
+const upf=(s,a,b)=>{const g=ex(s,a,b,.4);g.rotateX(PI/2);g.scale(1,-1,1);return g;};
+const cz=(p,r,z0,z1,m,x,y)=>{const o=add(p,new THREE.CylinderGeometry(r,r,Math.abs(z1-z0),36),m,x,y,(z0+z1)/2);o.rotation.x=PI/2;return o;};
+const cxl=(p,r,x0,x1,m,y,z)=>{const o=add(p,new THREE.CylinderGeometry(r,r,Math.abs(x1-x0),36),m,(x0+x1)/2,y,z);o.rotation.z=PI/2;return o;};
+const box=(x0,y0,x1,y1,r)=>{const s=new THREE.Shape();s.moveTo(x0+r,y0);s.lineTo(x1-r,y0);s.absarc(x1-r,y0+r,r,-PI/2,0,false);s.lineTo(x1,y1-r);s.absarc(x1-r,y1-r,r,0,PI/2,false);s.lineTo(x0+r,y1);s.absarc(x0+r,y1-r,r,PI/2,PI,false);s.lineTo(x0,y0+r);s.absarc(x0+r,y0+r,r,PI,1.5*PI,false);return s;};
+const annulus=(a,b)=>{const s=new THREE.Shape();s.absarc(0,0,b,0,2*PI);const h=new THREE.Path();h.absarc(0,0,a,0,2*PI,true);s.holes.push(h);return s;};
+const PV=8,ringG=new THREE.Group(),holdG=new THREE.Group(),H=new THREE.Group(),ringIn=new THREE.Group(),body=new THREE.Group(),shieldG=new THREE.Group(),clawG=new THREE.Group();
+S.add(ringG,body);ringG.add(ringIn,holdG);holdG.add(H,clawG);H.position.y=clawG.position.y=-PV;
+add(ringIn,up(annulus(30.8,35),-3.5,4.5,.6),ringM);
+const inner=[1,-1].map(k=>{const g=new THREE.Group();ringIn.add(g);cz(g,2,k*25,k*35.2,pinM,0,0);cz(g,3.5,k*34,k*35.8,pinM,0,0);return g;});
+const outer=[1,-1].map(k=>{const g=new THREE.Group();S.add(g);g.position.y=PV;cxl(g,2,k*32,k*39.4,pinM,0,0);cxl(g,3.5,k*39,k*40.8,pinM,0,0);cxl(g,3.4,k*35.2,k*37,hold,0,0);return g;});
+add(H,up(annulus(14.8,17),2.4,48,.5),hold);add(H,new THREE.CylinderGeometry(14.4,14.4,112,64),motor,0,58,0);
+[1,-1].forEach(k=>{cz(H,4.5,k*15,k*30,hold,0,PV);const t=new THREE.Shape();[[4,14],[14.5,9],[14.5,22.6],[13,24],[9.6,24],[4,16.6]].forEach((p,i)=>i?t.lineTo(p[0],k*p[1]):t.moveTo(p[0],k*p[1]));t.closePath();add(H,upf(t,19.5,26.5),hold);cxl(H,1,14,20.8,pinM,23,k*21);add(H,new THREE.SphereGeometry(2.4,24,18),pinM,18,23,k*21);});
+[0,PI].forEach(a=>{const q=new THREE.Group();q.rotation.y=a;H.add(q);add(q,ex(box(10,16,25.6,32,3),-10.6,10.6,.8),hold);add(q,ex(box(12,4.8,24.2,22,3.6),-10.8,-8.7,.3),hold);add(q,ex(box(16,4.4,24,28,.6),-8.4,8.4,.4),blue2);cz(q,3.8,8.4,10.1,pinM,20,9);cz(q,4.5,10.1,11.1,padM,20,9);});
+[1,-1].forEach(k=>{const p=add(H,new THREE.CylinderGeometry(2.3,2.3,14.4,24),hold,k*12.5,8.8,k*11.3);const n=add(shieldG,new THREE.CylinderGeometry(1.9,1.9,1.3,24),pinM,k*12.5,-.55,k*11.3);});
+H.add(shieldG);{add(shieldG,up(annulus(8,18),.1,1.6,.3),dark);const t=box(-26.5,-10.4,26.5,10.4,4),h=new THREE.Path();h.absarc(0,0,8,0,2*PI,true);t.holes.push(h);add(shieldG,up(t,.15,1.55,.3),dark);}
+const PX=20,PY=9,W=14,T=5,RIB=2.8;
+// One claw shape, used twice: the second is the same part turned half a turn about the rocket's axis
+function clawGeo(){const side=[[3.99,-31.4],[7.26,-29.94],[10.18,-27.78],[12.62,-25.18],[14.48,-22.14],[15.9,-18.2],[16.7,-13.5],[17.1,-7],[17.3,1],[17.5,9]],P=side.slice(0,7).reverse().map(p=>[-p[0],p[1]]).concat([[0,-31.9]],side);
+ const crv=new THREE.SplineCurve(P.map(p=>new THREE.Vector2(p[0]-PX,p[1]-PY)));crv.arcLengthDivisions=800;const len=crv.getLength(),N=400,I=[],O=[];
+ for(let i=0;i<=N;i++){const p=crv.getPointAt(i/N),t=crv.getTangentAt(i/N);I.push(p);O.push(new THREE.Vector2(p.x+T*t.y,p.y-T*t.x));}
+ let u0=0,sa=0;for(let i=0;i<=N;i++){if(I[i].x+PX<0)u0=i/N*len;if(I[i].x+PX<0||I[i].y+PY<-15.5)sa=i/N*len;}
+ const at=(A,u)=>{const f=Math.max(0,Math.min(N-1e-6,(u+u0)/len*N)),i=Math.floor(f);return A[i].clone().lerp(A[i+1],f-i);};sa-=u0;
+ const sc=3,end=len-u0,edge=()=>.3,zi=d=>d<=0?0:Math.min(W-RIB,d<1.2?Math.sqrt((d+3)*(d+3)-9):d+Math.sqrt(4.2*4.2-9)-1.2),nt=30,n=130,m=56,pos=[],idx=[];
+ const pt=(i,j,k,sg)=>{let z,u,e=9;if(i<=nt){z=W*j/m;const s0=edge(sg*z);u=s0+(sc-s0)*i/nt;e=(u-s0)*1;}else{u=sc+(end-sc)*(i-nt)/(n-nt);const z0=zi(u-sa);z=z0+(W-z0)*j/m;if(z0>0)e=(z-z0)*.8;}e=Math.min(e,W-z);const r=.6,c=e<r?(r-r*Math.sqrt(Math.max(0,1-(1-e/r)*(1-e/r))))/T:0,a=at(I,u),b=at(O,u),p=a.lerp(b,k?1-c:c);return [p.x,p.y,sg*z];};
+ const g=(A,B,f)=>{const b=pos.length/3;for(let i=0;i<=A;i++)for(let j=0;j<=B;j++)pos.push(...f(i,j));for(let i=0;i<A;i++)for(let j=0;j<B;j++){const a=b+i*(B+1)+j;idx.push(a,a+1,a+B+1,a+1,a+B+2,a+B+1);}};
+ [1,-1].forEach(sg=>{[0,1].forEach(k=>g(n,m,(i,j)=>pt(i,j,k,sg)));g(n,1,(i,k)=>pt(i,m,k,sg));g(n-nt-1,1,(i,k)=>pt(i+nt+1,0,k,sg));g(m,1,(j,k)=>pt(0,j,k,sg));});
+ const o=new THREE.BufferGeometry();o.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));o.setIndex(idx);o.computeVertexNormals();return o;}
+const er=annulus(1.5,4.6),shell=clawGeo(),claws=[0,PI].map(a=>{const g=new THREE.Group();g.rotation.y=a;clawG.add(g);const c=new THREE.Group();c.position.set(PX,PY,0);g.add(c);add(c,shell,steel);add(c,ex(er,W-RIB,W,.5),steel);add(c,ex(er,-W,-W+RIB,.5),steel);cz(c,3.5,-W-1.8,-W,pinM,0,0);cz(c,1.7,W,W+1.4,pinM,0,0);[-3.1].forEach(y=>cz(c,1.7,W,W+1.2,pinM,0,-y));return c;});
+const jet=add(clawG,new THREE.CylinderGeometry(3.4,4.2,22,40,1,true),fire,0,-11,0),spot=add(clawG,new THREE.CylinderGeometry(4.2,4.2,.6,48),M(0xEF9F27,1),0,-20,0);
+const YS=53,ZS=31,XB=18,L=10,YL=23,ZB=21,RL=YS-YL;
+const drives=[1,-1].map(k=>{const g=new THREE.Group();S.add(g);add(g,ex(box(-6.6,33.8,10.6,57.7,.6),k>0?26.9:-35.1,k>0?35.1:-26.9,.4),blue);
+ const a=new THREE.Group();a.position.set(0,YS,k*ZS);g.add(a);const s=new THREE.Shape(),d=Math.acos((3.4-2)/L);s.absarc(0,0,3.4,d,2*PI-d,false);s.absarc(L,0,2,-d,d,false);s.closePath();
+ const q=ex(s,10.8,13.4,.25);q.applyMatrix4(new THREE.Matrix4().makeBasis(V3(0,0,-k),V3(0,1,0),V3(1,0,0)));add(a,q,pinM);cxl(a,1,13.2,20.8,pinM,0,-k*L);add(a,new THREE.SphereGeometry(2.4,24,18),pinM,XB,0,-k*L);
+ const rod=new THREE.Group();S.add(rod);add(rod,new THREE.CylinderGeometry(1,1,RL-12,20),steel);[1,-1].forEach(e=>{const h=annulus(2.1,3.75);add(rod,ex(h,-2.2,2.2,.4),rodM,0,e*RL/2,0).rotation.y=PI/2;add(rod,new THREE.CylinderGeometry(1.9,2.3,8,24),rodM,0,e*(RL/2-7),0);});return {g,a,rod,k};});
+const lathe=(p,m,q)=>add(q,new THREE.LatheGeometry(p.map(v=>new THREE.Vector2(v[0],v[1])),96),m);
+const skin=M(0xd3cec6,1),legM=M(0x2b2e32,1),foam=M(0xf3efe4,1),springM=M(0xD85A30,1),finM=M(0xe0dcd5,1);
+lathe([[36.9,-6],[39.75,-6],[39.75,84],[36.9,84],[36.9,-6]],bodyM,body);{const t=add(body,new THREE.TorusGeometry(39.6,.35,8,96),M(0x888780,.7),0,-6,0);t.rotation.x=PI/2;}
+const topG=new THREE.Group();S.add(topG);lathe([[36.9,84],[39.75,84],[39.75,136],[36.9,136],[36.9,84]],hold,topG);
+// Plain body tube, then the nose cone printed as one piece
+const SEAM=341;
+lathe([[36.9,136.4],[39.7,136.4],[39.7,SEAM-.4],[36.9,SEAM-.4],[36.9,136.4]],skin,topG);
+const noseG=new THREE.Group(),nfG=new THREE.Group();S.add(noseG);noseG.add(nfG);
+lathe([[36.9,SEAM],[39.7,SEAM],[39.7,389.4]].concat([...Array(41)].map((_,i)=>{const L=119,b=39.7,q=(b*b+L*L)/(2*b),y=L*i/40;return [Math.max(0,Math.sqrt(q*q-y*y)+b-q),389.4+y];})),skin,noseG);
+lathe([[35.4,SEAM-14],[36.7,SEAM-14],[36.7,SEAM+4],[35.4,SEAM+4],[35.4,SEAM-14]],skin,noseG);
+// Landing legs: fold DOWN beside the first motor. The ground pushes them open against the body, so there is no lock
+const HR=48,HY=100,LL=305,FOLD=4,OPEN=55;
+const kn=new THREE.Shape();kn.moveTo(-8,-40);kn.lineTo(-8,0);kn.quadraticCurveTo(-7.6,7.5,0,10.4);kn.lineTo(6.7,14.8);kn.lineTo(19,23.4);kn.quadraticCurveTo(21.4,23.6,20.8,20);kn.quadraticCurveTo(16,2,9.5,-12);kn.lineTo(9.5,-40);kn.closePath();
+const ck=new THREE.Shape();ck.moveTo(38,84.5);ck.quadraticCurveTo(50,86,55.4,95.6);ck.absarc(HR,HY,8.4,-.55,1.9,false);ck.lineTo(38,118);ck.closePath();
+const legs=[45,135,225,315].map(a=>{const q=new THREE.Group();q.rotation.y=a*D;S.add(q);[[8.9+3,12+4],[-16,-12]].forEach(z=>add(q,ex(ck,z[0],z[1],.6),hold));
+ const pin=new THREE.Group();q.add(pin);cz(pin,2,-16.4,16.4,pinM,HR,HY);cz(pin,3.4,-17.8,-16,pinM,HR,HY);
+ const v=new THREE.Group();v.position.set(HR,HY,0);q.add(v);const k=new THREE.Group(),t=new THREE.Group(),f=new THREE.Group(),sp=new THREE.Group();v.add(k,t,f,sp);
+ add(k,ex(kn,-11.6,8,1.4),legM);
+ add(t,new THREE.CylinderGeometry(7,7,LL-30,40),M(0x3a3e44,1),0,-(LL-30)/2-20,0);
+ {const c=new THREE.Shape();[[-6.5,-162],[-15.4,-164],[-15.4,-177],[-12.9,-177],[-12.9,-170],[-6.5,-174]].forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();add(t,ex(c,-2.5,2.5,.4),legM);add(t,new THREE.CylinderGeometry(8.4,8.4,14,40),legM,0,-168,0);}
+ add(f,new THREE.SphereGeometry(20,40,28),foam,0,-LL,0);
+ for(let i=0;i<3;i++)add(sp,new THREE.TorusGeometry(3.3,.45,8,32),springM,0,0,9+i*1.05);
+ return {v,k,t,f,sp,pin};});
+// First motor in its drop-off fin sleeve. The fin tips hold the legs shut
+const drop=new THREE.Group();S.add(drop);add(drop,new THREE.CylinderGeometry(14.5,14.5,113,48),motor,0,-69.5,0);lathe([[14.8,-126],[16,-126],[16,-31],[19,-29],[19,-25],[16,-23],[16,-16],[14.8,-16],[14.8,-126]],finM,drop);
+{const f=new THREE.Shape();f.moveTo(15.5,-46);f.quadraticCurveTo(42,-62,82,-116);f.quadraticCurveTo(84,-141,81,-166);f.quadraticCurveTo(46,-134,15.5,-126);f.closePath();[0,90,180,270].forEach(a=>{const q=new THREE.Group();q.rotation.y=a*D;drop.add(q);add(q,ex(f,-.8,.8,.3),finM);});
+ const h=new THREE.Shape();[[15.5,-56],[43.6,-74],[48.4,-74],[48.4,-65],[51,-65],[51,-82],[46,-84],[15.5,-78]].forEach((p,i)=>i?h.lineTo(p[0],p[1]):h.moveTo(p[0],p[1]));h.closePath();[45,135,225,315].forEach(a=>{const q=new THREE.Group();q.rotation.y=a*D;drop.add(q);add(q,ex(h,-1.2,1.2,.3),finM);});}
+const ground=add(S,new THREE.RingGeometry(292,298,96),M(0x888780,.55),0,HY-LL*Math.cos(OPEN*D)-20,0);ground.rotation.x=PI/2;
+const P0=(ax,az,k)=>{const p=V3(XB,YL-PV,k*ZB);p.applyAxisAngle(V3(0,0,1),az).applyAxisAngle(V3(1,0,0),ax);p.y+=PV;return p;};
+function solve(ax,az,k){const q=P0(ax,az,k),A=b=>V3(XB,YS+L*Math.sin(b),k*(ZS-L*Math.cos(b)));let lo=-1.2,hi=1.2;for(let i=0;i<40;i++){const b=(lo+hi)/2;if(A(b).distanceTo(q)>RL)hi=b;else lo=b;}const b=(lo+hi)/2;return [b,A(b),q];}
+let th=.6,ph=1.42,dist=900,ty=-10,tx=0,tzv=0,x=0,tg=0,play=0,hide=false;const calm=document.documentElement.hasAttribute('data-reduce-motion')||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ease=v=>{v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
+function draw(){const W0=w.clientWidth,h=w.clientHeight;if(!W0)return;R.setSize(W0,h,false);C.aspect=W0/h;C.updateProjectionMatrix();
+ const p=+sl.value/100,legA=FOLD+(OPEN-FOLD)*ease((p-.14)/.56),d=Math.max(0,p-.06)/.94;
+ $('vf12').textContent=p<.06?'climbing':p<.7?'opening up':'ready to land';
+ drop.position.y=-900*d*d-60*d;drop.visible=p<.8;ground.visible=p>.75;jet.visible=p>.9;spot.visible=false;
+ claws.forEach(c=>c.rotation.z=(p<.05?20.6:p<.5?24.8:p<.8?24.8-20.8*(p-.5)/.3:4)*D);
+ drives.forEach(q=>{const r=solve(0,0,q.k);q.a.rotation.x=q.k*r[0];q.rod.position.copy(r[1]).add(r[2]).multiplyScalar(.5);q.rod.quaternion.setFromUnitVectors(V3(0,1,0),r[1].clone().sub(r[2]).normalize());});
+ legs.forEach(q=>{q.v.rotation.z=legA*D;});noseG.position.y=70*x;
+ 
+ C.up.set(0,1,0);C.position.set(tx+dist*Math.sin(ph)*Math.sin(th),dist*Math.cos(ph)+ty,tzv+dist*Math.sin(ph)*Math.cos(th));C.lookAt(tx,ty,tzv);R.render(S,C);}
+const home=()=>{const n=w.clientWidth/w.clientHeight;th=.62;ph=1.42;dist=Math.max(1420,1420/Math.min(n,1.0));tx=tzv=0;ty=195;};
+const press=(id,v)=>$(id).setAttribute('aria-pressed',v),apart=v=>{tg=v?1:0;press('px12',!!v);if(calm){x=tg;draw();return;}(function f(){x+=(tg-x)*.16;if(Math.abs(tg-x)<.004)x=tg;draw();if(x!==tg)requestAnimationFrame(f);})();};
+sl.oninput=()=>{play=0;draw();};
+$('go12').onclick=()=>{if(tg)apart(0);const me=++play;if(calm){sl.value=100;draw();return;}let t0=0;sl.value=0;requestAnimationFrame(function f(t){if(me!==play)return;t0=t0||t;const p=Math.min(1,(t-t0)/3200);sl.value=100*p;draw();if(p<1)requestAnimationFrame(f);});};
+$('zh12').onclick=()=>{play=0;th=.62;ph=1.6;dist=640;ty=390;tx=tzv=0;draw();};
+$('zc12').onclick=()=>{play=0;th=.62;ph=2.35;dist=1250;ty=200;tx=tzv=0;draw();};
+$('px12').onclick=()=>{play=0;if(!tg){sl.value=100;hide=false;th=.62;ph=1.5;dist=760;ty=400;tx=tzv=0;}apart(!tg);};
+$('rs12').onclick=()=>{play=0;hide=false;if(tg)apart(0);home();draw();};
+home();
+const pts=new Map();let gap=0;
+w.onpointerdown=e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);gap=0;w.setPointerCapture(e.pointerId);};
+w.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];pts.set(e.pointerId,n);
+ if(pts.size===1){th-=(n[0]-o[0])*.009;ph=Math.max(.12,Math.min(3.05,ph-(n[1]-o[1])*.009));}
+ else{const [p,q]=[...pts.values()],g=Math.hypot(p[0]-q[0],p[1]-q[1]);if(gap)dist=Math.max(90,Math.min(2600,dist*gap/g));gap=g;}
+ draw();};
+w.onpointerup=w.onpointercancel=e=>{pts.delete(e.pointerId);gap=0;};
+new ResizeObserver(draw).observe(w);draw();
+})();
+</script>
+</body></html>
