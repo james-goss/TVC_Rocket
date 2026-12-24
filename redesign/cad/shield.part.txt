@@ -1,18 +1,18 @@
-partdown 2
+partdown 3
 part "Heat shield" {
   material "304 stainless"
   color "#5f6a70"
   made by laser
-  param thick: length = 0.8 in 0.8..1.5 "Sheet thickness"
-  let screws_at = [[11, -14.75], [-11, 14.75]]
+  param thick: length = 0.8 mm in 0.8..1.5 mm "Sheet thickness"
+  let screws_at = [[0, -19 mm], [0, 19 mm]]
   sketch plan on xy {
-    // Covers both claw servos and the end of the motor holder
-    long_plate = rect(53, 20.8, corner: 4)
-    disc = circle(r: 17.5)
-    ears = repeat(circle(r: 3.2), at: screws_at)
-    shape = round(long_plate + disc + ears, 1)
-    nozzle = circle(r: 8)
-    screws = repeat(circle(d: 2.2), at: screws_at)
+    // Covers both claw servos, ears and all, and the end of the motor holder
+    long_plate = rect(53 mm, 20.8 mm, corner: 4 mm)
+    disc = circle(r: 17.5 mm)
+    ears = rect(8 mm, 45 mm, corner: 3 mm)
+    shape = round(long_plate + disc + ears, 1 mm)
+    nozzle = circle(r: 8 mm)
+    screws = repeat(circle(d: 2.2 mm), at: screws_at)
     outline = shape - nozzle - screws
   }
   plate = extrude(plan, thick)

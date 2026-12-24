@@ -1,10 +1,10 @@
-partdown 2
+partdown 3
 part "Battery" {
   bought
   designation "2S LiPo, 300 mAh, 45 x 17 x 12 mm, about 20 g with its plug"
   color "#3c6fb0"
   mass 20 g
-  sketch plan on xy { pack = rect(17, 12, center: [0, 6.2], corner: 2.5) }
-  pack = extrude(plan, 45)
+  sketch plan on xy { pack = rect(17 mm, 12 mm, center: [0, 6.2 mm], corner: 2.5 mm) }
+  pack = extrude(plan, 45 mm)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

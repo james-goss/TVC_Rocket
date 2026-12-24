@@ -9,7 +9,7 @@ The files in `cad/` are the source of the 3D Builds model called Landing rocket.
 | | Original | Redesign |
 |---|---|---|
 | Length, nose tip to first motor | 639 mm | 639 mm |
-| Weight at liftoff | 947 g | about 917 g |
+| Weight at liftoff | 947 g | about 930 g |
 | Pieces, without motors | about 150 | 84, counting every screw |
 | Printed parts | 16 | 13 |
 | Servos | 5 | 4 |
@@ -41,7 +41,7 @@ The parts and sizes are in [PARTS.md](PARTS.md).
 
 ## With the CAD's real weights
 
-`config/v16_cad.cfg` flies the CAD's weights and its slightly bigger fins. 1,400 flights each on the same days: 98.9% landed (Version 16: 99.1%), 57 m high (60 m), 35 tipped past 90 degrees (24). The full table is in [REVIEW.md](REVIEW.md).
+`config/v16_cad.cfg` flies the CAD's weights and its slightly bigger fins. With the simple printed parts of 25 December it landed 98.7% of 2,100 flights, typically reaches 55 m, and tipped past 90 degrees in 77 flights. The tables are in [REVIEW.md](REVIEW.md).
 
 ## Version 16 against Version 15
 

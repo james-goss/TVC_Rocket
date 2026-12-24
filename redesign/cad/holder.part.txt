@@ -1,107 +1,88 @@
-partdown 2
+partdown 3
 part "Motor holder" {
   material "PAHT-CF"
   color "#3a3d41"
-  made by print(walls: 5, infill: 100, supports: true) then drill
-  // Heights are measured up from the end of the landing motor's nozzle
-  param motor_d: length = 29 in 28.6..29.4 "Motor diameter"
-  param tube_r: length = 17 in 16.6..18 "Tube, outside radius"
-  param tube_top: length = 48 in 40..56 "Top of the tube"
-  param ball_y: length = 20 in 18..21 "Steering balls, sideways"
-  param ball_z: length = 31 in 30..34 "Steering balls, height"
-  let bore_r = motor_d / 2 + 0.2
+  made by print(walls: 5, infill: 100) then drill
+  // Heights are measured as in the tail: the steering pivots are at 8 mm. It stands on its bottom face to print
+  // It is a tube with a servo box on each side, a post front and back, and one bar for the steering balls
+  param motor_d: length = 29 mm in 28.6..29.4 mm "Motor diameter"
+  param tube_r: length = 16.6 mm in 16.6..18 mm "Tube, outside radius"
+  param tube_top: length = 48 mm in 40..56 mm "Top of the tube"
+  param ball_y: length = 20 mm in 18..21 mm "Steering balls, sideways"
+  param ball_z: length = 31 mm in 30..34 mm "Steering balls, height"
+  param front: length = 2 mm in 1.6..3 mm "Servo boxes' front wall"
+  let bore_r = motor_d / 2 + 0.2 mm
 
-  sketch tube_plan on xy(2.5) { tube = circle(r: tube_r) }
-  tube = extrude(tube_plan, tube_top - 2.5)
-  // Wider at the bottom, where the motor's tape ring sits
-  sketch foot_plan on xy(2.5) { foot = circle(r: 17.6) }
-  foot = extrude(foot_plan, 8)
+  sketch tube_plan on xy(0.5 mm) { tube = circle(r: tube_r) }
+  tube = extrude(tube_plan, tube_top - 0.5 mm)
 
-  // Steering pivots: the ring's inner screws go in here
-  sketch post_view on xz(-14) { post = circle(r: 4.5, center: [0, 8]) + rect(9, 5.5, center: [0, 5.25]) }
-  post = extrude(post_view, 16.35, down: true)
-  post_2 = spin(post, count: 2, about: z)
+  // A post front and back. The gimbal ring's inner screws go into their ends, and the heat shield's into their feet
+  sketch post_plan on xy(0.5 mm) { posts = rect(9 mm, 60.7 mm) & circle(r: 30.35 mm) }
+  posts = extrude(post_plan, 12 mm)
 
-  // Each claw's pointed screw turns in this plate, and the servo's back rests on it
-  sketch plate_plan on xy(2.5) { plate = rect(17.2, 3.8, center: [17.6, 8.7]) }
-  plate = extrude(plate_plan, 14.9)
-  // A lip in front of the servo's lower end
-  sketch lip_plan on xy(2.5) { lip = rect(2, 20.6, center: [25.2, 0.3]) }
-  lip = extrude(lip_plan, 4)
-  // The boss for the servo's upper ear
-  sketch ear_plan on xy(26) { boss = rect(9.45, 8.2, center: [14.725, -5.7]) }
-  ear_boss = extrude(ear_plan, 5.6)
-  // Fills the space between the tube and the servo
-  sketch cradle_plan on xy(2.5) { block = rect(8, 20.6, center: [12, 0.3]) }
-  cradle = extrude(cradle_plan, 23.6)
-  sides_2 = spin(plate + lip + ear_boss + cradle, count: 2, about: z)
+  // A plain box each side for a claw servo. The servo slides in from the side the claw's shaft is on
+  sketch box_view on xz(10 mm) { box = rect(16.2 mm + front, 29.6 mm, center: [8 mm + (16.2 mm + front) / 2, 15.3 mm]) }
+  box = extrude(box_view, 20.6 mm, down: true)
+  box_2 = spin(box, count: 2, about: z)
 
-  // Arms for the two steering balls
-  sketch arm_plan on xy(ball_z - 10) {
-    arm = polygon([[2, 14], [12.2, 7], [14.1, 10], [14.1, ball_y + 3.6], [9.7, ball_y + 3.6], [2, 17]])
-    outline = arm + mirror(arm, across: x)
+  // One bar across the tube carries both steering balls. Its ends slope underneath, so they need no supports
+  sketch bar_view on yz(6.6 mm) {
+    bar = polygon([[-ball_y - 3.6 mm, ball_z + 3.6 mm], [-ball_y - 3.6 mm, ball_z - 5.5 mm], [-10 mm, ball_z - 15 mm], [10 mm, ball_z - 15 mm], [ball_y + 3.6 mm, ball_z - 5.5 mm], [ball_y + 3.6 mm, ball_z + 3.6 mm]])
   }
-  arms = extrude(arm_plan, 13.5)
-  // Sloped underneath, so they print without supports
-  sketch slope_view on yz(16) {
-    slope = polygon([[17.1, ball_z - 9.9], [17.1, ball_z - 11], [25, ball_z - 11], [25, ball_z - 2]])
-    slopes = slope + mirror(slope, across: y)
-  }
-  slopes = cut(slope_view, depth: 15)
-
-  // Sloped feet under the arms' inner ends
-  sketch foot_view on yz(8) {
-    gusset = polygon([[10.4, 14.4], [17.4, 21.4], [17.4, 23], [10.4, 23]])
-    gussets = gusset + mirror(gusset, across: y)
-  }
-  arm_feet = extrude(foot_view, 5.4)
-
-  // Posts for the heat shield's screws
-  sketch shield_post_plan on xy(2.5) { posts = repeat(circle(r: 3), at: [[11, -14.75], [-11, 14.75]]) }
-  shield_posts = extrude(shield_post_plan, 8)
+  bar = extrude(bar_view, 7.5 mm)
+  // A shallow step in the bar's face, so a claw can open fully
+  sketch step_view on yz(14.6 mm) { claw_room = rect(6 mm, 16 mm, center: [-13 mm, 18 mm]) }
+  claw_room = cut(step_view, depth: 1.2 mm)
 
   // The motor's bore. One wrap of tape at the top makes it snug, so the motor can't rattle
   sketch bore_plan on xy { bore = circle(r: bore_r) }
   bore = cut(bore_plan)
-  sketch step_plan on xy(7.6) { step = circle(r: 15.4) }
-  tape_step = cut(step_plan, depth: 5.1)
+  // A step for the motor's tape ring, which carries its push
+  sketch step_plan on xy(5.6 mm) { step = circle(r: 15.4 mm) }
+  tape_step = cut(step_plan, depth: 5.1 mm)
 
-  // Servo pockets, open to the outside
-  sketch pocket_plan on xy(26.6) { pocket = rect(8.2, 20, center: [20.1, -3.2]) }
-  pocket = cut(pocket_plan, depth: 23.7)
-  pockets_2 = spin(pocket, count: 2, about: z)
+  // The servo's pocket. It is open below, so there is room for the servo's lower ear, just above the heat shield
+  sketch pocket_view on xz(14 mm) { pocket = rect(8.2 mm, 26.6 mm, center: [20.1 mm, 13.3 mm]) }
+  pocket = cut(pocket_view, depth: 20.8 mm)
+  // Behind it, the wall that takes the claw's pointed screw stops below the servo's motor
+  sketch can_view on xz(-6 mm) { can = rect(8.2 mm, 9.6 mm, center: [20.1 mm, 21.8 mm]) }
+  can_way = cut(can_view, depth: 5 mm)
+  // The upper ear slides in along this notch, and lies against its back
+  sketch notch_view on xz(14 mm) { notch = rect(4.75 mm, 8 mm, center: [21.825 mm, 29.6 mm]) }
+  notch = cut(notch_view, depth: 10.5 mm)
+  pockets_2 = spin(pocket + can_way + notch, count: 2, about: z)
 
   // Cone seats for the claws' pointed screws
-  sketch cone_view on xy(9) { cone = polygon([[20, 9.25], [21.35, 10.6], [21.35, 11.2], [20, 11.2]]) }
-  cone_seat = cut(cone_view, axis: y, at: 20)
+  sketch cone_view on xy(9 mm) { cone = polygon([[20 mm, 9.25 mm], [21.35 mm, 10.6 mm], [21.35 mm, 11.2 mm], [20 mm, 11.2 mm]]) }
+  cone_seat = cut(cone_view, axis: y, at: 20 mm)
   cone_seat_2 = spin(cone_seat, count: 2, about: z)
 
   // Steering pivot bores: ream the mouth to 4 mm for the shoulder. The rest is the M3 pilot
-  frame post_end = place(origin: [0, -30.35, 8], z: [0, -1, 0], x: [1, 0, 0])
-  pivot_bore = hole(post_end, at: [0, 0], d: 2.5, depth: 9, counterbore_d: 3.6, counterbore_depth: 1)
+  frame post_end = place(origin: [0, -30.35 mm, 8 mm], z: [0, -1, 0], x: [1, 0, 0])
+  pivot_bore = hole(post_end, at: [0, 0], d: 2.5 mm, depth: 9 mm, counterbore_d: 3.6 mm, counterbore_depth: 1 mm)
   pivot_bore_2 = spin(pivot_bore, count: 2, about: z)
 
-  // M2 pilots: servo ears, steering balls, heat shield
-  frame ear_face = place(origin: [19.45, -5.7, 27.9], z: [1, 0, 0], x: [0, 1, 0])
-  ear_pilot = hole(ear_face, at: [0, 0], d: 1.2, depth: 5)
+  // The ear's screw goes in through the front wall
+  frame box_front = place(origin: [24.2 mm + front, -5.7 mm, 27.9 mm], z: [1, 0, 0], x: [0, 1, 0])
+  ear_pilot = hole(box_front, at: [0, 0], d: 1.2 mm, depth: 6.75 mm + front + 5 mm, counterbore_d: 3.4 mm, counterbore_depth: 3.6 mm + front)
   ear_pilot_2 = spin(ear_pilot, count: 2, about: z)
-  frame seat_a = place(origin: [14.1, -ball_y, ball_z], z: [1, 0, 0], x: [0, 0, 1])
-  frame seat_b = place(origin: [14.1, ball_y, ball_z], z: [1, 0, 0], x: [0, 0, 1])
-  ball_pilot_a = hole(seat_a, at: [0, 0], d: 1.6, depth: 6)
-  ball_pilot_b = hole(seat_b, at: [0, 0], d: 1.6, depth: 6)
-  frame post_foot = place(origin: [11, -14.75, 2.5], z: [0, 0, -1], x: [1, 0, 0])
-  shield_pilot = hole(post_foot, at: [0, 0], d: 1.6, depth: 7)
+  frame seat_a = place(origin: [14.1 mm, -ball_y, ball_z], z: [1, 0, 0], x: [0, 0, 1])
+  frame seat_b = place(origin: [14.1 mm, ball_y, ball_z], z: [1, 0, 0], x: [0, 0, 1])
+  ball_pilot_a = hole(seat_a, at: [0, 0], d: 1.6 mm, depth: 8 mm)
+  ball_pilot_b = hole(seat_b, at: [0, 0], d: 1.6 mm, depth: 8 mm)
+  frame post_foot = place(origin: [0, -19 mm, 0.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  shield_pilot = hole(post_foot, at: [0, 0], d: 1.6 mm, depth: 5 mm)
   shield_pilot_2 = spin(shield_pilot, count: 2, about: z)
 
-  frame print_bed = place(origin: [0, 0, 2.5], z: [0, 0, -1], x: [1, 0, 0])
-  frame tilt = place(origin: [0, 0, 8], z: [0, 1, 0], x: [0, 0, 1])
-  frame base = place(origin: [0, 0, 1.5], z: [0, 0, 1], x: [1, 0, 0])
-  frame drop = place(origin: [0, 0, 0.7], z: [0, 0, -1], x: [1, 0, 0])
-  frame claw_a = place(origin: [20, 0, 9], z: [0, -1, 0], x: [1, 0, 0])
-  frame claw_b = place(origin: [-20, 0, 9], z: [0, 1, 0], x: [-1, 0, 0])
-  frame servo_seats = spin(place(origin: [20, -10, 9], z: [0, -1, 0], x: [0, 0, 1]), count: 2, about: z)
-  frame inner_screws = spin(place(origin: [0, -33.4, 8], z: [0, -1, 0], x: [1, 0, 0]), count: 2, about: z)
-  frame shield_screws = spin(place(origin: [11, -14.75, 0.7], z: [0, 0, -1], x: [1, 0, 0]), count: 2, about: z)
-  frame shield_washers = spin(place(origin: [11, -14.75, 1.5], z: [0, 0, 1], x: [1, 0, 0]), count: 2, about: z)
-  frame ear_screws = spin(place(origin: [20.5, -5.7, 27.9], z: [1, 0, 0], x: [0, 1, 0]), count: 2, about: z)
+  frame print_bed = place(origin: [0, 0, 0.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame tilt = place(origin: [0, 0, 8 mm], z: [0, 1, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, -0.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame drop = place(origin: [0, 0, -1.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame claw_a = place(origin: [20 mm, 0, 9 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame claw_b = place(origin: [-20 mm, 0, 9 mm], z: [0, 1, 0], x: [-1, 0, 0])
+  frame servo_seats = spin(place(origin: [20 mm, -10 mm, 9 mm], z: [0, -1, 0], x: [0, 0, 1]), count: 2, about: z)
+  frame inner_screws = spin(place(origin: [0, -33.4 mm, 8 mm], z: [0, -1, 0], x: [1, 0, 0]), count: 2, about: z)
+  frame shield_screws = spin(place(origin: [0, -19 mm, -1.3 mm], z: [0, 0, -1], x: [1, 0, 0]), count: 2, about: z)
+  frame shield_washers = spin(place(origin: [0, -19 mm, -0.5 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 2, about: z)
+  frame ear_screws = spin(place(origin: [20.5 mm, -5.7 mm, 27.9 mm], z: [1, 0, 0], x: [0, 1, 0]), count: 2, about: z)
 }

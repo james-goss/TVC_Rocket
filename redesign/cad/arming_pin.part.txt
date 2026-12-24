@@ -1,15 +1,15 @@
-partdown 2
+partdown 3
 part "Arming pin" {
   bought
   designation "Pull-out arming pin, 4 mm dowel, with red tag"
   material "304 stainless"
   color "#d43a10"
   // The body's outside face is the plane z = 0. It slides over the switch's lever and holds it down
-  sketch half_view on xz { half = polygon([[0, -15.7], [0.8, -15.7], [2, -13.7], [2, 5.4], [0, 5.4]]) }
+  sketch half_view on xz { half = polygon([[0, -15.7 mm], [0.8 mm, -15.7 mm], [2 mm, -13.7 mm], [2 mm, 5.4 mm], [0, 5.4 mm]]) }
   pin = revolve(half_view, axis: y)
   // rough: the red tag is cloth
-  sketch tag_plan on xy(3.2) { tag = rect(12, 34, center: [0, -13]) }
-  tag = extrude(tag_plan, 1.2)
+  sketch tag_plan on xy(3.2 mm) { tag = rect(12 mm, 34 mm, center: [0, -13 mm]) }
+  tag = extrude(tag_plan, 1.2 mm)
   mass 2.5 g
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

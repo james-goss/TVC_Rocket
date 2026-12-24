@@ -1,69 +1,51 @@
-partdown 2
+partdown 3
 part "Leg knuckle" {
   material "PAHT-CF"
   color "#2b2e32"
   made by print(walls: 6, infill: 100) then drill
-  // Printed lying on its side, so the leg's bending runs along the layers and not across them
+  // One flat outline, printed lying on its side, so the leg's bending runs along the layers and nothing needs supports
   // The hinge pin is the origin. x points out from the rocket, and the leg hangs down
-  param wide: length = 18 in 15..23.8 "Width between the cheeks"
-  param tube_d: length = 12 in 12..14 "Leg tube, outside"
-  param tube_x: length = 2.5 in 0..4 "Tube, out from the pin"
-  param socket: length = 34 in 25..60 "Tube depth in the knuckle"
-  param hole_d: length = 3.6 in 3.4..4.02 "Pin hole as printed. Ream it to 4 mm"
+  param wide: length = 18 mm in 15..23.8 mm "Width between the cheeks"
+  param tube_d: length = 12 mm in 12..14 mm "Leg tube, outside"
+  param tube_x: length = 2.5 mm in 0..4 mm "Tube, out from the pin"
+  param socket: length = 28 mm in 25..60 mm "Tube depth in the knuckle"
+  param hole_d: length = 3.6 mm in 3.4..4.02 mm "Pin hole as printed. Ream it to 4 mm"
   let open = 55 deg
-  let bore_r = tube_d / 2 + 0.1
+  let bore_r = tube_d / 2 + 0.1 mm
 
-  // The long stop arm (top right) turns up flat against the tail when the leg is open, 47 mm above the pin
+  // A straight block for the tube, and a straight arm whose foot stops flat on the tail when the leg is open
   sketch side_view on xz {
-    block = path([-6.2, -6 - socket], line([-7.9, -18]), line([-7.9, 1]), spline([[-6.632, 3.51], [-5.568, 5.918], [-4.008, 8.226], [-1.552, 10.434], [1, 12.54]]), line([37.851, 38.345]), line([40.375, 34.741]), line([39.409, 30.891]), line([17.819, -2.783]), line([17, -8.8]), line([16, -22]), line([12.6, -6 - socket]))
+    block = polygon([[-7.9 mm, -6 mm - socket], [-7.9 mm, 2 mm], [-3 mm, 7.3 mm], [25.9 mm, 26.7 mm], [26.6 mm, 30 mm], [37.3 mm, 37.4 mm], [40.5 mm, 32.9 mm], [17 mm, -5.5 mm], [12.9 mm, -6 mm - socket]])
   }
   block = extrude(side_view, wide, both: true)
-  // The sleeve's corners are cut away where the tube carries the load
-  sketch corner_plan on xy(-16.2) {
-    inner = polygon([[-12, -wide / 2 - 1], [2.5 - 6.3 + 1.6, -wide / 2 - 1], [2.5 - 6.3, -wide / 2 + 0.01], [-6.2, -wide / 2 + 1.6], [-12, -wide / 2 + 1.6 + 6]])
-    outer = polygon([[20, -wide / 2 - 1], [2.5 + 5 - 3.8, -wide / 2 - 1], [2.5 + 5, -wide / 2 + 0.01], [12.6, -wide / 2 + 3.8], [20, -wide / 2 + 3.8 + 5]])
-    corners = inner + outer + mirror(inner, across: x) + mirror(outer, across: x)
-  }
-  corner_cut = cut(corner_plan, depth: 24.8)
-  blend = chamfer(edges(block.sides, block.start + block.end, vertical), 0.8)
 
-  frame socket_mouth = place(origin: [tube_x, 0, -6 - socket], z: [0, 0, -1], x: [1, 0, 0])
+  // The socket for the leg tube. Its roof is pointed, so it prints cleanly on its side. Glue fills it
+  frame socket_mouth = place(origin: [tube_x, 0, -6 mm - socket], z: [0, 0, -1], x: [1, 0, 0])
   tube_bore = hole(socket_mouth, at: [0, 0], d: 2 * bore_r, depth: socket)
+  sketch roof_plan on xy(-6 mm) { roof = polygon([[tube_x - 4.313 mm, 4.313 mm], [tube_x + 4.313 mm, 4.313 mm], [tube_x + 2.613 mm, 6.013 mm], [tube_x - 2.613 mm, 6.013 mm]]) }
+  bore_roof = cut(roof_plan, depth: socket)
   sketch pin_view on xz { bore = circle(d: hole_d) }
   pin_bore = cut(pin_view)
-  // The bore's roof is pointed, so it prints cleanly on its side. Glue fills it
-  sketch roof_plan on xy(-6) { roof = polygon([[tube_x - 4.313, 4.313], [tube_x + 4.313, 4.313], [tube_x + 2.613, 6.013], [tube_x - 2.613, 6.013]]) }
-  bore_roof = cut(roof_plan, depth: socket)
+
+  // One plain round hole saves weight where the load is small
+  sketch light_view on xz { light = circle(r: 6 mm, center: [14.5 mm, 9 mm]) }
+  light_hole = cut(light_view)
+
+  // The arm's foot is hollowed to the tail's own curve
+  frame tail_axis = place(origin: [-48 mm * cos(open), 0, 48 mm * sin(open)], z: [sin(open), 0, cos(open)], x: [cos(open), 0, -sin(open)])
+  sketch tail_plan on tail_axis { tail = circle(r: 39.75 mm) }
+  stop_face = cut(tail_plan, depth: 140 mm, both: true)
+
   // One M2 screw locks the tube, near its end, where it hardly bends
-  frame screw_face = place(origin: [tube_x, -wide / 2, -14], z: [0, -1, 0], x: [1, 0, 0])
-  lock_hole = hole(screw_face, at: [0, 0], d: 1.6, depth: 4, counterbore_d: 4.2, counterbore_depth: 1.5)
+  frame screw_face = place(origin: [tube_x, -wide / 2, -14 mm], z: [0, -1, 0], x: [1, 0, 0])
+  lock_hole = hole(screw_face, at: [0, 0], d: 1.6 mm, depth: 4 mm, counterbore_d: 4.2 mm, counterbore_depth: 1.5 mm)
   // The leg's spring hooks into the small hole
-  frame hook_face = place(origin: [3.6, wide / 2, -2], z: [0, 1, 0], x: [1, 0, 0])
-  hook_hole = hole(hook_face, at: [0, 0], d: 1.2, depth: 4)
+  frame hook_face = place(origin: [3.6 mm, wide / 2, -2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  hook_hole = hole(hook_face, at: [0, 0], d: 1.2 mm, depth: 4 mm)
 
-  // Only the arm's last 13 mm touches the tail, on a face hollowed to the tail's own curve
-  frame tail_axis = place(origin: [-48 * cos(open), 0, 48 * sin(open)], z: [sin(open), 0, cos(open)], x: [cos(open), 0, -sin(open)])
-  sketch tail_plan on tail_axis { tail = circle(r: 39.75) }
-  stop_face = cut(tail_plan, depth: 140, both: true)
-  frame relief_plane = place(origin: [-48 * cos(open) + 38 * sin(open), 0, 48 * sin(open) + 38 * cos(open)], z: [sin(open), 0, cos(open)], x: [cos(open), 0, -sin(open)])
-  sketch relief_plan on relief_plane { relief = circle(r: 40.6) }
-  relief = cut(relief_plan, depth: 60)
-  // One shallow pocket on each side leaves two edges and a web, like a girder. The lower one is bridged, so it needs no supports
-  sketch pocket_view on xz(wide / 2) { pocket = polygon([[6.5, -4.2], [10.4, -4.2], [13.45, 1.713], [27.597, 23.352], [9.575, 10.733]], corner: 1.5) }
-  pocket = cut(pocket_view, depth: (wide - 3.4) / 2)
-  sketch far_pocket_view on xz(-wide / 2 + (wide - 3.4) / 2) { pocket = polygon([[6.5, -4.2], [10.4, -4.2], [13.45, 1.713], [27.597, 23.352], [9.575, 10.733]], corner: 1.5) }
-  far_pocket = cut(far_pocket_view, depth: (wide - 3.4) / 2)
-  // The arm's front edges slope at 45 degrees: less drag, and no supports
-  frame arm_front = place(origin: [43.72694, 0, 37.62514], z: [0.53975, 0, 0.84183], x: [0.84183, 0, -0.53975])
-  sketch edge_plan on arm_front {
-    edge = polygon([[1, wide / 2 - 6], [1, wide / 2 + 1], [-6, wide / 2 + 1]])
-    edges_2 = edge + mirror(edge, across: x)
-  }
-  arm_edges = cut(edge_plan, depth: 40)
-
-  frame print_bed = place(origin: [5, -wide / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [5 mm, -wide / 2, 0], z: [0, -1, 0], x: [1, 0, 0])
   frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
-  frame lock = place(origin: [tube_x, -wide / 2 + 1.5, -14], z: [0, -1, 0], x: [1, 0, 0])
-  frame tube_seat = place(origin: [tube_x, 0, -6], z: [0, 0, -1], x: [1, 0, 0])
-  frame spring_seat = place(origin: [0, wide / 2 + 0.6, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame lock = place(origin: [tube_x, -wide / 2 + 1.5 mm, -14 mm], z: [0, -1, 0], x: [1, 0, 0])
+  frame tube_seat = place(origin: [tube_x, 0, -6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame spring_seat = place(origin: [0, wide / 2 + 0.6 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
 }

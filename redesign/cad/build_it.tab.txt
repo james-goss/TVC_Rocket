@@ -2,7 +2,8 @@
  "title": "Build it",
  "about": "What to buy, order and assemble",
  "show": "build",
- "format": "3.154",
+ "format": "4.156",
+ "migratedFrom": "1opckjs=5nr98s",
  "made": {
   "leg_tube.part": "saw"
  },
@@ -98,8 +99,8 @@
    "do": {
     "tool": "calipers",
     "scrap": [
-     7,
-     4.5,
+     "7 mm",
+     "4.5 mm",
      "steel"
     ],
     "on": "all"
@@ -114,24 +115,6 @@
   }
  ],
  "making": [
-  {
-   "parts": [
-    "servo.part"
-   ],
-   "inputs": [
-    "method = buy"
-   ],
-   "steps": [
-    {
-     "title": "Trim one ear off two servos",
-     "note": "Only on the two servos for the claws.\nCut off the ear nearest the shaft, flush with the case. Label them CLAW.",
-     "do": {
-      "tool": "wire_cutters",
-      "on": "near_ear"
-     }
-    }
-   ]
-  },
   {
    "parts": [
     "claw.part"
@@ -226,7 +209,7 @@
        "tool": "reamer",
        "does": "drill",
        "on": "pivots + pin_bores",
-       "where": "abs(z - 8) < 2.2 or abs(z - 100) < 2.2"
+       "where": "abs(z - 8 mm) < 2.2 mm or abs(z - 100 mm) < 2.2 mm"
       },
       {
        "tool": "drill",
@@ -246,7 +229,7 @@
    "steps": [
     {
      "title": "Drill the motor holder’s holes",
-     "note": "Snap off the two tiny supports in the servo pockets first, and scrape the shelf above each one flat.\nReam the mouths of the two steering pivots to 4 mm, only 1 mm deep, then clear them with 2.5 mm.\nBall studs and heat shield: 1.6 mm.\nServo ears: 1.2 mm.\nClean out the two small cones that the claws turn in.",
+     "note": "It prints standing up, with no supports.\nReam the mouths of the two steering pivots to 4 mm, only 1 mm deep, then clear them with 2.5 mm.\nBall studs and heat shield: 1.6 mm.\nServo ears: 1.2 mm.\nClean out the two small cones that the claws turn in.",
      "do": {
       "tool": "drill",
       "in": "vise",
@@ -265,7 +248,7 @@
    "steps": [
     {
      "title": "Ream the knuckles",
-     "note": "They print lying on their side, so the layers run along the load.\n4 mm, straight through all four.\nA pin should turn in it with no rattle.\nTry a tube in the socket. Sand the tube, not the knuckle, if it’s tight.",
+     "note": "They print lying flat on their side, with no supports, so the layers run along the load.\n4 mm, straight through all four.\nA pin should turn in it with no rattle.\nTry a tube in the socket. Sand the tube, not the knuckle, if it’s tight.",
      "do": {
       "tool": "reamer",
       "does": "drill",
@@ -299,12 +282,29 @@
      ]
     }
    ]
+  },
+  {
+   "parts": [
+    "fins.part"
+   ],
+   "inputs": [
+    "method = print"
+   ],
+   "steps": [
+    {
+     "title": "Print the drop-off fins",
+     "note": "They stand on their top end, with no supports.\nUse a brim: they are tall, and only the sleeve’s end and the tabs touch the bed.",
+     "do": {
+      "tool": "printer_3d"
+     }
+    }
+   ]
   }
  ],
  "steps": [
   {
    "title": "Centre the two steering servos",
-   "note": "Plug each one into the servo tester and set it to 1500.\nLeave the shaft there until its arm is on.\nUse the two servos that still have both ears.",
+   "note": "Plug each one into the servo tester and set it to 1500.\nLeave the shaft there until its arm is on.",
    "show": [
     "steer_servo"
    ]
@@ -369,129 +369,129 @@
     "along": [
      [
       [
-       39.8,
+       "39.8 mm",
        0.0,
-       8
+       "8 mm"
       ],
       [
-       38.44,
-       10.3,
-       8
+       "38.44 mm",
+       "10.3 mm",
+       "8 mm"
       ],
       [
-       34.47,
-       19.9,
-       8
+       "34.47 mm",
+       "19.9 mm",
+       "8 mm"
       ],
       [
-       28.14,
-       28.14,
-       8
+       "28.14 mm",
+       "28.14 mm",
+       "8 mm"
       ],
       [
-       19.9,
-       34.47,
-       8
+       "19.9 mm",
+       "34.47 mm",
+       "8 mm"
       ],
       [
-       10.3,
-       38.44,
-       8
+       "10.3 mm",
+       "38.44 mm",
+       "8 mm"
       ],
       [
        0.0,
-       39.8,
-       8
+       "39.8 mm",
+       "8 mm"
       ],
       [
-       -10.3,
-       38.44,
-       8
+       "-10.3 mm",
+       "38.44 mm",
+       "8 mm"
       ],
       [
-       -19.9,
-       34.47,
-       8
+       "-19.9 mm",
+       "34.47 mm",
+       "8 mm"
       ],
       [
-       -28.14,
-       28.14,
-       8
+       "-28.14 mm",
+       "28.14 mm",
+       "8 mm"
       ],
       [
-       -34.47,
-       19.9,
-       8
+       "-34.47 mm",
+       "19.9 mm",
+       "8 mm"
       ],
       [
-       -38.44,
-       10.3,
-       8
+       "-38.44 mm",
+       "10.3 mm",
+       "8 mm"
       ],
       [
-       -39.8,
+       "-39.8 mm",
        0.0,
-       8
+       "8 mm"
       ],
       [
-       -38.44,
-       -10.3,
-       8
+       "-38.44 mm",
+       "-10.3 mm",
+       "8 mm"
       ],
       [
-       -34.47,
-       -19.9,
-       8
+       "-34.47 mm",
+       "-19.9 mm",
+       "8 mm"
       ],
       [
-       -28.14,
-       -28.14,
-       8
+       "-28.14 mm",
+       "-28.14 mm",
+       "8 mm"
       ],
       [
-       -19.9,
-       -34.47,
-       8
+       "-19.9 mm",
+       "-34.47 mm",
+       "8 mm"
       ],
       [
-       -10.3,
-       -38.44,
-       8
+       "-10.3 mm",
+       "-38.44 mm",
+       "8 mm"
       ],
       [
        -0.0,
-       -39.8,
-       8
+       "-39.8 mm",
+       "8 mm"
       ],
       [
-       10.3,
-       -38.44,
-       8
+       "10.3 mm",
+       "-38.44 mm",
+       "8 mm"
       ],
       [
-       19.9,
-       -34.47,
-       8
+       "19.9 mm",
+       "-34.47 mm",
+       "8 mm"
       ],
       [
-       28.14,
-       -28.14,
-       8
+       "28.14 mm",
+       "-28.14 mm",
+       "8 mm"
       ],
       [
-       34.47,
-       -19.9,
-       8
+       "34.47 mm",
+       "-19.9 mm",
+       "8 mm"
       ],
       [
-       38.44,
-       -10.3,
-       8
+       "38.44 mm",
+       "-10.3 mm",
+       "8 mm"
       ],
       [
-       39.8,
+       "39.8 mm",
        -0.0,
-       8
+       "8 mm"
       ]
      ]
     ]
@@ -512,7 +512,7 @@
   },
   {
    "title": "Fit the two claw servos",
-   "note": "Slide each in sideways, motor end first, with the trimmed end down behind the lip.\nStop when its back rests on the plate.\nOne screw holds each, through the ear at the top.",
+   "note": "Slide each in sideways, motor end first. Nothing gets cut: the lower ear sits in the open space under the box.\nOne supplied screw holds each, through the ear at the top.",
    "moves": [
     {
      "add": "claw_servo[0]",
@@ -674,7 +674,7 @@
   },
   {
    "title": "Screw it in from outside",
-   "note": "Two shoulder screws hold the ring. Stop when the shoulder seats: the thread is nylon.\nNip the four small servo screws down to {steer_screw.length as length (mm):1} first. Left longer, they stick out where the landing motor swings.\nThey go in through the holes in the tail’s wall. Look for the ear’s hole through each one first.",
+   "note": "Two shoulder screws hold the ring. Stop when the shoulder seats: the thread is nylon.\nUse the four {steer_screw.length as length (mm):1} long servo screws here, not the longer ones that come with the servos: those stick out where the landing motor swings.\nThey go in through the holes in the tail’s wall. Look for the ear’s hole through each one first.",
    "moves": [
     {
      "add": "ring_screws[0]",
@@ -812,7 +812,7 @@
   },
   {
    "title": "Fix the leg fingers",
-   "note": "Slide each up from the foot end.\nIts ring’s lower edge goes {leg_tube.length - 93.4 as length} from that end.\nThe finger points down, on the side that faces the rocket.\nA smear of epoxy, then drill 1.6 mm into the tube and fit the M2 screw.",
+   "note": "Slide each up from the foot end.\nIts ring’s lower edge goes {leg_tube.length - 104 mm as length} from that end.\nThe finger points down, on the side that faces the rocket.\nA smear of epoxy, then drill 1.6 mm into the tube and fit the M2 screw.",
    "moves": [
     {
      "add": "finger[0]",
@@ -1096,7 +1096,7 @@
   },
   {
    "title": "Fit the battery",
-   "note": "Slide it in until the two clips snap over its top. Leave it unplugged for now.\nPad it with a strip of foam if it can move.",
+   "note": "Drop it into the pocket in the middle, then stick a strip of tape over its top. Leave it unplugged for now.\nPad it with a strip of foam if it can move.",
    "moves": [
     {
      "add": "battery",
@@ -1125,7 +1125,7 @@
   },
   {
    "title": "Lower the tray into the tail",
-   "note": "Feed the servo wires and the landing igniter’s lead up through the two slots at the floor’s edge, and plug them in underneath the flight computer as you go.\nThe arming switch faces you, and both steering rods are on your right.\nIt sits on the ledge inside the tail. Its four pads must sit behind the legs.",
+   "note": "Feed the servo wires and the landing igniter’s lead up through the two slots at the floor’s edge, and plug them in underneath the flight computer as you go.\nThe arming switch faces you, and both steering rods are on your right.\nIt sits on the ledge inside the tail. The box’s four corners must sit behind the legs.",
    "moves": [
     {
      "add": "tray",
@@ -1269,7 +1269,7 @@
      [
       0,
       0,
-      1
+      "1 mm"
      ]
     ],
     "from": "-z"
@@ -1277,7 +1277,7 @@
   },
   {
    "title": "Clip on the drop-off fins",
-   "note": "Hold the legs folded and take off the rubber band.\nSlide the fins up until each finger sits inside its small dish and the sleeve touches the heat shield. The igniter wires leave through a sleeve window.\nClose the claws round the collar.\nThe leg springs push the fins down a little: that’s what frees them later.",
+   "note": "Hold the legs folded and take off the rubber band.\nLet the legs lean out a little, and slide the fins up until the sleeve touches the heat shield. Then fold the legs in, so each finger hooks into its slot. The igniter wires leave through a sleeve window.\nClose the claws round the collar.\nThe leg springs push the fins down a little: that’s what frees them later.",
    "moves": [
     {
      "add": "fins",
@@ -1296,7 +1296,7 @@
      [
       0,
       0,
-      -125
+      "-125 mm"
      ]
     ],
     "from": "-z"
@@ -1313,6 +1313,7 @@
  "flexible": [
   "arm_ball",
   "claw",
+  "finger",
   "rod",
   "steer_arm",
   "steer_servo"

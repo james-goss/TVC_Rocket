@@ -1,4 +1,4 @@
-partdown 2
+partdown 3
 part "Ball stud" {
   bought
   designation "MP JET 2408 ball link: 4 mm ball on an M2 stud, comes with its snap-on end"
@@ -6,11 +6,11 @@ part "Ball stud" {
   color "#c3c8cb"
   // From MP JET's own table: ball's middle to base 5.5 mm, base 4.0 mm, M2 x 5.5 thread, leans 25 degrees at most
   // rough: the neck's 2 mm is read off their sketch
-  param shank: length = 5.5 in 1.5..5.5 "Thread left after trimming"
+  param shank: length = 5.5 mm in 1.5..5.5 mm "Thread left after trimming"
   sketch half_view on xz {
-    half = path([0, -5.5 - shank], line([0.8, -5.5 - shank]), line([0.8, -5.5]), line([2, -5.5]), line([2, -4.7]), line([1, -3.7]), line([1, -sqrt(3)]), arc([0, 2], center: [0, 0], way: ccw))
+    half = path([0, -5.5 mm - shank], line([0.8 mm, -5.5 mm - shank]), line([0.8 mm, -5.5 mm]), line([2 mm, -5.5 mm]), line([2 mm, -4.7 mm]), line([1 mm, -3.7 mm]), line([1 mm, -sqrt(3 mm2)]), arc([0, 2 mm], center: [0, 0], way: ccw))
   }
   stud = revolve(half_view, axis: y)
-  frame base = place(origin: [0, 0, -5.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, -5.5 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

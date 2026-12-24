@@ -1,6 +1,6 @@
 # Parts list
 
-From the CAD in `cad/` (saved online as version `1798133290-b0dc`). Weights are estimates until the parts are weighed. Ready to fly: about 917 g, with 10 g allowed for wire.
+From the CAD in `cad/` (saved online as version `1798153039-f725`). Weights are estimates until the parts are weighed. Ready to fly: about 930 g, with 10 g allowed for wire.
 
 **The CAD has not passed a safety check. Have someone qualified in rocketry check it before building or using it.**
 
@@ -8,16 +8,16 @@ From the CAD in `cad/` (saved online as version `1798133290-b0dc`). Weights are 
 
 | Part | Qty | Filament | How it prints | Weight each |
 |---|---|---|---|---|
-| Tail | 1 | PAHT-CF | Standing up, 5 walls, 20% infill. Two small supports inside | 123 g |
-| Electronics tray | 1 | PAHT-CF | On its floor, solid, no supports | 43 g |
-| Motor holder | 1 | PAHT-CF | Solid. Two tiny supports in the servo pockets | 18 g |
-| Leg knuckle | 4 | PAHT-CF | On its side, solid, so the layers run along the load. No supports | 21.6 g |
-| Leg finger | 4 | PAHT-CF | Solid | 1.5 g |
-| Body and nose | 1 | ASA Aero, white | Collar down, 321 mm tall (the printer's limit is 325), with a brim | 58 g |
-| Drop-off fins and sleeve | 1 | ASA Aero, white | Four small supports. 69.5 cm2 a fin, side on | 45 g |
-| Foot | 4 | TPU 95A | Neck down, 3 walls, 8% infill, no supports | 13.8 g |
+| Tail | 1 | PAHT-CF | Standing up, 5 walls, 20% infill. Two small supports inside (44 mm2 each), under the upper steering servo mounts | 130 g |
+| Electronics tray | 1 | PAHT-CF | On its floor, solid, no supports. Tape holds the battery in its pocket | 44.8 g |
+| Motor holder | 1 | PAHT-CF | On its bottom face, solid, no supports | 19.6 g |
+| Leg knuckle | 4 | PAHT-CF | One flat outline, 18 mm thick, printed on its side, solid, so the layers run along the load. No supports | 22 g |
+| Leg finger | 4 | PAHT-CF | On its flat top, solid, no supports | 2.4 g |
+| Body and nose | 1 | ASA Aero, white | Collar down, 321 mm tall (the printer's limit is 325), with a brim | 57 g |
+| Drop-off fins and sleeve | 1 | ASA Aero, white | Upside down, with a brim, no supports. 69.5 cm2 a fin, side on | 43.3 g |
+| Foot | 4 | TPU 95A | Neck down, 3 walls, 8% infill, no supports | 13.7 g |
 
-Filament: about 280 g PAHT-CF, 102 g ASA Aero and 55 g TPU, plus supports and test prints. Dry the PAHT-CF first. The body must stay carbon-free, or the GPS cannot see the sky.
+Filament: about 295 g PAHT-CF, 102 g ASA Aero and 55 g TPU, plus supports and test prints. Dry the PAHT-CF first. The body must stay carbon-free, or the GPS cannot see the sky.
 
 ## Order from JLC
 
@@ -25,7 +25,7 @@ Filament: about 280 g PAHT-CF, 102 g ASA Aero and 55 g TPU, plus supports and te
 |---|---|---|---|
 | Interlocking claw, 5 mm | 2 (same part) | JLC3DP, printed 316L steel | 39.4 g |
 | Gimbal ring | 1 | JLCCNC, 6061 aluminium. Nylon bent 0.3 mm cold and about 0.85 mm hot, against 0.09 mm | 15.9 g |
-| Heat shield | 1 | Laser cut, 0.8 mm 304 steel | 7.6 g |
+| Heat shield | 1 | Laser cut, 0.8 mm 304 steel | 7.8 g |
 | Lid, 28.6 mm disc | 2 (same part) | Laser cut, 0.6 mm 304 steel. One over the first motor, one under the tray | 3.1 g |
 
 ## Buy
@@ -40,7 +40,8 @@ Filament: about 280 g PAHT-CF, 102 g ASA Aero and 55 g TPU, plus supports and te
 | Shoulder screw, 4 mm x 4 mm, M3 | 4 | Gimbal pivots |
 | M4 x 5 cone point set screw (ISO 4027) | 2 | Claw pivots |
 | M2 pan head screw: 4, 6 and 8 mm | 2, 13, 3 | |
-| Servo screw, 1.5 x 6 mm | 6 | Come with the servos. Cut the four steering ones to 4.5 mm |
+| Servo screw, 1.5 x 6 mm | 2 | For the claw servos. Come with the servos |
+| Servo screw, 1.5 x 4 mm | 4 | For the steering servos. Bought at this length, so nothing is cut |
 | G10 fibreglass washer, M2, 1 mm | 2 | Between the heat shield and its posts |
 | Carbon tube, 12 x 10 mm, woven | 2 x 1 m | Four legs, 269 mm each |
 | Dowel pin, 4 x 36 mm | 4 | Leg hinges |

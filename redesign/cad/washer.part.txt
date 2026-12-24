@@ -1,10 +1,10 @@
-partdown 2
+partdown 3
 part "Fibreglass washer" {
   bought
   designation "M2 washer, G10 fibreglass, 1 mm thick, 5 mm across"
   material "G10" (density: 0.00185 g/mm3)
   color "#e5b63c"
-  sketch plan on xy { ring = circle(d: 5) - circle(d: 2.2) }
-  washer = extrude(plan, 1)
+  sketch plan on xy { ring = circle(d: 5 mm) - circle(d: 2.2 mm) }
+  washer = extrude(plan, 1 mm)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
