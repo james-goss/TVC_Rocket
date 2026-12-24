@@ -5,7 +5,7 @@ design: it only reads geometry, joints, materials and mass properties at whateve
 design is in (the neutral pose: gimbal 0, keeper ring 0, legs stowed, claws closed).
 Do NOT save the design afterwards.
 
-    exec(open(r"C:\\...\\TVS_rocket_simulation\\tools\\export_cad.py").read())
+    exec(open(r"C:\\...\\TVC_Rocket\\firmware\\tools\\export_cad.py").read())
 
 Writes vehicle/raw/ next to this repo:
     cad_dump.json   occurrences, bodies (material, mass, CG, inertia), joints, rigid groups, features
@@ -18,7 +18,8 @@ Fusion's API units are cm, kg and kg cm^2: the dump keeps them, build_vehicle.py
 import adsk.core, adsk.fusion, json, os, time, traceback
 from array import array
 
-REPO = r"C:\Users\JamesGoss\Documents\Projects\TVS_rocket_simulation"
+# Set this to the firmware/ folder of your clone (Fusion has no __file__ to find it from)
+REPO = r"C:\Users\JamesGoss\Documents\Projects\TVC_Rocket\firmware"
 RAW = os.path.join(REPO, "vehicle", "raw")
 MESH_DIR = os.path.join(RAW, "meshes")
 # Fusion's own mesh quality preset (the surfaceTolerance property had no effect): coarse enough that the glb files

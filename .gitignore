@@ -1,0 +1,28 @@
+# Build
+tvc_sim
+tvc_sim.exe
+
+# Sim output
+flight.csv
+terrain.csv
+montecarlo.csv
+firmware/validation/output/
+
+# Raw Fusion export (tools/build_vehicle.py turns it into vehicle.json and the meshes)
+firmware/vehicle/raw/
+
+# Scratch output from CAD checks and renders
+v3_checks/
+
+# Third-party reference documents (not ours to redistribute)
+Reference_Models/
+
+# Python
+.venv/
+__pycache__/
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp

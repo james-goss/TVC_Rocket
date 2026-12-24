@@ -29,7 +29,7 @@ Total ~79 parts (v2: 93), 3 prints (v2: 7).
 ## Key numbers
 - Gimbal: 8.5 deg joint limits, hard stop ~8.75 deg any direction. Fly with an 8 deg circular command clip.
 - TVC horns clocked -14.47 deg on the spline at neutral + pushrods 33.5 mm -> symmetric: +/-45 deg servo for +/-8.4 deg (+/-42.6 deg for 8 deg).
-- Flight software: firmware_snippets/tvc_command_map.h (8 deg circular clip + 2-D servo map incl. cross-coupling).
+- Flight software: firmware/flight_software/tvc_command_map.h (8 deg circular clip + 2-D servo map incl. cross-coupling).
 - Blocker: closed at linkage dead-centre (servo -0.5 deg limit), open -55 deg claw at -79 deg servo. Claw tips trimmed for a 1.0 mm meeting gap (absorbs +/-0.1 mm link tolerance).
 - Blocker servo ear screw head sits on the ear inside a 4 mm clearance hole in the plate (screw clamps ear to the cartridge lip).
 - Clearance sweep (8.4 deg circle x claws open/closed): clean. See v3_checks/sweep_v3c.txt

@@ -4,43 +4,38 @@
 
 Flight software and a 6-DOF simulator for a propulsive landing model rocket, in the style of
 BPS.space Scout and Project Horizon's Eagle. One Estes F15 goes up, a second F15 stacked on top
-lands it, steering with a gimbaled motor mount and paddles that throttle the landing motor.
+lands it, steering with a gimbaled motor mount and thrust blocker claws that throttle the landing motor.
 
-**[Watch it fly in your browser](https://jamesgossy.github.io/TVC_Rocket_Firmware/)**: the normal
-flight plus 20 random ones with different wind, motors and igniters.
+The rocket in the sim is the real CAD: mass, inertia, every joint and linkage come from the Fusion
+model described in [`hardware/`](../hardware/README.md).
 
-**92% good landings** over 2000 random flights, with realistic servos, sensors, wind and ground,
-landing a median of 6 m from the pad (no RTK GPS).
+**91% good landings** over 1000 random flights, with realistic servos, sensors, wind and ground,
+landing a median of 8 m from the pad (no RTK GPS).
 
 ## How it lands
 
-The flight software is about 175 lines (`flight_software/flight_computer.cpp`) and is kept apart
+The flight software is one short file (`flight_software/flight_computer.cpp`) and is kept apart
 from the physics so it can run on the real flight computer.
 
 1. **Pad:** average the sensors for two seconds to learn the gyro bias and which way is up.
 2. **Boost:** PD control on the gimbal keeps the nose up, leaning at most 4° to head back over
    the pad.
-3. **Coast:** light the landing motor once braking at 3.5 m/s² would just stop it at the ground,
-   looking ahead by the igniter delay. If it'll be tipped way over, wait a moment for the tumble
-   to swing back.
-4. **Landing burn:** the paddles follow a braking curve (falling too fast, open them, too slow,
+3. **Coast:** fly the F15 thrust curve forward and light the landing motor when the planned burn
+   would only just stop it at the ground. If it'll be tipped way
+   over, wait a moment for the tumble to swing back. The legs let go once it is falling at 3 m/s.
+4. **Landing burn:** the claws follow a braking curve (falling too fast, open them, too slow,
    close them), and the gimbal leans to fly back toward the pad, easing off near the ground so
    the legs don't touch down sliding.
 
 Attitude comes from the gyro, altitude from the accelerometer and barometer, velocity from
 the accelerometer corrected by GPS, and position from adding up the velocity. Everything that didn't measurably help got cut.
 
-## The rocket
+## Electronics the sim assumes
 
 | | |
 |---|---|
-| Motors | 2x Estes F15-0, stacked. The landing motor kicks the spent one out |
-| Mass | 0.9 kg dry, about 1.1 kg at liftoff |
-| Steering | 2 axis gimbal, ±10° |
-| Throttle | paddles in the landing motor's exhaust, down to 60% thrust |
-| Legs | 4, 0.7 m across, 6 cm of damped stroke |
 | Sensors | BMI088 or ICM-42688-P IMU, MS5611 or BMP390 barometer, u-blox M9/M10 GPS |
-| Fins | none |
+| Servos | 5x KST X08H Plus: two for the gimbal, two for the blocker claws, one for the leg keeper |
 
 ## Run it
 
@@ -51,12 +46,17 @@ make
 ./tvc_sim                    # one flight, writes flight.csv
 ./tvc_sim random             # one flight with random wind, motors, igniters...
 ./tvc_sim montecarlo 1000    # 1000 random flights, writes montecarlo.csv
+./tvc_sim selftest           # checks the CAD model: tvc, blocker, legs, mass, hardware
 python tools/view.py         # watch flights in 3D (flies the sim live)
 python tools/plot.py         # plots of the last flight
 ```
 
 Every number lives in `rocket.cfg`, which explains each one, so trying a new design needs no
-recompiling. `python tools/view.py --web` refreshes the flights the online viewer plays.
+recompiling. `python tools/view.py --web` saves flights and the rocket into `docs/`, for hosting the
+viewer on GitHub Pages.
+
+After a CAD change, run `tools/export_cad.py` inside Fusion, then `tools/build_vehicle.py` and
+`tools/make_flight_maps.py`.
 
 `validation/compare_rocketpy.py` checks the physics against RocketPy: same apogee to the
 centimeter, and a finless rocket tips over at the same moment in both.
@@ -64,12 +64,14 @@ centimeter, and a finless rocket tips over at the same moment in both.
 ## What's in here
 
 ```
-flight_software/   the firmware: states, estimating, steering, landing burn
-common/            shared maths, motor curves, config, mass properties
-sim/               physics, hardware and sensor models, the flight loop, Monte Carlo
-docs/              the 3D viewer (also the GitHub Pages site) and its saved flights
-tools/             view.py and plot.py
+flight_software/   the firmware: states, estimating, steering, landing burn, servo maps
+common/            shared maths, motor curves, config, CAD vehicle loader
+sim/               physics, linkages, hardware and sensor models, the flight loop, Monte Carlo, self-test
+vehicle/           the rocket from the CAD: vehicle.json and one mesh per moving part
+motors/            Estes F15 thrust curve
+tools/             viewer, plots, CAD export and build, aero and control-loop checks
 validation/        comparison against RocketPy
+docs/              the 3D viewer, the ascent tumble analysis, working notes
 ```
 
 ## Things the sim taught me
@@ -79,7 +81,7 @@ validation/        comparison against RocketPy
 - **Landing close to the pad costs landings.** Holding over the pad in wind means flying at an
   angle to the air, and without fins that makes the coast tumble worse. Steering back in the
   landing burn is free (13.7 m to 10.2 m at 96%); the 4° boost lean gets it to about 6 m for a few percent.
-- **Paddles are what make it work.** Without them the landing is at the mercy of the igniter
+- **The thrust blockers are what make it work.** Without them the landing is at the mercy of the igniter
   timing (about ±180 ms), and the best I got was 42%.
 - **Wide legs beat strong legs.** Touchdowns are gentle (about 2 m/s); tipping over is what kills
   landings.

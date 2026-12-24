@@ -2,7 +2,7 @@
 
 CAD and hardware for a thrust-vector-controlled model rocket that flies up on one Estes F15 and lands itself on a second one. It steers with a 2-axis motor gimbal, throttles the landing motor with ceramic thrust blockers, and touches down on four carbon-fibre legs.
 
-The flight software and 6-DOF simulator live in **[TVC_Rocket_Firmware](https://github.com/JamesGossy/TVC_Rocket_Firmware)**.
+The flight software and 6-DOF simulator live in [`firmware/`](../firmware/README.md).
 
 ![Exploded view of the rocket](media/exploded_view.png)
 
@@ -27,7 +27,7 @@ The motor cartridge (grey) pitches inside an outer ring (orange), and the ring y
 
 Each axis is driven by a KST X08H Plus servo through a 33.5 mm pushrod, with a U-joint at the horn and a ball link at the cartridge.
 
-The firmware clips the request to an 8 deg circle so the cartridge never hits the 8.75 deg stop. It maps gimbal angles to servo angles with a table generated from this CAD (`firmware_snippets/tvc_command_map.h`), which includes the small cross-coupling between the axes.
+The firmware clips the request to an 8 deg circle so the cartridge never hits the 8.75 deg stop. It maps gimbal angles to servo angles with a table generated from this CAD ([`tvc_command_map.h`](../firmware/flight_software/tvc_command_map.h)), which includes the small cross-coupling between the axes.
 
 ## Thrust blockers
 
@@ -73,19 +73,17 @@ From the Fusion model with real materials on every body, datasheet masses on pur
 | Landing motor loaded, legs deployed | 906 g | 230 mm | 0.0216 kg m² |
 | Landing burnout, legs deployed | 845 g | 233 mm | 0.0214 kg m² |
 
-Plateau thrust-to-weight on the landing burn is about 1.46. Full numbers, including gimbal inertias and suggested sim settings, are in `CAD/Designs/TVC_Rocket_v3_mass_properties.json`.
+Plateau thrust-to-weight on the landing burn is about 1.46. Full numbers, including gimbal inertias and suggested sim settings, are in `docs/TVC_Rocket_v3_mass_properties.json`.
 
 ## What's in here
 
 ```
-CAD/Designs/
+docs/
   TVC_Rocket_v3_BOM.md / .csv              every part: material, process, print orientation, mass
   TVC_Rocket_v3_material_spec.md           why each part is made of what it's made of
   TVC_Rocket_v3_mass_properties.json/.csv  mass, CG and inertia for each flight state
   TVC_Rocket_Gimbal_v3_BOM.md              gimbal and blocker hardware notes
   research_*.md                            notes from open-source rockets and lander legs
-firmware_snippets/
-  tvc_command_map.h                        gimbal angle -> servo angle table from the CAD kinematics
 media/                                     the images on this page (rendered from the Fusion model)
 ```
 
