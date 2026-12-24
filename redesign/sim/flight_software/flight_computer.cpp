@@ -106,6 +106,10 @@ Commands FlightComputer::update(const SensorData& data) {
         cmd.att_y = want.y * k; cmd.att_z = want.z * k;
     }
     if (cfg.lab_smooth > 0 || cfg.lab_dead > 0 || cfg.lab_slew > 0) calm(data.time, cmd);
+    if (cfg.lab_tilt_max > 0) {  // the motor may only tilt this far in total, or it hits the tail
+        double size = std::hypot(cmd.gimbal_y, cmd.gimbal_z), most = cfg.lab_tilt_max * DEG;
+        if (size > most) { cmd.gimbal_y *= most / size; cmd.gimbal_z *= most / size; }
+    }
     held_cmd_y = cmd.gimbal_y; held_cmd_z = cmd.gimbal_z;
     servoCommands(cmd);
     return cmd;
