@@ -48,6 +48,7 @@ public:
     void setAscentMotor(const ThrustCurve& c) { ascent_curve = c; }
 
     // What the flight computer believes. Public so the sim can log it.
+    Vec3 wind_guess;  // the wind worked out from the sideways push we feel
     FlightState state = FlightState::Pad;
     Quat attitude;
     double altitude = 0;  // above the pad
@@ -96,6 +97,15 @@ private:
     Vec3 rate_filtered;          // gyro rate after the low-pass, for the steering derivative term
     double rate_filter_time = -1; // when steer() last updated it (it restarts after a gap)
 
+    Vec3 lean_sum;                // slow correction for a crooked motor or a steady side wind
+    double held_y = 0, held_z = 0, smooth_y = 0, smooth_z = 0, calm_t = -1; int lean_phase = -1;
+    void calm(double time, Commands& cmd);
+    Vec3 climbGuide(const SensorData& data) const;   // one gentle planned curve: lean a little upwind in the climb...
+    Vec3 landGuide(const SensorData& data) const;    // ...and a little the other way in the landing burn, to stop over the pad
+    Vec3 leanFor(const SensorData& data, Vec3 side, double max_deg) const;
+    double thrust_felt = 0; bool lit_felt = false; Vec3 aim{0, 0, 1}; double aim_t = -1;
+    bool wind_set = false; Vec3 side_felt; double wind_time = 0, gy_now = 0, gz_now = 0, held_cmd_y = 0, held_cmd_z = 0;
+    void feelWind(const SensorData& data, double dt);
     double landing_lit_at = -1;  // when we expect the landing motor to light
     Vec3 rate_prev, alpha_f;
     double last_throttle = 1;

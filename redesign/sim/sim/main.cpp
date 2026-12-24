@@ -170,7 +170,7 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
            "apogee,fire_altitude,fire_speed,fire_tilt,touchdown_speed,sideways_speed,tilt_deg,burn_left,"
            "hardest_impact,hop_height,tipped_over,landing_x,landing_y,"
            "legs_latched,plunger_failed,peak_plunger_load,foot_crush_mm,gimbal_stop_s,"
-           "burnout_tilt,burnout_rate,boost_peak_tilt,boost_mean_tilt,boost_sat_s,coast_peak_tilt,apogee_tilt,climb_max_tilt,descent_max_tilt\n";
+           "burnout_tilt,burnout_rate,boost_peak_tilt,boost_mean_tilt,boost_sat_s,coast_peak_tilt,apogee_tilt,climb_max_tilt,descent_max_tilt,sv_boost,sv_coast,sv_land,sv_rev,sv_peak,bl_trav,bl_rev,mean_lean,burn_lean,late_lean,far,wind_dir\n";
 
     std::mt19937 rng(12345);
     std::vector<double> touchdown_speeds, apogees, drifts;
@@ -204,7 +204,7 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
             << r.legs_latched_at_touchdown << "," << r.plunger_failed << "," << r.peak_plunger_load << ","
             << r.foot_crush_used * 1e3 << "," << r.gimbal_stop_time << ","
             << r.burnout_tilt_deg << "," << r.burnout_rate_dps << "," << r.boost_peak_tilt_deg << "," << r.boost_mean_tilt_deg << ","
-            << r.boost_sat_time << "," << r.coast_peak_tilt_deg << "," << r.apogee_tilt_deg << "," << r.climb_max_tilt << "," << r.descent_max_tilt << "\n";
+            << r.boost_sat_time << "," << r.coast_peak_tilt_deg << "," << r.apogee_tilt_deg << "," << r.climb_max_tilt << "," << r.descent_max_tilt << "," << r.sv_trav[0] << "," << r.sv_trav[1] << "," << r.sv_trav[2] << "," << r.sv_rev << "," << r.sv_peak << "," << r.bl_trav << "," << r.bl_rev << "," << r.mean_lean << "," << r.burn_lean << "," << r.late_lean << "," << r.far << "," << truth.wind_direction_deg << "\n";
     }
     double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
 

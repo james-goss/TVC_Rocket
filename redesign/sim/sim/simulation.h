@@ -46,6 +46,7 @@ struct FlightResult {
     double boost_sat_time = 0;        // seconds the steering asked for 8 deg or more during Boost
     double coast_peak_tilt_deg = 0;   // worst tilt between burnout and apogee
     double climb_max_tilt = 0, descent_max_tilt = 0;  // worst tilt off the pad to the top, and from the top to touchdown
+    double sv_trav[3] = {0,0,0}, sv_peak = 0, bl_trav = 0, mean_lean = 0, burn_lean = 0, late_lean = 0, far = 0; int sv_rev = 0, bl_rev = 0;  // servo travel (deg, both gimbal servos) in climb burn / coast+fall / landing burn, reversals over 3 deg, fastest 20 ms speed, claw servo travel
     double apogee_tilt_deg = 0;       // tilt when the rocket starts to fall
 };
 

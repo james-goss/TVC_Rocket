@@ -272,6 +272,7 @@ static Derivative derivative(const Config& cfg, const StepInputs& in, const Rigi
     torque += cross(in.thrust_point - b.cg, push);
     torque.x += in.roll_torque;
     torque += in.extra_torque;
+    force += in.fan_force;
 
     // Jet damping: exhaust leaving the nozzle carries some of the rocket's wobble away with it
     double nozzle_arm = b.cg.x - in.nozzle_x;

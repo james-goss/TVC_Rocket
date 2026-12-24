@@ -49,6 +49,7 @@ struct StepInputs {
     double mass_flow = 0;    // kg/s of exhaust leaving the nozzle
     double roll_torque = 0;  // spin from the motor and small asymmetries
     Vec3 extra_torque;       // body frame, about the CG: the swinging gimbal, an uneven blocker
+    Vec3 fan_force;          // body frame: the small side fans in the nose
     Vec3 side_force;         // body frame: the blocker claws pushing the exhaust sideways
     Vec3 leg_force, leg_torque;  // drag on the deployed legs (body frame, torque about the CG)
     Vec3 wind;

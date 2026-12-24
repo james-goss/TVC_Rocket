@@ -37,7 +37,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     ThrustCurve ascent_curve = curve;
     if (!truth.lab_ascent_motor.empty()) { ascent_curve = ThrustCurve(); ascent_curve.load(truth.lab_ascent_motor); }
     Config known = nominal;
-    if (nominal.lab_aim_T > 0) {  // the wind read off a pocket wind meter at the pad and typed in, with reading errors
+    if (nominal.lab_aim_T > 0 && nominal.lab_feel_wind <= 0) {  // the wind read off a pocket wind meter at the pad and typed in, with reading errors
         std::mt19937 own((unsigned)(truth.wind_speed * 1e6) + 17u); std::normal_distribution<double> g(0.0, 1.0);
         double e = nominal.lab_wind_err, sp = std::max(0.0, truth.wind_speed * (1 + 0.6 * e * g(own)) + 1.2 * e * g(own)), a = (truth.wind_direction_deg + 40 * e * g(own)) * DEG;
         known.lab_wx = sp * std::cos(a); known.lab_wy = sp * std::sin(a);
@@ -82,6 +82,8 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     RigidBodyState state;
     state.position = {0, 0, start_cg};
     state.attitude = fromAxisAngle({1, 0, 0}, truth.launch_tilt_deg * DEG) * rotationBetween({1, 0, 0}, {0, 0, 1});
+
+    const Vec3 rail_from = state.position, rail_dir = rotate(state.attitude, {1, 0, 0}); const Quat rail_att = state.attitude; bool off_rail = false;
 
     // The landing motor lighting kicks the spent ascent motor out the bottom. Pushing it away
     // nudges the rocket up a little (momentum has to balance). It never leaves perfectly
@@ -140,6 +142,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             latched |= mech.leg[i].latched << i;
             failed |= mech.leg[i].failed << i;
         }
+        if (truth.lab_dbg2 > 0 && std::fmod(t, 0.3) < 0.0101) std::fprintf(stderr, "%.2f %s h %.0f wind %.1f %.1f guess %.1f %.1f\n", t, stateName(computer.state), state.position.z, w.x, w.y, computer.wind_guess.x, computer.wind_guess.y);
         log << t << "," << stateName(computer.state) << ","
             << state.position.x << "," << state.position.y << "," << state.position.z - start_cg << ","
             << state.velocity.x << "," << state.velocity.y << "," << state.velocity.z << ","
@@ -183,6 +186,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     double tube_k = tubeStiffness(truth, vehicle);
     double boost_tilt_sum = 0;
     long boost_steps = 0;
+    double lean_sum = 0, sv_last[3] = {0,0,0}, sv_ext[3] = {0,0,0}; long lean_n = 0, sv_n = 0; int sv_dir[3] = {0,0,0};
 
     for (long step = 0; step * dt < end_time; step++) {
         double t = step * dt;
@@ -279,14 +283,17 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         in.mass_flow = in.thrust / exhaust_speed;
         in.roll_torque = in.thrust > 0 ? truth.roll_torque : 0;
         in.extra_torque = mech.gimbalReactionTorque() + blocker_twist;
+        Vec3 fan_push;
         if (truth.lab_att_T > 0) {  // attitude actuator (reaction wheels if lab_att_H is set, small side thrusters if not), 30 ms to respond
             Vec3 ask{0, cmd.att_y, cmd.att_z};
-            att_now += (ask - att_now) * std::min(1.0, dt / 0.03);
+            att_now += (ask - att_now) * std::min(1.0, dt / truth.lab_att_tau);
             Vec3 give = att_now;
+            if (truth.lab_att_fade > 0) give = give * (1 / (1 + std::fabs(motion.air.x) / truth.lab_att_fade));  // a side fan loses push when air rushes past its opening
             if (truth.lab_att_H > 0) { if (std::fabs(att_h.y + give.y * dt) > truth.lab_att_H) give.y = 0; if (std::fabs(att_h.z + give.z * dt) > truth.lab_att_H) give.z = 0; }
             att_h += give * dt; in.extra_torque += give;
+            if (truth.lab_fan_x > 0) { double arm = truth.lab_fan_x - in.body.cg.x; fan_push = Vec3{0, give.z / arm, -give.y / arm}; }
         }
-        in.side_force = blocker_push;
+        in.side_force = blocker_push; in.fan_force = fan_push;
         in.wind = wind_now;
         in.fallen = falling;
         in.case_out = spent.out; in.gimbal_pivot = vehicle.tvc.pivot; in.fin_scale = fin_scale;
@@ -317,10 +324,34 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         Vec3 old_velocity = state.velocity;
         Vec3 old_rate = state.angular_velocity;
         state = rk4Step(truth, in, state, dt);
+        if (truth.lab_rail > 0 && !off_rail) {  // the launch rail keeps it pointing one way until it has slid off the end
+            double along = std::max(0.0, dot(state.position - rail_from, rail_dir));
+            if (along >= truth.lab_rail) off_rail = true;
+            else { state.position = rail_from + rail_dir * along; state.velocity = rail_dir * std::max(0.0, dot(state.velocity, rail_dir)); state.attitude = rail_att; state.angular_velocity = Vec3{}; }
+        }
         acceleration = (state.velocity - old_velocity) / dt;
         angular_acceleration = (state.angular_velocity - old_rate) / dt;
         if (mech.tvc_at_stop) result.gimbal_stop_time += dt;
 
+        if (!result.touched_down) {
+            double tl = tiltDegrees(state.attitude); lean_sum += tl; lean_n++;
+            result.far = std::max(result.far, std::hypot(state.position.x, state.position.y));
+            if (landing_now > 1.0) { result.burn_lean = std::max(result.burn_lean, tl); if (t > landing.ignition_time + 1.0) result.late_lean = std::max(result.late_lean, tl); }
+            if (step % 20 == 0) {
+                double now[3] = {mech.servo_tvc[0].angle / DEG, mech.servo_tvc[1].angle / DEG, mech.servo_blocker[0].angle / DEG};
+                int ph = landing_now > 1.0 ? 2 : (ascent_now > 1.0 ? 0 : 1);
+                for (int i = 0; i < 3; i++) {
+                    if (sv_n > 0) { double d = std::fabs(now[i] - sv_last[i]); if (i < 2) { result.sv_trav[ph] += d; result.sv_peak = std::max(result.sv_peak, d / 0.02); } else if (landing_now > 1.0) result.bl_trav += d; }
+                    sv_last[i] = now[i];
+                    if (sv_n == 0) { sv_ext[i] = now[i]; }
+                    if (sv_dir[i] >= 0 && now[i] > sv_ext[i]) sv_ext[i] = now[i];
+                    if (sv_dir[i] <= 0 && now[i] < sv_ext[i]) sv_ext[i] = now[i];
+                    if (sv_dir[i] == 0 && std::fabs(now[i]) > 3) { sv_dir[i] = now[i] > 0 ? 1 : -1; sv_ext[i] = now[i]; }
+                    if ((sv_dir[i] > 0 && now[i] < sv_ext[i] - 3) || (sv_dir[i] < 0 && now[i] > sv_ext[i] + 3)) { sv_dir[i] = -sv_dir[i]; sv_ext[i] = now[i]; (i < 2 ? result.sv_rev : result.bl_rev)++; }
+                }
+                sv_n++;
+            }
+        }
         if (!result.touched_down) { double& w = falling ? result.descent_max_tilt : result.climb_max_tilt; w = std::max(w, tiltDegrees(state.attitude)); }
         // Ascent attitude bookkeeping (log only, nothing here feeds back)
         if (!falling) {
@@ -384,6 +415,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         result.legs_out_time = std::max(result.legs_out_time, mech.leg[i].deploy_time);
     }
     result.boost_mean_tilt_deg = boost_steps ? boost_tilt_sum / boost_steps : 0;
+    result.mean_lean = lean_n ? lean_sum / lean_n : 0;
     result.final_tilt_deg = tiltDegrees(state.attitude);
     result.tipped_over = result.final_tilt_deg > 45;
     return result;

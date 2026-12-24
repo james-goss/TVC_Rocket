@@ -11,7 +11,7 @@ Heights are in mm above the landing motor's nozzle. Weights are estimates.
 | Electronics tray | 1 | Floor at 124 to 127, side ribs to 187, 56 mm wide plate to about 240. The body's collar holds it down. Metal foil under the floor | 26 g |
 | Motor holder | 1 | Holds the landing motor, claws and claw servos | |
 | Leg knuckle | 4 | Rests flat on the tail when open | |
-| Foot socket | 4 | | |
+| Foot | 4 | One soft print (TPU): a hollow 40 mm ball and its socket together | about 5.6 g each |
 | Drop-off fins and sleeve | 1 | Four 67 cm2 fins, falls away with the first motor. Grip collar, 38 mm across, at -33 to -37 | 40 g |
 
 ## Order from JLC
@@ -29,17 +29,16 @@ Heights are in mm above the landing motor's nozzle. Weights are estimates.
 | KST X08H Plus servo | 4 | Two steer, two move the claws. Seen at US$45 each |
 | Estes F15-0 motor | 2 per flight | US$33.99 for two from Estes |
 | Shoulder screw, 4 mm, M3 | 6 | Gimbal pivots and claw pivots |
-| M2 screw into nylon | 12 | Servos and shield |
+| M2 screw into nylon | 16 | Servos and shield (12), the body joint (3), the flight computer (1) |
 | 30 mm M2 ball-link rod | 2 | With 4 balls |
 | Fibreglass pad, 1 mm | 2 | Keeps claw heat off the servos |
 | Carbon tube 14 x 12 mm | 4 | Legs, 305 mm from hinge to foot |
 | Leg pin and spring | 4 each | 4 mm pin, spring at least 0.10 N m |
-| Foam ball, 40 mm | 4 | Feet |
-| M3 x 8 screw | 3 | The body joint: through the tail into the body's collar, at 196 |
-| Flight computer and GPS | 1 | Not chosen. 40 g allowed |
-| 2S battery, about 450 mAh | 1 | 35 g allowed, two straps |
-| M2 screw | 4 | Flight computer |
+| Flight computer | 1 | Not chosen. 32 g allowed. GPS chip with a built-in antenna on the board, such as the u-blox SAM-M10Q. Slides into slots |
+| 2S battery, about 450 mAh | 1 | 35 g allowed. Sits in a printed pocket, no straps |
 | Arming pin with red tag | 1 | Pull at the pad |
+
+Counting everything except the motors: 66 pieces of 22 kinds (Version 15 had 76 of 27).
 
 Prices were seen online on 24 December 2026, before shipping. The JLC parts have not been quoted.
 
