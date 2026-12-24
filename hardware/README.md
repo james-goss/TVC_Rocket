@@ -83,6 +83,7 @@ docs/
   TVC_Rocket_v3_material_spec.md           why each part is made of what it's made of
   TVC_Rocket_v3_mass_properties.json/.csv  mass, CG and inertia for each flight state
   TVC_Rocket_Gimbal_v3_BOM.md              gimbal and blocker hardware notes
+  leg_and_keeper_measurements.md           leg lock, foot and keeper dimensions, loads and strength estimates
   research_*.md                            notes from open-source rockets and lander legs
 media/                                     the images on this page (rendered from the Fusion model)
 ```

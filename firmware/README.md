@@ -71,7 +71,7 @@ vehicle/           the rocket from the CAD: vehicle.json and one mesh per moving
 motors/            Estes F15 thrust curve
 tools/             viewer, plots, CAD export and build, aero and control-loop checks
 validation/        comparison against RocketPy
-docs/              the 3D viewer, the ascent tumble analysis, working notes
+docs/              the 3D viewer, the ascent tumble analysis
 ```
 
 ## Things the sim taught me
