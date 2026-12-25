@@ -45,9 +45,10 @@ struct EjectedCase {
     Vec3 velocity;
     double drag = 0;    // 0.5 * air density * drag coefficient * area / mass
 
-    void update(double dt, const Ground& ground) {
+    void update(double dt, const Ground& ground, Vec3 air = {}, Vec3 lift = {}) {
         if (!out || down) return;
-        velocity += (Vec3{0, 0, -GRAVITY} - velocity * (drag * length(velocity))) * dt;
+        Vec3 rel = velocity - air; double sp = length(rel);
+        velocity += (Vec3{0, 0, -GRAVITY} - rel * (drag * sp) + lift * (drag * sp * sp)) * dt;
         position += velocity * dt;
         double grass = ground.height(position.x, position.y) + 0.015;
         if (position.z < grass) {

@@ -1,15 +1,16 @@
 partdown 3
 part "Flight computer" {
   bought
-  designation "Own design, being drawn: 72 mm round board, about 26 g with parts"
+  designation "Own design, laid out in KiCad: 72 mm round board, about 26 g with parts"
   color "#1f7a4d"
   mass 26 g
   // It lies flat across the rocket with the GPS facing the nose. Its underside is the plane z = 0
-  // rough: only the main parts and the space for the plugs are drawn
+  // Placed as in hardware/flight-controller. Only the tall parts and the space for the plugs are drawn, and the plugs' heights are estimates
   sketch plan on xy {
     disc = circle(d: 72 mm)
-    screws = spin(circle(d: 2.2 mm, center: [32.5 mm, 0]), count: 3)
-    outline = disc - screws
+    screws = repeat(circle(d: 2.2 mm), at: [[32.5 mm, 0], [32.5 mm * cos(108 deg), 32.5 mm * sin(108 deg)], [32.5 mm * cos(108 deg), -32.5 mm * sin(108 deg)]])
+    usb_edge = rect(30 mm, 4 mm, center: [0, 37.3 mm])
+    outline = disc - screws - usb_edge
   }
   board = extrude(plan, 1.6 mm)
   sketch gps_plan on xy(1.6 mm) { gps = rect(15.5 mm, 15.5 mm, corner: 0.8 mm) }
@@ -19,12 +20,20 @@ part "Flight computer" {
   switch = extrude(switch_plan, 6.5 mm)
   sketch lever_view on yz { lever = polygon([[-34.4 mm, 8 mm], [-34.4 mm, 8.4 mm], [-28.6 mm, 9.6 mm], [-27.5 mm, 9.9 mm], [-26.4 mm, 9.6 mm], [-26.4 mm, 9.3 mm], [-33.6 mm, 8 mm]]) }
   lever = extrude(lever_view, 3.6 mm, both: true)
-  sketch chip_plan on xy(1.6 mm) { chips = rect(12 mm, 8 mm, center: [0, 28 mm]) + rect(8 mm, 12 mm, center: [-27 mm, -8 mm]) + rect(8 mm, 10 mm, center: [24 mm, 18 mm]) }
-  chips = extrude(chip_plan, 3 mm)
-  // Underneath: the servo plugs hang down in the middle, the battery plug and the igniter's screw block lie nearer the edge
-  sketch servo_plug_plan on xy { plugs = rect(16 mm, 12 mm, corner: 1 mm) }
+  // USB socket at the small flat edge, capacitor, buzzer
+  sketch usb_plan on xy(1.6 mm) { usb = rect(9 mm, 7.3 mm, center: [0, 31.65 mm]) }
+  usb = extrude(usb_plan, 3.3 mm)
+  sketch cap_plan on xy(1.6 mm) { cap = circle(d: 6.6 mm, center: [23.2 mm, -13.4 mm]) }
+  capacitor = extrude(cap_plan, 7.7 mm)
+  sketch buzzer_plan on xy(1.6 mm) { buzzer = rect(5 mm, 5 mm, center: [26.5 mm, 13.8 mm]) }
+  buzzer = extrude(buzzer_plan, 3 mm)
+  // Underneath: the servo plugs, with room for their wires
+  sketch servo_plug_plan on xy { plugs = rect(8.7 mm, 15.6 mm, center: [21.55 mm, 0]) }
   servo_plugs = extrude(servo_plug_plan, 24 mm, down: true)
-  sketch flat_plug_plan on xy { plugs = rect(16 mm, 9 mm, center: [0, 24 mm], corner: 1 mm) + rect(10 mm, 8 mm, center: [0, -25 mm], corner: 1 mm) }
-  flat_plugs = extrude(flat_plug_plan, 12 mm, down: true)
+  // The battery socket opens towards +y, so its plug and wires sit beside it
+  sketch battery_plug_plan on xy { plugs = rect(14.4 mm, 15.8 mm, center: [-24 mm, -7.9 mm]) + rect(14 mm, 16.1 mm, center: [-24 mm, 7.95 mm]) }
+  battery_plug = extrude(battery_plug_plan, 11 mm, down: true)
+  sketch igniter_plan on xy { terminal = rect(8 mm, 8.2 mm, center: [18.4 mm, -24.1 mm]) }
+  igniter_terminal = extrude(igniter_plan, 10 mm, down: true)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

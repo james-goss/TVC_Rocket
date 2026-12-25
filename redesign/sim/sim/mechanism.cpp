@@ -452,6 +452,11 @@ void Mechanism::updateLegs(double t, double dt, const MechanismMotion& m) {
         // 1. the deploy spring
         const bool down = truth.lab_legs_down > 0;  // opens by swinging UP and out from hanging, onto a plain stop: no latch
         double tau = down ? -truth.lab_leg_spring : truth.lab_upspring > 0 ? truth.lab_upspring : truth.leg_spring_k * std::max(0.0, spring_free_angle - L.angle);
+        if (down && truth.lab_leg_curve > 0) {  // the rubber ring round the leg tops: opening push against angle from hanging. An estimate: check it with the coin test in the build steps
+            const double T[6] = {0.2412, 0.2143, 0.1875, 0.1606, 0.1338, 0.1123};  // N m at 4, 14, 24, 34, 44, 52 deg (54)
+            double x = std::clamp((180.0 - L.angle / DEG - 4.0) / 10.0, 0.0, 4.8); int i = std::min(4, (int)x);
+            double f = i == 4 ? (x - 4) / 0.8 : x - i; tau = -truth.lab_leg_curve * (T[i] + (T[i + 1] - T[i]) * f);
+        }
 
         // 2. weight and the rocket's own acceleration: gravity minus the CG's acceleration, plus centrifugal and
         //    Euler forces from the rocket turning

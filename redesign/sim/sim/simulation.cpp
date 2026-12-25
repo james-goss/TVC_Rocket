@@ -21,6 +21,7 @@ static void writeTerrain(const Ground& ground, const std::string& path) {
 
 // The carbon tube is 14 mm outside and 12 mm inside. Pushed sideways at the foot it bends like a cantilever:
 // stiffness 3 E I / L^3.
+extern double g_leg_open, g_leg_side, g_leg_both, g_leg_axial;
 static double tubeStiffness(const Config& cfg, const VehicleData& v) {
     double od = v.legs.tube_od, id = od - 2 * 0.001;  // 1 mm wall (CAD: 14 x 12 mm tube)
     double I = PI / 64 * (std::pow(od, 4) - std::pow(id, 4));
@@ -63,6 +64,11 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     double case_mass = vehicle.ascent.casing.mass;
     spent.drag = 0.5 * 1.225 * 1.0 * 0.029 * truth.motor_length / case_mass;
 
+    // The dropped fins and spent motor tumble, so their air drag, their sideways glide and the coils' shove differ every flight
+    std::mt19937 sep_rng((unsigned)seed * 104729u + 11u); std::uniform_real_distribution<double> sep_u(0, 1);
+    double sep_drag = 0.5 * 1.225 * truth.lab_sep_cda * (0.6 + 0.9 * sep_u(sep_rng)), sep_a = 2 * PI * sep_u(sep_rng), sep_g = 0.15 * sep_u(sep_rng);
+    Vec3 sep_lift{sep_g * std::cos(sep_a), sep_g * std::sin(sep_a), 0}; double sep_shove = 0.3 + 0.7 * sep_u(sep_rng); bool sep_armed = false; double sep_t = -1, sep_m = 0;
+
     // Things that can touch the ground besides the feet: the nozzle (the first point), the aft rim, the cheek lobes
     // and the nose tip, all from the CAD
     std::vector<Vec3> body_points;
@@ -96,7 +102,9 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         const BodyProps& after = mech.props();
         double gone = before.mass - after.mass;
         double off_axis = std::sin(truth.eject_kick_deg * DEG);
-        Vec3 shove = (Vec3{-1, 0, 0} + kick_direction * off_axis) * (truth.lab_drop > 0 ? truth.lab_drop_speed : truth.eject_speed);  // body frame
+        Vec3 shove = (Vec3{-1, 0, 0} + kick_direction * off_axis) * (truth.lab_drop <= 0 || (landing.ignition_time >= 0 && t >= landing.ignition_time) ? truth.eject_speed : truth.lab_sep_cda > 0 ? sep_shove : truth.lab_drop_speed);
+        if (truth.lab_sep_cda > 0) spent.drag = sep_drag / gone;
+        sep_t = t; sep_m = gone;  // body frame
         Vec3 recoil = shove * -gone;
 
         Vec3 case_at = vehicle.links[vehicle.ascent_motor].origin + vehicle.ascent.loaded.cg;
@@ -183,15 +191,24 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     double next_cmd_at = -1;
     Vec3 acceleration;  // from the last physics step, the accelerometer and the leg loads need it
     Vec3 angular_acceleration;
-    double tube_k = tubeStiffness(truth, vehicle);
+    double tube_k = tubeStiffness(truth, vehicle); g_leg_open = g_leg_side = g_leg_both = g_leg_axial = 0;
     double boost_tilt_sum = 0;
     long boost_steps = 0;
     double lean_sum = 0, sv_last[3] = {0,0,0}, sv_ext[3] = {0,0,0}; long lean_n = 0, sv_n = 0; int sv_dir[3] = {0,0,0};
 
     for (long step = 0; step * dt < end_time; step++) {
         double t = step * dt;
-        if (!spent.out && ((landing.ignition_time >= 0 && t >= landing.ignition_time) || (truth.lab_drop > 0 && sleeve_drop_time >= 0 && t > sleeve_drop_time + 0.08))) kickOutSpentCase(t);
-        spent.update(dt, ground);
+        if (!spent.out && ((landing.ignition_time >= 0 && t >= landing.ignition_time) || (truth.lab_drop > 0 && sleeve_drop_time >= 0 && t > sleeve_drop_time + 0.08))) { kickOutSpentCase(t); result.sep_at = t; result.sep_v = state.velocity.z; result.sep_gone = sep_m; }
+        if (truth.lab_sep_cda > 0) spent.update(dt, ground, wind.velocity(spent.position.z), sep_lift); else spent.update(dt, ground);
+        if (spent.out && !spent.down && !result.touched_down && step % 5 == 0) {  // has the rocket fallen onto its own dropped fins?
+            Vec3 d = rotateBack(state.attitude, spent.position - state.position); double away = length(d), side = std::hypot(d.y, d.z);
+            if (away > 0.6) sep_armed = true;
+            if (sep_armed) {
+                result.sep_min = std::min(result.sep_min, away);
+                int hit = d.x > -0.40 && d.x < 0.45 ? (side < 0.15 ? 2 : side < 0.40 && d.x < 0.05 ? 1 : 0) : 0;
+                result.sep_hit = std::max(result.sep_hit, hit);
+            } else if (t - sep_t > 1.5) result.sep_hit = 3;  // never got clear
+        }
         setMotors(t);
         double ascent_now = ascent.thrust(t), landing_now = landing.thrust(t);  // N, before the flutter
         double landing_burned = landing.burned(t);
@@ -414,6 +431,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         result.peak_plunger_load = std::max(result.peak_plunger_load, mech.leg[i].peak_plunger_load);
         result.legs_out_time = std::max(result.legs_out_time, mech.leg[i].deploy_time);
     }
+    result.leg_open = g_leg_open; result.leg_side = g_leg_side; result.leg_both = g_leg_both; result.leg_axial = g_leg_axial;
     result.boost_mean_tilt_deg = boost_steps ? boost_tilt_sum / boost_steps : 0;
     result.mean_lean = lean_n ? lean_sum / lean_n : 0;
     result.final_tilt_deg = tiltDegrees(state.attitude);

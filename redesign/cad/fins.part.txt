@@ -9,44 +9,35 @@ part "Drop-off fins" {
   param wall: length = 1.3 mm in 1.2..2 mm "Sleeve wall"
   param fin_t: length = 1.6 mm in 1.2..2.4 mm "Fin thickness"
   param grip_z: length = -35.3 mm in -42..-30 mm "Collar that the claws hold, middle"
-  param tab_t: length = 3 mm in 2..4 mm "Leg tab thickness"
+  param blade_t: length = 4 mm in 3..6 mm "Leg horn thickness"
 
-  // Sleeve. Its top edge pushes on the heat shield, and the steel lid stops against the step inside
+  // Sleeve. Its top edge pushes on the heat shield, and the coin stops against the step inside
   sketch sleeve_view on xz {
-    sleeve = polygon([[bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - 4 mm], [19 mm, grip_z - 2 mm], [19 mm, grip_z + 2 mm], [bore_r + wall, grip_z + 4 mm], [bore_r + wall, -1.3 mm], [12.6 mm, -1.3 mm], [12.6 mm, -11 mm], [bore_r, -11 mm]])
+    sleeve = polygon([[bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - 4 mm], [19 mm, grip_z - 2 mm], [19 mm, grip_z + 2 mm], [bore_r + wall, grip_z + 5 mm], [bore_r + wall, -1.3 mm], [8.4 mm, -1.3 mm], [8.4 mm, -9.6 mm], [bore_r, -9.6 mm]])
   }
   sleeve = revolve(sleeve_view, axis: y)
 
-  // Windows for gas and the landing igniter's wires
-  sketch window_view on yz { window = rect(12 mm, 7.5 mm, center: [0, -6 mm], corner: 1.5 mm) }
+  // Notches for gas and the landing igniter's wires. Their pointed ends print cleanly
+  sketch window_view on yz { window = polygon([[-4.5 mm, 0], [4.5 mm, 0], [4.5 mm, -4 mm], [0, -8.5 mm], [-4.5 mm, -4 mm]]) }
   windows_x = cut(window_view)
   windows_y = spin(windows_x, count: 2, step: 90 deg, about: z)
 
-  // Four flat fins with straight edges
-  sketch fin_view on xz { fin = polygon([[15.5 mm, -45 mm], [104 mm, -113.5 mm], [104 mm, -190 mm], [15.5 mm, -125.4 mm]]) }
+  // Four flat fins with straight edges. The leading edge slopes at 45 degrees, so it prints without supports
+  sketch fin_view on xz { fin = polygon([[15.5 mm, -45 mm], [104 mm, -133.5 mm], [104 mm, -207 mm], [15.5 mm, -125.4 mm]]) }
   fin = extrude(fin_view, fin_t, both: true)
   fins = spin(fin, count: 4, about: z)
 
-  // A flat tab for each leg, sloping down and out. The leg's hook sits in its slot, with room to tilt 13 degrees every way.
-  // The tabs narrow in the middle, so the claws can open past them
-  frame tab_plane = place(origin: [16 mm * cos(45 deg), 16 mm * sin(45 deg), -1.6 mm], z: [0.6303 * cos(45 deg), 0.6303 * sin(45 deg), 0.7764], x: [0.7764 * cos(45 deg), 0.7764 * sin(45 deg), -0.6303])
-  sketch tab_view on tab_plane {
-    outline = polygon([[-1 mm, -6 mm], [11.7 mm, -3.7 mm], [21.9 mm, -11.6 mm], [28.5 mm, -11.6 mm], [28.5 mm, 11.6 mm], [21.9 mm, 11.6 mm], [11.7 mm, 3.7 mm], [-1 mm, 6 mm]])
-    slot = polygon([[20.1 mm, -6 mm], [22.7 mm, -8.9 mm], [30 mm, -8.9 mm], [30 mm, 8.9 mm], [22.7 mm, 8.9 mm], [20.1 mm, 6 mm]])
-    tab = outline - slot
+  // A flat horn for each leg. It stands up behind the hook on the leg and holds the leg shut until the fins drop
+  // Its inner edge is part of a circle round the steering pivot, so the leg stays still when the motor tilts
+  frame blade_plane = place(origin: [0, 0, 0], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0])
+  sketch blade_view on blade_plane {
+    blade = path([15.2 mm, -5.2 mm], line([35.47065 mm, -25.07692 mm]), arc([47.60000 mm, -1.30000 mm], center: [0, 8 mm], way: ccw), line([50.55166 mm, -1.30000 mm]), line([47.84269 mm, -11.32970 mm]), line([39.05429 mm, -28.41871 mm]), line([15.2 mm, -58 mm]))
   }
-  tab = extrude(tab_view, tab_t, both: true)
-  // The bar across the slot's end is what the hook rests on. Its flat face bridges from side to side as it prints
-  frame bar_plane = place(origin: [0, 0, 0], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0])
-  sketch bar_view on bar_plane { bar = polygon([[36.35 mm, -20.6 mm], [37.9 mm, -19.4 mm], [40.2 mm, -19.4 mm], [40.2 mm, -22.6 mm], [36.35 mm, -22.6 mm]]) }
-  bar = extrude(bar_view, 23.2 mm, both: true)
-  tabs = spin(tab + bar, count: 4, about: z)
-  // The tabs' roots are trimmed flush with the sleeve's top edge, so it all stands flat to print
-  sketch trim_plan on xy(5 mm) { trim = circle(r: 30 mm) }
-  trim = cut(trim_plan, depth: 6.3 mm)
+  blade = extrude(blade_view, blade_t, both: true)
+  blades = spin(blade, count: 4, about: z)
 
   frame print_bed = place(origin: [0, 0, -1.3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, -1.3 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame lid_seat = place(origin: [0, 0, -11 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, -9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame motor_seat = place(origin: [0, 0, -125.6 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

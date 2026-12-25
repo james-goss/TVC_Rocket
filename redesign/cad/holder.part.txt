@@ -27,7 +27,7 @@ part "Motor holder" {
 
   // One bar across the tube carries both steering balls. Its ends slope underneath, so they need no supports
   sketch bar_view on yz(6.6 mm) {
-    bar = polygon([[-ball_y - 3.6 mm, ball_z + 3.6 mm], [-ball_y - 3.6 mm, ball_z - 5.5 mm], [-10 mm, ball_z - 15 mm], [10 mm, ball_z - 15 mm], [ball_y + 3.6 mm, ball_z - 5.5 mm], [ball_y + 3.6 mm, ball_z + 3.6 mm]])
+    bar = polygon([[-ball_y - 3.6 mm, ball_z + 3.6 mm], [-ball_y - 3.6 mm, ball_z - 3.6 mm], [-10 mm, ball_z - 17.2 mm], [10 mm, ball_z - 17.2 mm], [ball_y + 3.6 mm, ball_z - 3.6 mm], [ball_y + 3.6 mm, ball_z + 3.6 mm]])
   }
   bar = extrude(bar_view, 7.5 mm)
   // A shallow step in the bar's face, so a claw can open fully
@@ -64,14 +64,14 @@ part "Motor holder" {
 
   // The ear's screw goes in through the front wall
   frame box_front = place(origin: [24.2 mm + front, -5.7 mm, 27.9 mm], z: [1, 0, 0], x: [0, 1, 0])
-  ear_pilot = hole(box_front, at: [0, 0], d: 1.2 mm, depth: 6.75 mm + front + 5 mm, counterbore_d: 3.4 mm, counterbore_depth: 3.6 mm + front)
+  ear_pilot = hole(box_front, at: [0, 0], d: 1.35 mm, depth: 6.75 mm + front + 5 mm, counterbore_d: 3.4 mm, counterbore_depth: 3.6 mm + front)
   ear_pilot_2 = spin(ear_pilot, count: 2, about: z)
   frame seat_a = place(origin: [14.1 mm, -ball_y, ball_z], z: [1, 0, 0], x: [0, 0, 1])
   frame seat_b = place(origin: [14.1 mm, ball_y, ball_z], z: [1, 0, 0], x: [0, 0, 1])
-  ball_pilot_a = hole(seat_a, at: [0, 0], d: 1.6 mm, depth: 8 mm)
-  ball_pilot_b = hole(seat_b, at: [0, 0], d: 1.6 mm, depth: 8 mm)
+  ball_pilot_a = hole(seat_a, at: [0, 0], d: 1.8 mm, depth: 8 mm)
+  ball_pilot_b = hole(seat_b, at: [0, 0], d: 1.8 mm, depth: 8 mm)
   frame post_foot = place(origin: [0, -19 mm, 0.5 mm], z: [0, 0, -1], x: [1, 0, 0])
-  shield_pilot = hole(post_foot, at: [0, 0], d: 1.6 mm, depth: 5 mm)
+  shield_pilot = hole(post_foot, at: [0, 0], d: 1.8 mm, depth: 5 mm)
   shield_pilot_2 = spin(shield_pilot, count: 2, about: z)
 
   frame print_bed = place(origin: [0, 0, 0.5 mm], z: [0, 0, -1], x: [1, 0, 0])

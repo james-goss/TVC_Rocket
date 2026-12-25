@@ -162,13 +162,27 @@ double lowestPoint(const Config& cfg, const Ground& ground, const StepInputs& in
     return lowest;
 }
 
+// Hardest push on any foot in this flight, with friction, N: the way the leg opens, sideways, and both at once
+// (open + 1.27 x side, because the leg is that much weaker sideways). g_leg_axial is the opening part of that worst mix
+double g_leg_open = 0, g_leg_side = 0, g_leg_both = 0, g_leg_axial = 0;
 void crushFeet(const Config& cfg, const Ground& ground, const StepInputs& in, const RigidBodyState& s, FootCrush& crush) {
     (void)ground;
     StepInputs now = in;
     now.foot_crush = crush;
+    FootLoads full; bool any = false;
     for (int i = 0; i < 4; i++) {
         FootContact f = footContact(cfg, now, s, i);
         if (!f.touching) continue;
+        if (!any) { footLoads(cfg, now, s, full); any = true; }
+        {
+            Vec3 d = in.leg_dir[i], n = cross(d, Vec3{1, 0, 0});
+            if (length(n) > 0.05) {
+                n = normalize(n); Vec3 e = cross(d, n); if (e.x < 0) e = e * -1.0;
+                double open = dot(full.force[i], e), side = std::fabs(dot(full.force[i], n));
+                g_leg_open = std::max(g_leg_open, open); g_leg_side = std::max(g_leg_side, side);
+                { double b = std::max(open, 0.0) + 1.27 * side; if (b > g_leg_both) { g_leg_both = b; g_leg_axial = std::max(open, 0.0); } } 
+            }
+        }
         double s_now;
         footForce(f.compression, crush[i], in.foot_radius, cfg.foot_crush_stress, f.stiffness, s_now);
         crush[i] = s_now;

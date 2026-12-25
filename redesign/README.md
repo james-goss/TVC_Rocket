@@ -9,13 +9,13 @@ The files in `cad/` are the source of the 3D Builds model called Landing rocket.
 | | Original | Redesign |
 |---|---|---|
 | Length, nose tip to first motor | 639 mm | 639 mm |
-| Weight at liftoff | 947 g | about 930 g |
-| Pieces, without motors | about 150 | 84, counting every screw |
-| Printed parts | 16 | 13 |
+| Weight at liftoff | 947 g | about 940 g |
+| Pieces, without motors | about 150 | 65, counting every screw |
+| Printed parts | 16 | 9 |
 | Servos | 5 | 4 |
 | Outside shells | 3 | 2 |
 | Body joint | 2 joints, 12 screws, 12 inserts | 1 joint, 3 screws |
-| Legs | fold up, held by a fifth servo and four locks | fold down, held by the drop-off fins, no locks |
+| Legs | fold up, held by a fifth servo and four locks | one print each, fold down, held by the drop-off fins, opened by one rubber ring |
 | Claws | machined ceramic, moved by links | interlocking 3D printed steel, straight on the servos |
 
 The parts and sizes are in [PARTS.md](PARTS.md).
@@ -41,7 +41,7 @@ The parts and sizes are in [PARTS.md](PARTS.md).
 
 ## With the CAD's real weights
 
-`config/v16_cad.cfg` flies the CAD's weights and its slightly bigger fins. With the simple printed parts of 25 December it landed 98.7% of 2,100 flights, typically reaches 55 m, and tipped past 90 degrees in 77 flights. The tables are in [REVIEW.md](REVIEW.md).
+`config/v16_cad.cfg` flies the CAD's weights, its one-piece legs and its slightly bigger fins. It landed 99.4% of 1,050 flights, typically reaches 55.7 m, and tipped past 90 degrees in 41 flights. The tables are in [REVIEW.md](REVIEW.md).
 
 ## Version 16 against Version 15
 
@@ -61,7 +61,7 @@ The parts and sizes are in [PARTS.md](PARTS.md).
 
 Harder cases, 140 flights each, without and with the add-ons: 50 g heavier 99.3% and 99.3% (52 m and 48 m high), claws 15% weaker 97.9% and 99.3%, twice the play in every joint 98.6% and 99.3%. Add-ons at half strength: 100%, 25 degrees of lean.
 
-Why it leans on the way down: with the legs open and no motor burning, the air pushing on the leg tubes tips it to about 30 to 40 degrees, even with no wind. Software alone cannot fix that.
+Why it leans on the way down: with the legs open and no motor burning, the air pushing on the legs tips it to about 30 to 40 degrees, even with no wind. Software alone cannot fix that.
 
 These numbers depend on guesses that only tests can settle, mainly how much thrust the claws really block, how loose their linkage is, and how fast the igniters are. With a loose claw linkage (0.5 degrees of play, 0.4 degrees of zero error) the interlocking claws landed 99.3% and the plain claws 95.5%, which is why the interlocking ones were chosen.
 
@@ -95,8 +95,8 @@ In this order, so the biggest unknowns are settled before money goes into the re
 
 1. **A safety check by someone qualified in rocketry**, before anything is built around a motor.
 2. **Claw test firing**, on a simple stand that still has to be designed. Measure how much thrust the closed claws really block, whether they move freely when hot, and how much steel is lost. Every landing number depends on this.
-3. **Flight controller.** The schematic is drawn (`hardware/flight-controller`). Next is the layout: a 72 mm round board. This can run alongside steps 1 and 2.
-4. **Prints**: one leg and hinge first, to break on purpose, then the rest.
+3. **Flight controller.** In `hardware/flight-controller`. Someone who knows electronics should check it before it is ordered.
+4. **Prints**: the motor holder, one leg and the hub first. Pull-test the leg, then print the rest.
 5. **Ground tests:** leg opening, drop test, fin swing test, gimbal check with a dummy motor, and the hot gas from the top of the landing motor.
 6. **Port the software** from `sim/flight_software` into `firmware/flight_software`, without the lab-only options, and run it on the real board against the simulator.
 7. **First flights climb only, with a parachute.** This design has none and the one-piece nose cannot eject one, so it needs a separate test nose. Landing attempts come after that. Check the launch rules with a local rocketry club first.

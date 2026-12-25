@@ -1,0 +1,12 @@
+partdown 3
+part "10 cent coin" {
+  bought
+  designation "Australian 10 cent coin, 23.6 mm across, 2 mm thick"
+  material "cupronickel" (density: 0.00646 g/mm3)
+  color "#9aa3a8"
+  mass 5.65 g
+  // A cheap metal disc that takes heat. One is meant to stop the first motor's flame reaching the landing motor, and one shields the hub's floor
+  sketch plan on xy { disc = circle(d: 23.6 mm) }
+  disc = extrude(plan, 2 mm)
+  frame top_face = place(origin: [0, 0, 2 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

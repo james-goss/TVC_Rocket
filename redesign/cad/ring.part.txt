@@ -1,8 +1,8 @@
 partdown 3
 part "Gimbal ring" {
   material "6061-T6"
-  color "#1d9e75"
-  made by machine then drill then thread then coat
+  color "#c3c8cb"
+  made by machine then drill then thread
   or made by print(walls: 6, infill: 100) then drill, material "PAHT-CF"
   // Drawn on the tilt centre: the outer screws lie along X, the inner ones along Y
   param inner_r: length = 30.8 mm in 30..32 mm "Inside radius"

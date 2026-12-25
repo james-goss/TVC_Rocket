@@ -1,0 +1,79 @@
+{
+ "title": "Crooked landing, 97 in 100 are softer: leg",
+ "format": "4.156",
+ "target": 1.5,
+ "body": "leg[0]",
+ "inputs": [
+  "hub.open"
+ ],
+ "partMaterial": "PAHT-CF",
+ "madeFor": {
+  "loads": "source=dabupcx2166136261;axis=z;parts=0wlaq,1,1 1rfb6,1,0 1y3aj,4,1 2exv5,2,0 2gl5t,2,1 4h9r5,4,0 4iv5w,2,0 68mby,1,1 7b776,1,1 8r6hu,4,1 czyni,14,0 dgk4f,2,0 j81ya,1,1 nvdmf,4,1 ow00m,3,0 qnuvs,1,0 qusya,1,0 rvaqr,2,0 ry7qf,4,0 stak5,1,0 swrvf,1,1 tpyow,6,0 ydcwa,1,1 yn7b3,1,1 yvlsk,2,1;0wlaq:contact=-24.1,14.9,-24.1,-9.8 -7,7,-7,7 -352,38,-122.6,-105.1;1y3aj:contact=-24.1,14.9,-24.1,-19.8 -7,7,1.8,7 -352,38,-71.9,-63.5;2gl5t:contact=-24.1,14.9,-24.1,-15.7 -7,7,-7,7 -352,38,-171.9,-99.7;68mby:contact=-24.1,14.9,-24.1,-15.5 -7,7,-7,7 -352,38,-125.1,-70.2;7b776:contact=-24.1,14.9,-24.1,14.9 -7,7,-7,7 -352,38,-342,-109;8r6hu:contact=-24.1,14.9,-3.1,3.1 -7,7,-7,7 -352,38,-3.1,3.1;j81ya:contact=-24.1,14.9,-24.1,14.9 -7,7,-7,7 -352,38,9.5,25.8;nvdmf:contact=-24.1,14.9,-24.1,-23.6 -7,7,-2.5,7 -352,38,-70,-65.1;swrvf:contact=-24.1,14.9,-24.1,-24.1 -7,7,-7,7 -352,38,-126.4,-119;ydcwa:contact=-24.1,14.9,-24.1,7.1 -7,7,-7,7 -352,38,-124.2,0;yn7b3:contact=-24.1,14.9,-24.1,14.9 -7,7,-7,7 -352,38,-13.8,38;yvlsk:contact=-24.1,14.9,-24.1,-22.5 -7,7,-3.6,4.1 -352,38,-97.3,-64.1;yn7b3:material=PAHT-CF;8r6hu:material=304 stainless;j81ya:material=nitrile rubber;ydcwa:material=PAHT-CF;hub.open @ hub.open:deg1:52 @ hub.open=52;yn7b3:layout=15600,0,-44.3,0,41.1,39.1,14,390;#=19novxd",
+  "touches": "0=1;0:yn7b3=1;0:8r6hu=1;1=1;1:yn7b3=1;2=0;3=1;3:yn7b3=1;3:j81ya=0.26;4=0.66;4:ydcwa=0.35;4:yn7b3=0.38;5=0",
+  "strength": "formed=",
+  "answer": "source=dabupcx2166136261;axis=z;solid=2197850435;strength=94049388;up=[0.096,0,0.995];asked=2446541482;seconds=15",
+  "edges": "1vtw7fp=z 27~37.26 12.09~37.26 near max:37.26 min:12.09;1e9872r=z 10~38 -352~38 near min0:26.97 max1:18.17|leg concave [0,-1,0] from [9.49,-7,26.97] to [9.51,7,27.03] 0t7z-hyua-110-4sjg-8c0n-@5dt2|leg convex [0,-1,0] from [13.92,-7,17.81] to [14,7,18.17] 0t7z-daos-103-54nq-qo7j-@5dt2;rqbrqc=z -28~-2 -352~38 near min0:-14 max1:-24.99|leg convex [0,-1,0] from [-7.5,-7,-14] to [-7.5,7,-14] 0t7z-9ohm-100-cyl3-lj9f-@5dt2|leg convex [0,-1,0] from [14.95,-7,-25.01] to [14.95,7,-24.99] 0t7z-jnug-100-wrs5-cyl3-@5dt2"
+ },
+ "partBox": [
+  [-24.12,-7,-352],
+  [14.95,7,38]
+ ],
+ "partUp": [0.096,0,0.995],
+ "down": [-0.788,0,-0.616],
+ "duration": 0,
+ "clamps": [
+  {
+   "name": "Hinge screw",
+   "faces": [
+    "screw_hole hole [0,-1,0] from [-1.65,-7,-1.65] to [1.65,7,1.65] 0t7z-lpm3-314-@83c6"
+   ]
+  },
+  {
+   "name": "Top end on the hub",
+   "faces": [
+    "leg flat [-1,0,0.08] from [-9.19,-7,12.09] to [-7.26,7,37.26] 0t7z-0s75-100-pjis-266c-@t1px"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["27 mm","37.26 mm"]
+   }
+  },
+  {
+   "name": "Back under the roof",
+   "faces": [
+    "leg flat [1,0,0.03] from [14.51,-7,-24.99] to [14.95,7,-9.69] 0t7z-f01f-100-j5f9-q5wp-@goqc"
+   ],
+   "rests": true
+  },
+  {
+   "name": "Side against a hub plate, top",
+   "faces": [
+    "leg flat [0,-1,0] from [-24.12,-7,-352] to [14.95,-7,38] 0t7z-lpm3-37-@4jxk"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["10 mm","38 mm"]
+   }
+  },
+  {
+   "name": "Side against a hub plate, bottom",
+   "faces": [
+    "leg flat [0,1,0] from [-24.12,7,-352] to [14.95,7,38] 0t7z-lpm3-37-@7o61"
+   ],
+   "rests": true,
+   "between": {
+    "z": ["-28 mm","-2 mm"]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Foot on the ground",
+   "faces": [
+    "leg convex [0,-1,0] from [-10.97,-7,-352] to [10.98,7,-332.75] 0t7z-thwp-176-h2d5-9tru-@gtl9"
+   ],
+   "force": ["27 N","21.5 N","16.2 N"],
+   "supports": false
+  }
+ ]
+}

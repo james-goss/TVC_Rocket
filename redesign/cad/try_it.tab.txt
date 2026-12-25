@@ -5,7 +5,7 @@
  "migratedFrom": "15yeq44=swazm",
  "physics": 8,
  "result": "simulated",
- "about": "A calm-day flight with simple steering. The air, and the small push that frees the first motor, are rough estimates.",
+ "about": "A calm-day flight. It leans as it falls, then the landing motor stands it up. The air is a rough estimate.",
  "place": "meadow",
  "design": {
   "at": [
@@ -139,12 +139,12 @@
     {
      "cylinder": [
       "38 mm",
-      "4.4 mm"
+      "7.6 mm"
      ],
      "at": [
       0,
       0,
-      "-35.3 mm"
+      "-36.9 mm"
      ]
     },
     {
@@ -198,7 +198,6 @@
    ],
    "first_motor": [],
    "sleeve_lid": [],
-   "finger": [],
    "shield_screw": [],
    "claw_arm": [],
    "claw_arm_screw": [],
@@ -209,8 +208,7 @@
    "arm_ball",
    "holder_ball",
    "steer_arm",
-   "leg_spring",
-   "leg_pin"
+   "rubber_ring"
   ]
  },
  "let": {
@@ -311,7 +309,7 @@
    "vx": "smooth(rate(x), 0.03 s)",
    "vy": "smooth(rate(y), 0.03 s)",
    "vz": "smooth(rate(h), 0.03 s)",
-   "drop": "max(drop, t1 > 3.5 s)",
+   "drop": "max(drop, (t1 > 3.5 s) * (vz < -1 m/s))",
    "W": "(all.mass - booster) * gravity",
    "fire": "max(fire, drop * (vz < 0) * (vz^2 / (2 * max(h, 1 mm)) > 6.6 m/s2))",
    "t2": "held(fire)",
@@ -322,9 +320,9 @@
    "gap": "if(fire, if(part < 0.45, 4 deg + 6 deg * (part - 0.13) / 0.32, if(part < 0.77, 10 deg + 10 deg * (part - 0.45) / 0.32, 20 deg + 15.5 deg * (part - 0.77) / 0.14)), if(drop, if(vz > -10 m/s, 40 deg, 30 deg), 35.5 deg))",
    "on": "max(f1 > 0.5 N, f2 > 0.5 N)",
    "hd": "lean.heading",
-   "steer": "not(down) * if(fire, min(18 deg, 2 deg + h / 1 mm * 0.006 deg), 8 deg * (t1 < 2.2 s))",
-   "ex": "x / 1 mm * if(fire, 0.003 deg, 0.002 deg) + vx / 1 mm/s * if(fire, 0.006 deg, 0.006 deg)",
-   "ey": "y / 1 mm * if(fire, 0.003 deg, 0.002 deg) + vy / 1 mm/s * if(fire, 0.006 deg, 0.006 deg)",
+   "steer": "not(down) * if(fire, min(18 deg, 2 deg + h / 1 mm * 0.006 deg), 5 deg * (t1 < 3 s))",
+   "ex": "x / 1 mm * if(fire, 0.008 deg, 0.003 deg) + vx / 1 mm/s * if(fire, 0.012 deg, 0.006 deg)",
+   "ey": "y / 1 mm * if(fire, 0.008 deg, 0.003 deg) + vy / 1 mm/s * if(fire, 0.012 deg, 0.006 deg)",
    "cx": "-(ex * cos(hd) + ey * sin(hd)) * (steer > 0.01 deg) / max(1, sqrt(ex^2 + ey^2) / max(steer, 0.01 deg))",
    "cy": "(ey * cos(hd) - ex * sin(hd)) * (steer > 0.01 deg) / max(1, sqrt(ex^2 + ey^2) / max(steer, 0.01 deg))",
    "phi": "-lean.x",
@@ -365,25 +363,25 @@
    },
    {
     "motor": "leg_a",
-    "to": "4 deg + 51 deg * legs",
+    "to": "5.5 deg + 46.5 deg * legs",
     "speed": "300 deg/s",
     "most": "0.3 N·m"
    },
    {
     "motor": "leg_b",
-    "to": "4 deg + 51 deg * legs",
+    "to": "5.5 deg + 46.5 deg * legs",
     "speed": "300 deg/s",
     "most": "0.3 N·m"
    },
    {
     "motor": "leg_c",
-    "to": "4 deg + 51 deg * legs",
+    "to": "5.5 deg + 46.5 deg * legs",
     "speed": "300 deg/s",
     "most": "0.3 N·m"
    },
    {
     "motor": "leg_d",
-    "to": "4 deg + 51 deg * legs",
+    "to": "5.5 deg + 46.5 deg * legs",
     "speed": "300 deg/s",
     "most": "0.3 N·m"
    },
@@ -458,6 +456,15 @@
     "force": "f2 * part",
     "most": "25 N",
     "temperature": "1500 °C"
+   },
+   {
+    "change": "rubber_ring",
+    "scale": [
+     0.78,
+     0.78,
+     1
+    ],
+    "when": "legs > 0.5"
    }
   ]
  },

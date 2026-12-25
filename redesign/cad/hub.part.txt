@@ -1,0 +1,91 @@
+partdown 3
+part "Leg hub" {
+  material "PAHT-CF"
+  color "#2b2e32"
+  made by print(walls: 6, infill: 20)
+  // Heights are measured up from the end of the landing motor's nozzle. It prints standing on its flat floor
+  // It is a short tube with a floor, four slotted beams that carry the legs, and three posts for the flight computer.
+  param outer_r: length = 39.7 mm in 39..41 mm "Outside radius"
+  param wall_t: length = 1.6 mm in 1.6..4 mm "Wall, below the body's collar"
+  param floor_z: length = 117 mm in 112..125 mm "Underside"
+  param floor_t: length = 2 mm in 1.6..3 mm "Floor thickness"
+  param hinge_z: length = 127 mm in 120..130 mm "Leg pins' height"
+  param open: angle = 52 deg in 48..58 deg "Legs' angle when open"
+  param slot_w: length = 14.4 mm in 14..18 mm "Slot for the leg"
+  param cheek_t: length = 6 mm in 3..8 mm "Hinge plate thickness"
+  param beam_t: length = 3.4 mm in 2..4 mm "Beam thickness each side of the slot, inside the tube. The battery stands between two beams"
+  param board_z: length = 210.4 mm in 206..214 mm "Underside of the flight computer"
+  param post_r: length = 32.5 mm in 30..33 mm "Flight computer's screws, from the middle"
+  param post_w: length = 5 mm in 5..8 mm "Posts' width"
+  param reach: length = 75 mm in 62..78 mm "How far out the beams go"
+  let top_z = hinge_z + 22 mm
+  let head_y = slot_w / 2 + cheek_t
+
+  sketch wall_view on xz {
+    wall = polygon([[0, floor_z], [outer_r, floor_z], [outer_r, 204.8 mm], [39.1 mm, 204.8 mm], [38.1 mm, 203.8 mm], [38.1 mm, 186.5 mm], [outer_r - wall_t, 184 mm], [outer_r - wall_t, floor_z + floor_t], [0, floor_z + floor_t]])
+  }
+  wall = revolve(wall_view, axis: y)
+
+  // Four beams, one under each leg, all standing on the printer's bed
+  frame leg_plane = place(origin: [0, 0, 0], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0])
+  sketch beam_view on leg_plane { beam = polygon([[0, floor_z], [39 mm, floor_z], [39 mm, top_z], [0, top_z]]) }
+  beam = extrude(beam_view, slot_w + 2 * beam_t, both: true)
+  // The hinge block. It is lower on the inside, so the rubber ring can pass over it, and the step outside stops the ring sliding off
+  sketch cheek_view on leg_plane { cheek = polygon([[37 mm, floor_z], [reach - 5 mm, floor_z], [reach, floor_z + 5 mm], [reach, floor_z + 19 mm], [reach - 5 mm, floor_z + 24 mm], [65 mm, floor_z + 24 mm], [61.5 mm, floor_z + 20.5 mm], [43 mm, floor_z + 20.5 mm], [37 mm, floor_z + 26.5 mm]]) }
+  cheek = extrude(cheek_view, slot_w + 2 * cheek_t, both: true)
+  beams = spin(beam + cheek, count: 4, about: z)
+
+  // The slot that each leg swings in, from hanging down to open. When open, the leg's top end rests on the slope inside and its back pushes up under the roof
+  sketch slot_view on leg_plane { slot = polygon([[40.30 mm, 116.00 mm], [40.30 mm, 120.16 mm], [8.00 mm, 149.65 mm], [8.00 mm, 166.50 mm], [62.00 mm, 166.50 mm], [62.00 mm, 134.54 mm], [74.00 mm, 125.71 mm], [80.00 mm, 125.71 mm], [80.00 mm, 116.00 mm]]) }
+  slot = cut(slot_view, depth: slot_w, both: true)
+  // The slot's top in the wall is pointed, so it prints cleanly
+  frame window_plane = place(origin: [66 mm * cos(45 deg), 66 mm * sin(45 deg), 0], z: [cos(45 deg), sin(45 deg), 0], x: [-sin(45 deg), cos(45 deg), 0])
+  sketch point_view on window_plane { point = polygon([[-slot_w / 2, 166 mm], [slot_w / 2, 166 mm], [0, 166 mm + slot_w / 2]]) }
+  point = cut(point_view, depth: 36 mm)
+  slots = spin(slot + point, count: 4, about: z)
+  // The middle is open, which saves weight
+  sketch bore_plan on xy(top_z + 1 mm) { bore = circle(r: 12 mm) }
+  bore = cut(bore_plan, depth: top_z + 1 mm - 122 mm)
+  // Each leg turns on one M3 screw. It passes one plate and the leg, and cuts its thread in the other plate
+  frame pin_side = place(origin: [48 mm * cos(45 deg) + head_y * sin(45 deg), 48 mm * sin(45 deg) - head_y * cos(45 deg), hinge_z], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0])
+  pin_thread = hole(pin_side, at: [0, 0], d: 2.7 mm, depth: slot_w + 2 * cheek_t, counterbore_d: 6 mm, counterbore_depth: 1.4 mm)
+  pin_clear = hole(pin_side, at: [0, 0], d: 3.4 mm, depth: cheek_t + 1 mm)
+  pin_holes = spin(pin_thread + pin_clear, count: 4, about: z)
+
+  // Wires come up through two slots in the floor
+  sketch wire_plan on xy(floor_z) { wires = repeat(slot(from: [-5 mm, 0], to: [5 mm, 0], width: 4.4 mm), at: [[0, 34.7 mm], [0, -34.7 mm]]) }
+  wire_slots = cut(wire_plan)
+
+  // Four screws hold the hub on the tail. Their heads lie on the floor
+  frame tail_screw = place(origin: [36.7 mm * cos(20 deg), 36.7 mm * sin(20 deg), floor_z + floor_t], z: [0, 0, 1], x: [1, 0, 0])
+  tail_hole = hole(tail_screw, at: [0, 0], d: 2.4 mm, depth: 5 mm)
+  sketch head_plan on xy(floor_z + floor_t + 3 mm) { head = circle(d: 4.4 mm, center: [36.7 mm * cos(20 deg), 36.7 mm * sin(20 deg)]) }
+  head_room = cut(head_plan, depth: 3 mm)
+  tail_hole_2 = mirror(tail_hole + head_room, across: xz)
+  tail_holes_far = mirror(tail_hole + head_room + tail_hole_2, across: yz)
+
+  // Three posts carry the flight computer. The body's collar slides down between them and the wall, and the joint screws go through all three
+  sketch post_view on xz { post = polygon([[29.9 mm, floor_z + 0.5 mm], [38.5 mm, floor_z + 0.5 mm], [38.5 mm, 186.5 mm], [36.1 mm, 186.5 mm], [36.1 mm, board_z], [29.9 mm, board_z]]) }
+  post = extrude(post_view, post_w, both: true)
+  frame post_top = place(origin: [post_r, 0, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  board_pilot = hole(post_top, at: [0, 0], d: 1.8 mm, depth: 7 mm)
+  frame joint_side = place(origin: [outer_r, 0, 196 mm], z: [1, 0, 0], x: [0, 1, 0])
+  joint_hole = hole(joint_side, at: [0, 0], d: 1.8 mm, depth: 9 mm, counterbore_d: 2.4 mm, counterbore_depth: 2.5 mm)
+  post_2 = spin(post + board_pilot + joint_hole, count: 2, step: 108 deg, about: z)
+  post_3 = spin(post + board_pilot + joint_hole, count: 2, step: -108 deg, about: z)
+
+  frame print_bed = place(origin: [0, 0, floor_z], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, floor_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame body_seat = place(origin: [0, 0, 205 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame legs = spin(place(origin: [48 mm * cos(45 deg), 48 mm * sin(45 deg), hinge_z], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0]), count: 4, about: z)
+  frame leg_screws = spin(place(origin: [48 mm * cos(45 deg) + (head_y - 1.4 mm) * sin(45 deg), 48 mm * sin(45 deg) - (head_y - 1.4 mm) * cos(45 deg), hinge_z], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0]), count: 4, about: z)
+  frame rubber_ring = place(origin: [0, 0, 140.14 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame board_seat = place(origin: [0, 0, board_z], z: [0, 0, 1], x: [1, 0, 0])
+  // The posts stand at 0 and 108 degrees each way, clear of the legs
+  frame board_screws = spin(place(origin: [post_r * cos(108 deg), -post_r * sin(108 deg), board_z + 1.6 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 3, step: 108 deg, about: z)
+  frame joint_screws = spin(place(origin: [outer_r * cos(108 deg), -outer_r * sin(108 deg), 196 mm], z: [cos(108 deg), -sin(108 deg), 0], x: [sin(108 deg), cos(108 deg), 0]), count: 3, step: 108 deg, about: z)
+  frame tail_screws_a = spin(place(origin: [36.7 mm * cos(-20 deg), 36.7 mm * sin(-20 deg), floor_z + floor_t], z: [0, 0, 1], x: [1, 0, 0]), count: 2, step: 40 deg, about: z)
+  frame tail_screws_b = spin(place(origin: [36.7 mm * cos(160 deg), 36.7 mm * sin(160 deg), floor_z + floor_t], z: [0, 0, 1], x: [1, 0, 0]), count: 2, step: 40 deg, about: z)
+  // The battery stands between two beams
+  frame battery_seat = place(origin: [-22.6 mm, 0, floor_z + floor_t], z: [0, 0, 1], x: [0, 1, 0])
+}
