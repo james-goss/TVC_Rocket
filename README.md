@@ -4,7 +4,7 @@
 
 A small model rocket that flies up on one motor and lands itself, standing up, on a second one. It aims only for its own launch pad.
 
-**[Fly it in the simulator](https://claude.ai/artifact/UTk67EDin8LmKt1HFb2Z5U)** · **[Open the 3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL)** (both are private until their owner shares them)
+**[Fly it in the simulator](https://james-goss.github.io/TVC_Rocket/)** · **[Open the 3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL)** (the 3D model is private until its owner shares it)
 
 <p align="center">
 <img src="rev1/pictures/ready-to-fly.png" height="420" alt="Ready to fly: legs folded, fins on">

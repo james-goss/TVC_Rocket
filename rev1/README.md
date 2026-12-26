@@ -14,7 +14,7 @@ The model opens in [3D Builds](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL
 
 ## Fly the simulator
 
-To just watch, open the [flight simulator page](https://claude.ai/artifact/UTk67EDin8LmKt1HFb2Z5U). It plays 400 different days.
+To just watch, open the [flight simulator page](https://james-goss.github.io/TVC_Rocket/). It plays 400 different days.
 
 To run it yourself, you need g++ and make. Run from the top of the repo:
 
