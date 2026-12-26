@@ -2,7 +2,7 @@
 
 A small model rocket that flies up on one motor and lands itself, standing up, on a second one. It aims only for its own launch pad.
 
-**[Fly it in the simulator](docs/index.html)**: press the download button on that page, then open the file in any web browser. No account needed.
+**[Fly it in the simulator](https://james-goss.github.io/TVC_Rocket/)**: opens in any web browser, no account needed.
 
 **[Open the 3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL)**: this one is private until its owner shares it.
 
@@ -69,6 +69,6 @@ The numbers and the weak spots are in [REVIEW.md](rev1/REVIEW.md).
 |---|---|
 | [`rev1/`](rev1/README.md) | The current rocket: 3D model, parts list, review, simulator and settings |
 | [`a1/`](a1/README.md) | The same rocket redrawn for a Bambu Lab A1: ordinary PETG and carbon rod legs |
-| [`docs/`](docs/index.html) | The simulator as one web page: 400 flights to watch in 3D |
+| [`docs/`](docs) | The simulator as one web page: 400 flights to watch in 3D |
 | [`hardware/flight-controller/`](hardware/flight-controller/README.md) | The circuit board, in KiCad, with files ready to order |
 | [`hardware/`](hardware/README.md), [`firmware/`](firmware/README.md) | The original rocket, kept for reference. Rev 1 still uses its motor data |
