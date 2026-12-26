@@ -1,5 +1,7 @@
 # TVC Rocket Hardware
 
+> This is the original rocket, kept for reference. The current one is [rev 1](../rev1/README.md). Its circuit board is in [`flight-controller/`](flight-controller/README.md).
+
 CAD and hardware for a thrust-vector-controlled model rocket that flies up on one Estes F15 and lands itself on a second one. It steers with a 2-axis motor gimbal, throttles the landing motor with ceramic thrust blockers, and touches down on four carbon-fibre legs.
 
 The flight software and 6-DOF simulator live in [`firmware/`](../firmware/README.md).

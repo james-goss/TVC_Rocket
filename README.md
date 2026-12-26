@@ -1,36 +1,64 @@
 # TVC Rocket
 
-A model rocket that flies up on one Estes F15 and lands itself on a second one. It steers with a
-gimbaled motor mount, throttles the landing motor with ceramic thrust blockers, and touches down on
-four carbon-fibre legs.
+A small model rocket that flies up on one motor and lands itself, standing up, on a second one. It aims only for its own launch pad.
 
-![Exploded view of the rocket](hardware/media/exploded_view.png)
+<p align="center">
+<img src="rev1/pictures/ready-to-fly.png" height="420" alt="Ready to fly: legs folded, fins on">
+<img src="rev1/pictures/landed.png" height="420" alt="Landed: four legs open, fins dropped">
+</p>
+
+**Rev 1 is ready to print and test on the ground. It is not ready to fly.** Nothing has been built yet, and every number here comes from a computer. Have someone qualified in rocketry check it first. See [before it flies](#before-it-flies).
+
+## How it works
+
+1. **Up.** The first motor lifts it about 57 m. The fins steady it and hold the legs folded.
+2. **Drop.** As it starts to fall, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
+3. **Down.** The second motor lights. It tilts to steer, and the claws close into its flame to control the push.
+4. **Land.** It touches down at about 0.8 m/s.
+
+| Steering and claws | Cut in half | Flight computer |
+|:---:|:---:|:---:|
+| <img src="rev1/pictures/claws-and-steering.png" height="300" alt="Landing motor, four servos and two steel claws"> | <img src="rev1/pictures/cutaway.png" height="300" alt="Cutaway showing both motors, the battery and the board"> | <img src="rev1/pictures/flight-controller.png" height="300" alt="The 72 mm round circuit board"> |
+
+## Rev 1 against the original
+
+Both flown in the same simulator on the same 720 days, with wind from 0 to 7 m/s.
+
+| | Original | Rev 1 |
+|---|---|---|
+| Landed well | 67% | **99%** |
+| Landed well in 5 to 7 m/s wind | 43% | **97%** |
+| Typical touchdown speed | 2.2 m/s | **0.8 m/s** |
+| Typical distance from the pad | 16 m | **7 m** |
+| Typical height | 53 m | **57 m** |
+| Pieces, counting every screw | about 150 | **60** |
+| Printed parts | 16 | **8** |
+
+It is 639 mm tall, 79.5 mm across and about 950 g ready to fly.
+
+## Build it
+
+- **Print at home:** eight parts in two filaments, none needing supports.
+- **Order:** two steel claws, one aluminium ring, one steel heat shield and the circuit board.
+- **Buy:** two Estes F15-0 motors per flight, four KST X08H Plus servos, a small battery and screws.
+
+The full list is in [PARTS.md](rev1/PARTS.md). The 25 assembly steps are in the Build it tab of the [3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL) (private until its owner shares it).
+
+## Before it flies
+
+1. **Someone qualified checks it**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
+2. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.
+3. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.
+4. **Check the circuit board.** Someone who knows electronics should look at it before it is ordered.
+5. **Move the flight software onto the board.** So far it only runs in the simulator.
+6. **First flights go up only, with a parachute.** Rev 1 has none, so they need a separate test nose. Check the launch rules with a local rocketry club.
+
+The numbers and the weak spots are in [REVIEW.md](rev1/REVIEW.md).
+
+## What's here
 
 | Folder | What's in it |
 |---|---|
-| [`firmware/`](firmware/README.md) | Flight software, a 6-DOF simulator that flies the real CAD model, and a 3D flight viewer |
-| [`hardware/`](hardware/README.md) | Bill of materials, material choices, mass properties, design research, and renders of each mechanism |
-
-![TVC gimbal moving through its range](hardware/media/tvc_gimbal.gif)
-
-## Quick start
-
-Needs g++, make and Python 3.
-
-```
-cd firmware
-make
-./tvc_sim                    # fly once
-python tools/view.py         # watch flights in 3D
-```
-
-## How the two halves connect
-
-The Fusion design (**TVC_Rocket_Gimbal_v3**) is the source of truth. `firmware/tools/export_cad.py`
-dumps it, and `firmware/tools/build_vehicle.py` turns that into `firmware/vehicle/`, which the
-simulator, the viewer and the servo maps all use.
-
-## Status
-
-The results so far are from simulation, where about 91% of 1000 randomized flights land. Open
-hardware items are listed at the end of the [hardware README](hardware/README.md#still-to-do).
+| [`rev1/`](rev1/README.md) | The current rocket: 3D model, parts list, review, simulator and settings |
+| [`hardware/flight-controller/`](hardware/flight-controller/README.md) | The circuit board, in KiCad, with files ready to order |
+| [`hardware/`](hardware/README.md), [`firmware/`](firmware/README.md) | The original rocket, kept for reference. Rev 1 still uses its motor data |

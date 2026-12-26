@@ -1,5 +1,7 @@
 # TVC Rocket Firmware
 
+> This is the original rocket's software, kept for reference. The current simulator and flight software are in [`rev1/sim/`](../rev1/README.md).
+
 ![A simulated flight: up on one motor, down on the other, landing on its legs](docs/flight.gif)
 
 Flight software and a 6-DOF simulator for a propulsive landing model rocket, in the style of

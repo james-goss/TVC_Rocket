@@ -1,0 +1,56 @@
+{
+ "title": "Picked up by one foot: fin finger",
+ "format": "5.159",
+ "target": 2,
+ "body": "fins",
+ "inputs": [
+  "leg.foot_z",
+  "tail.mass",
+  "body.mass",
+  "landing_motor.mass",
+  "first_motor.mass",
+  "claw.mass",
+  "leg.mass"
+ ],
+ "partMaterial": "ASA Aero",
+ "madeFor": {
+  "loads": "source=d1raof2j2166136261;axis=z;parts=0wlaq,1,0 1rfb6,1,0 1y3aj,4,0 2exv5,2,2 2gl5t,2,2 4h9r5,4,2 4iv5w,2,2 68mby,1,0 8r6hu,4,0 czyni,10,2 dgk4f,2,1 j81ya,1,0 nvdmf,4,0 ow00m,4,4 qnuvs,1,0 qusya,1,0 ry7qf,4,0 stak5,1,0 swrvf,1,1 tpyow,6,0 ydcwa,1,0 yvlsk,2,0;2exv5:contact=-104,104,-15.2,-14.5,14.5,15.2 -104,104,-15.2,-14.5,14.5,15.2 -207,-1.3,-125.6,-1.3,-11.6,-1.3;2gl5t:contact=-104,104,-52.2,-14.5,14.5,52.2 -104,104,-14.3,-14,14,14.3 -207,-1.3,-48.1,-48.1,-1.3,-1.3;4h9r5:contact=-104,104,-24,16,-16,24 -104,104,-17.1,-13.2,13.2,17.1 -207,-1.3,-1.3,-1.3,-1.3,-1.3;4iv5w:contact=-104,104,-2.5,-2.5,2.5,2.5 -104,104,-21.5,16.5,-16.5,21.5 -207,-1.3,-1.3,-1.3,-1.3,-1.3;czyni:contact=-104,104,-1.9,-1.9,1.9,1.9 -104,104,-20.9,17.1,-17.1,20.9 -207,-1.3,-2.5,-2.5,-1.3,-1.3;dgk4f:contact=-104,104,-11.8,11.8 -104,104,-11.8,11.8 -207,-1.3,-11.6,-9.6;ow00m:contact=-104,104,-73.3,-73.3,9.4,9.4,-9.4,-9.4,73.3,73.3 -104,104,-73.3,-73.3,9.4,9.4,-9.4,-9.4,73.3,73.3 -207,-1.3,-207,-207,-207,-207,-1.3,-1.3,-1.3,-1.3;swrvf:contact=-104,104,-26.5,26.5 -104,104,-22.5,22.5 -207,-1.3,-1.3,-1.3;leg.foot_z @ leg.foot_z:mm1:-341 @ leg.foot_z=-341;tail.mass @ tail.mass:g1:195.8182 @ tail.mass=195.8182;body.mass @ body.mass:g1:56.99588 @ body.mass=56.99588;landing_motor.mass @ landing_motor.mass:g1:94 @ landing_motor.mass=94;first_motor.mass @ first_motor.mass:g1:94 @ first_motor.mass=94;claw.mass @ claw.mass:g1:78.94969 @ claw.mass=78.94969;leg.mass @ leg.mass:g1:211.669 @ leg.mass=211.669;ydcwa:layout=25700,0,0,0,106.7,208,208,205.7;2gl5t:layout=4670,18.9,0,0,-12.8,208,208,205.7;2exv5:layout=6770,62.6,0,0,-6,208,208,205.7;ow00m:layout=60900,58.5,0,0,-29.7,208,208,205.7;qnuvs:layout=25300,0,0,0,346.4,208,208,205.7;making=19fc4k;weighed=1h4q1y2,1pwshzv 1jp6643,3xya6z 1hplicp,3xya6z y180zg,1hebked 89kpp3,1pwshzv;#=uwcr1y",
+  "touches": "0=1;0:2exv5=1;1=1;1:ow00m=1",
+  "strength": "formed=;settings=5z5ek4;layers=0,0,rs;source=d1raof2j2166136261;axis=z;making=19fc4k;main.asm#fins:print=3,100,0.2 0,0,-1",
+  "answer": "source=d1raof2j2166136261;axis=z;solid=2204688752;strength=2531263382;up=[0,0,1];asked=652094794;seconds=7",
+  "edges": "1t13e3t=x 29.74~29.74 23.97~35.78 near min0:31.68 min:23.97,y 29.74~29.74 23.97~35.78 near min0:31.68 min:23.97,z -15.95~-15.95 -23.48~-1.3 near min:-23.48 max1:-5.86|finger flat [0.7,0.7,-0.17] from [31.68,31.68,-21.5] to [37.19,37.19,-11.3] 0t7z-m3x4-110-c59h-@gg5z|finger flat [0.5,0.5,0.71] from [9.81,9.81,-23.61] to [26.14,26.14,-5.86] 0t7z-lpm3-38-@pbw2"
+ },
+ "partBox": [
+  [-104,-104,-207],
+  [104,104,-1.3]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": 0,
+ "material": {
+  "name": "ASA Aero, foamed, across the layers",
+  "modulus": "900 MPa",
+  "poisson": 0.35,
+  "yield": "18 MPa",
+  "density": "part"
+ },
+ "clamps": [
+  {
+   "name": "Sleeve on the motor",
+   "faces": [
+    "sleeve hole [0,0,-1] from [-14.7,-14.7,-126] to [14.7,14.7,-9.6] 0t7z-m3x4-314-j0bz-@t7tj"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leg's hook",
+   "faces": [
+    "finger concave [0.71,-0.71,0] from [23.97,23.97,-23.48] to [35.78,35.78,-1.3] 0t7z-5uij-57-478a-@l45c"
+   ],
+   "spot": ["29.74 mm","29.74 mm","-15.95 mm"],
+   "force": ["15.36 N","15.36 N","-12.37 N"],
+   "supports": false
+  }
+ ]
+}

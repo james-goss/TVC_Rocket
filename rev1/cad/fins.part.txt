@@ -1,0 +1,48 @@
+partdown 3
+part "Drop-off fins" {
+  material "ASA Aero" (density: 0.00065 g/mm3)
+  color "#e0dcd5"
+  made by print(walls: 3, infill: 100)
+  // Heights are measured from the end of the landing motor's nozzle, so most of this part is below zero
+  // It prints upside down, standing on the sleeve's top edge
+  param bore_r: length = 14.7 mm in 14.5..15 mm "Motor bore radius"
+  param wall: length = 1.3 mm in 1.2..2 mm "Sleeve wall"
+  param fin_t: length = 1.6 mm in 1.2..2.4 mm "Fin thickness"
+  param grip_z: length = -35.3 mm in -42..-30 mm "Collar that the claws hold, middle"
+  param blade_t: length = 4 mm in 3..6 mm "Leg horn thickness"
+
+  // Sleeve. Its top edge pushes on the heat shield, and the coin stops against the step inside
+  sketch sleeve_view on xz {
+    sleeve = polygon([[bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - 4 mm], [19 mm, grip_z - 2 mm], [19 mm, grip_z + 2 mm], [bore_r + wall, grip_z + 5 mm], [bore_r + wall, -1.3 mm], [8.4 mm, -1.3 mm], [8.4 mm, -9.6 mm], [bore_r, -9.6 mm]])
+  }
+  sleeve = revolve(sleeve_view, axis: y)
+
+  // Notches for gas and the landing igniter's wires. Their pointed ends print cleanly
+  sketch window_view on yz { window = polygon([[-4.5 mm, 0], [4.5 mm, 0], [4.5 mm, -4 mm], [0, -8.5 mm], [-4.5 mm, -4 mm]]) }
+  windows_x = cut(window_view)
+  windows_y = spin(windows_x, count: 2, step: 90 deg, about: z)
+
+  // Four flat fins with straight edges. The leading edge slopes at 45 degrees, so it prints without supports
+  sketch fin_view on xz { fin = polygon([[15.5 mm, -45 mm], [104 mm, -133.5 mm], [104 mm, -207 mm], [15.5 mm, -125.4 mm]]) }
+  fin = extrude(fin_view, fin_t, both: true)
+  fins = spin(fin, count: 4, about: z)
+
+  // A flat horn for each leg. It stands up behind the hook on the leg and holds the leg shut until the fins drop
+  // Its inner edge is part of a circle round the steering pivot, so the leg stays still when the motor tilts
+  frame blade_plane = place(origin: [0, 0, 0], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0])
+  sketch blade_view on blade_plane {
+    blade = path([15.2 mm, -5.2 mm], line([33.97398 mm, -23.60932 mm]), arc([36.89573 mm, -23.47943 mm], center: [35.37426 mm, -22.18131 mm], way: ccw), arc([47.60000 mm, -1.30000 mm], center: [0, 8 mm], way: ccw), line([50.55166 mm, -1.30000 mm]), line([47.84269 mm, -11.32970 mm]), line([39.05429 mm, -28.41871 mm]), line([15.2 mm, -58 mm]))
+  }
+  blade = extrude(blade_view, blade_t, both: true)
+  // The finger that the leg's hook leans on is wider, and thicker towards its root, so it doesn't snap when the rocket is handled
+  sketch finger_view on blade_plane {
+    finger = path([30.50000 mm, -20.20282 mm], line([33.97398 mm, -23.60932 mm]), arc([36.89573 mm, -23.47943 mm], center: [35.37426 mm, -22.18131 mm], way: ccw), arc([47.60000 mm, -1.30000 mm], center: [0, 8 mm], way: ccw), line([50.60 mm, -1.30 mm]), line([49.60 mm, -11.30 mm]), line([47.80 mm, -21.50 mm]), line([42.00 mm, -32.50 mm]), line([33.00 mm, -36.00 mm]))
+  }
+  finger = extrude(finger_view, 6 mm, both: true)
+  blades = spin(blade + finger, count: 4, about: z)
+
+  frame print_bed = place(origin: [0, 0, -1.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, -1.3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame lid_seat = place(origin: [0, 0, -9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor_seat = place(origin: [0, 0, -125.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

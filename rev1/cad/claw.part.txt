@@ -1,0 +1,70 @@
+partdown 3
+part "Claw" {
+  material "316L stainless" (density: 0.00795 g/mm3, yield: 450 MPa, modulus: 190000 MPa)
+  color "#c3c8cb"
+  made by print(process: "SLM")
+  or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.0078 g/mm3)
+  designation "Use it as printed: no threads and no drilling. Print standing on the tip, about 38 deg back, so the jet face needs no supports"
+
+  param thick: length = 5 mm in 4..6 mm "Shell thickness"
+  param wide: length = 28 mm in 24..32 mm "Width"
+  param rib: length = 2.8 mm in 2..4 mm "Arm thickness"
+  param hub_d: length = 7.2 mm in 5..9 mm "Hub bore. If the servo arm is tight in it, sand the arm, which is soft aluminium"
+  param peg_d: length = 1.7 mm in 1.5..2.6 mm "Peg, where it meets the claw. Make it 0.1 mm bigger than the small hole in the servo arm"
+  param arm_r: length = 10 mm in 8..12 mm "Servo arm hole, from its middle"
+  let half = wide / 2
+  let gap = half - rib
+
+  // The shell: one smooth curve of one thickness, from the tip up to the pivot at the origin
+  sketch side_view on xz {
+    shell = stroke([-33.628 mm, -36.878 mm], spline([[-31.299 mm, -39.116 mm], [-28.635 mm, -41.031 mm], [-25.625 mm, -42.503 mm], [-22.264 mm, -43.264 mm], [-18.951 mm, -43.37 mm], [-15.646 mm, -42.888 mm], [-12.398 mm, -41.614 mm], [-9.635 mm, -39.861 mm], [-7.204 mm, -37.752 mm], [-5.07 mm, -35.263 mm], [-3.361 mm, -32.421 mm], [-2.157 mm, -29.446 mm], [-1.345 mm, -26.367 mm], [-0.876 mm, -23.316 mm], [-0.61 mm, -20.318 mm], [-0.457 mm, -17.391 mm], [-0.345 mm, -14.473 mm], [-0.276 mm, -11.568 mm], [-0.216 mm, -8.698 mm], [-0.145 mm, -5.817 mm], [-0.073 mm, -2.937 mm], [0, 0]]), width: thick)
+  }
+  shell_body = extrude(side_view, wide, both: true)
+  sketch drive_eye_view on xz(gap) { eye = circle(r: 5.6 mm) }
+  drive_eye = extrude(drive_eye_view, rib)
+  sketch far_eye_view on xz(-half) { eye = circle(r: 4.6 mm) }
+  far_eye = extrude(far_eye_view, rib)
+
+  // An ear on the drive arm carries a peg 10 mm out, which leaves far less wiggle than one close in
+  sketch ear_view on xz(half - 1 mm) {
+    ear = slot(from: [0, 0], to: [arm_r * sin(22 deg), arm_r * cos(22 deg)], width: 8.4 mm, end_width: 5.4 mm)
+  }
+  ear = extrude(ear_view, rib - 1 mm, down: true)
+
+  // The window that leaves two arms, one each side of the motor holder
+  sketch window_view on yz { window = rect(2 * gap, 42 mm, center: [0, -3.5 mm], corner: 4 mm) }
+  window = cut(window_view)
+
+  // The interlocking tip: long on one side, short on the other, with a slanted step between
+  seam = cut(surface: [[[-13.261 mm, 22 mm, 18 mm], [-13.261 mm, 22 mm, -23.787 mm], [-13.261 mm, 22 mm, -31.787 mm], [-13.261 mm, 22 mm, -31.787 mm], [-7.309 mm, 22 mm, -37.856 mm], [0.743 mm, 22 mm, -46.067 mm], [0.743 mm, 22 mm, -46.067 mm], [0.743 mm, 22 mm, -60.067 mm]], [[-13.261 mm, 5 mm, 18 mm], [-13.261 mm, 5 mm, -23.787 mm], [-13.261 mm, 5 mm, -31.787 mm], [-13.261 mm, 5 mm, -31.787 mm], [-7.309 mm, 5 mm, -37.856 mm], [0.743 mm, 5 mm, -46.067 mm], [0.743 mm, 5 mm, -46.067 mm], [0.743 mm, 5 mm, -60.067 mm]], [[-13.261 mm, 5 mm, 18 mm], [-13.261 mm, 5 mm, -23.787 mm], [-13.261 mm, 5 mm, -31.787 mm], [-13.261 mm, 5 mm, -31.787 mm], [-7.309 mm, 5 mm, -37.856 mm], [0.743 mm, 5 mm, -46.067 mm], [0.743 mm, 5 mm, -46.067 mm], [0.743 mm, 5 mm, -60.067 mm]], [[-16.597 mm, 2.5 mm, 18 mm], [-16.597 mm, 2.5 mm, -26.217 mm], [-16.597 mm, 2.5 mm, -34.217 mm], [-16.597 mm, 2.5 mm, -34.217 mm], [-12.778 mm, 2.5 mm, -41.81 mm], [-7.609 mm, 2.5 mm, -52.084 mm], [-7.609 mm, 2.5 mm, -52.084 mm], [-7.609 mm, 2.5 mm, -66.084 mm]], [[-19.815 mm, 0, 18 mm], [-19.815 mm, 0, -26.898 mm], [-19.815 mm, 0, -34.898 mm], [-19.815 mm, 0, -34.898 mm], [-19.653 mm, 0, -43.397 mm], [-19.433 mm, 0, -54.895 mm], [-19.433 mm, 0, -54.895 mm], [-19.433 mm, 0, -68.895 mm]], [[-23.1 mm, -2.5 mm, 18 mm], [-23.1 mm, -2.5 mm, -26.361 mm], [-23.1 mm, -2.5 mm, -34.361 mm], [-23.1 mm, -2.5 mm, -34.361 mm], [-26.579 mm, -2.5 mm, -42.117 mm], [-31.287 mm, -2.5 mm, -52.609 mm], [-31.287 mm, -2.5 mm, -52.609 mm], [-31.287 mm, -2.5 mm, -66.609 mm]], [[-26.431 mm, -5 mm, 18 mm], [-26.431 mm, -5 mm, -24.081 mm], [-26.431 mm, -5 mm, -32.081 mm], [-26.431 mm, -5 mm, -32.081 mm], [-32.202 mm, -5 mm, -38.321 mm], [-40.011 mm, -5 mm, -46.763 mm], [-40.011 mm, -5 mm, -46.763 mm], [-40.011 mm, -5 mm, -60.763 mm]], [[-26.431 mm, -5 mm, 18 mm], [-26.431 mm, -5 mm, -24.081 mm], [-26.431 mm, -5 mm, -32.081 mm], [-26.431 mm, -5 mm, -32.081 mm], [-32.202 mm, -5 mm, -38.321 mm], [-40.011 mm, -5 mm, -46.763 mm], [-40.011 mm, -5 mm, -46.763 mm], [-40.011 mm, -5 mm, -60.763 mm]], [[-26.431 mm, -22 mm, 18 mm], [-26.431 mm, -22 mm, -24.081 mm], [-26.431 mm, -22 mm, -32.081 mm], [-26.431 mm, -22 mm, -32.081 mm], [-32.202 mm, -22 mm, -38.321 mm], [-40.011 mm, -22 mm, -46.763 mm], [-40.011 mm, -22 mm, -46.763 mm], [-40.011 mm, -22 mm, -60.763 mm]]], toward: [-1, 0, 0])
+
+  // One tip corner is trimmed, so the closed claw clears the fins' horn beside it
+  frame tip_plane = place(origin: [-33.628 mm, -half, -36.878 mm], z: [0.693, 0, 0.721], x: [-0.721, 0, 0.693])
+  sketch trim_view on tip_plane { trim = polygon([[1 mm, 1 mm], [1 mm, -2.4 mm], [-7 mm, 1 mm]]) }
+  tip_trim = cut(trim_view, depth: 9 mm, both: true)
+
+  // The servo arm lies in this recess, flush with the claw
+  sketch recess_view on xz(half) {
+    pocket = slot(from: [0, 0], to: [arm_r * sin(22 deg), arm_r * cos(22 deg)], width: 12.4 mm, end_width: 7 mm)
+  }
+  recess = cut(recess_view, depth: 1 mm)
+
+  // The hub's bore, open toward the motor so the claw slides in over the servo's shaft
+  sketch bore_view on xz(half) {
+    bore = circle(d: hub_d)
+    slide_in = rect(12 mm, 4.3 mm, center: [-6 mm, 0])
+    outline = bore + slide_in
+  }
+  hub_bore = cut(bore_view, depth: rib)
+  // The peg is a cone. The servo's own centre screw pulls the arm down onto it, which takes up all the play
+  sketch peg_view on xz(half - 1.3 mm) { peg = circle(d: peg_d, center: [arm_r * sin(22 deg), arm_r * cos(22 deg)]) }
+  peg = extrude(peg_view, 1.6 mm, draft: 9 deg)
+
+  // The far eye turns on a plain M2 screw in the motor holder
+  frame far_face = place(origin: [0, half, 0], z: [0, 1, 0], x: [1, 0, 0])
+  pivot_screw = hole(far_face, at: [0, 0], d: 2.1 mm, depth: rib + 0.5 mm)
+
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame arm_seat = place(origin: [0, -half + 1 mm, 0], z: [0, -1, 0], x: [sin(22 deg), 0, cos(22 deg)])
+  frame screw_seat = place(origin: [0, half, 0], z: [0, 1, 0], x: [1, 0, 0])
+}
