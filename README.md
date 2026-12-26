@@ -50,7 +50,7 @@ The full list is in [PARTS.md](rev1/PARTS.md). The 29 assembly steps are in the 
 
 ## Before it flies
 
-1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 950 g. It is also not sold for landing. A better first motor, the AeroTech E30, is in the review. Someone qualified has to approve the motors either way.
+1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 950 g. It is also not sold for landing. The design keeps it for both jobs, so someone qualified has to approve that before any flight.
 2. **Drop-test the plastic build.** With no motors, check that all four legs open and the fins fall clear without catching. In the simulator they tap the rocket in about 4 flights in 10.
 3. **Someone qualified checks everything**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
 4. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.

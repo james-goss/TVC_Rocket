@@ -37,8 +37,9 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 - **No coins.** The fins now have a solid printed floor, at least 4 mm thick, between the two motors. It cannot be left out by mistake. The tail's cone has a thicker tip instead of the other coin. Both are plastic and will char, so look at them after the first test firing.
 - **Smoother shapes:** one rounded nose tip, curved leg hinges, tapered feet, rounded fins and black foil tape.
 - **Calmer landings:** the landing burn now keeps 0.6 s of push in hand instead of 0.2 s.
-- **Less sideways slide:** the landing burn stops the drift about twice as hard. Total touchdown speed fell from 1.18 to 0.87 m/s on the same 720 days.
-- **Fins dropped just before the top**, not just after, so the air helps pull them away. Touches fell from 62% to 44% of flights.
+- **Less sideways slide:** the landing burn stops the drift about twice as hard. Total touchdown speed fell from 1.18 to 0.88 m/s on the same 720 days.
+- **Fins dropped just before the top**, not just after, so the air helps pull them away. Touches fell from 62% to 45% of flights.
+- **Motor tilt kept inside 10 degrees.** Slack in the joints took it up to 0.8 degrees past, where it could touch the tail. The software now stops asking at 9.3 degrees.
 - **Flying limits:** 5 m/s of wind or less, on level ground.
 - **Easier to build:** no silicone, servo tester, calipers or meter, and the steering unit goes in over seven small steps.
 
@@ -57,7 +58,7 @@ How many times the expected load each part should take.
 | Fin finger | Rocket picked up by one foot | 4.3 | 2 |
 | Aluminium ring | Motor push | 7.6 | 2 |
 
-- **A leg should break about once in 240 landings** within the flying limits, and once in 90 in wind up to 7 m/s. A poor print would break in the crooked landing above, so pull-test every leg.
+- **A leg should break about once in 240 landings** within the flying limits, and once in 100 in wind up to 7 m/s. A poor print would break in the crooked landing above, so pull-test every leg.
 - Lift the rocket by its body, not by a foot. The clips are only meant to survive it once in a while.
 - The tests leave out heat and repeated landings.
 
@@ -67,18 +68,18 @@ How many times the expected load each part should take.
 
 | | Flying limits: wind up to 5 m/s, nearly level ground | Tougher: wind up to 7 m/s, slopes up to 2 degrees |
 |---|---|---|
-| Landed well | 99.4% | 98.9% |
+| Landed well | 99.4% | 99.0% |
 | Landed well, went over 50 m and came down within 5 m of the pad | 53% | 33% |
-| The same, within 3 m | 32% | 18% |
-| Typical touchdown, straight down | 0.73 m/s | 0.89 m/s |
+| The same, within 3 m | 31% | 19% |
+| Typical touchdown, straight down | 0.73 m/s | 0.88 m/s |
 | Typical touchdown, sideways | 0.36 m/s | 0.44 m/s |
-| Both together | 0.87 m/s. 65% are under 1 m/s | 1.07 m/s. 45% are under 1 m/s |
-| Typical distance from the pad | 4.3 m. One in ten is past 14 m | 8.5 m. One in ten is past 30 m |
-| Typical height | 57 m. 95% pass 50 m | 57 m. 93% pass 50 m |
+| Both together | 0.88 m/s. 64% are under 1 m/s | 1.07 m/s. 45% are under 1 m/s |
+| Typical distance from the pad | 4.2 m. One in ten is past 14 m | 8.4 m. One in ten is past 30 m |
+| Typical height | 57 m. 94% pass 50 m | 57 m. 93% pass 50 m |
 | Typical lean in the climb | 9 degrees | 10 degrees |
-| Typical worst lean in the fall | 43 degrees | 46 degrees |
-| Tipped past 90 degrees on the way down | 0.6% | 2.2% |
-| The dropped fins touched the rocket | 44% | 39% |
+| Typical worst lean in the fall | 43 degrees | 47 degrees |
+| Tipped past 90 degrees on the way down | 0.6% | 2.1% |
+| The dropped fins touched the rocket | 45% | 39% |
 
 What happens when something is off, 240 flights each in wind up to 7 m/s:
 
@@ -95,10 +96,11 @@ What happens when something is off, 240 flights each in wind up to 7 m/s:
 ## Weak spots
 
 - **The first motor is overloaded.** The rocket is about 76% over the F15-0's rated lift-off weight. It leaves a 1.1 m rail at only 5.4 m/s. The F15-0 also bursts out of its top when it burns out, and only the printed floor keeps that off the landing motor.
-- **A better first motor exists: the AeroTech E30.** It leaves the rail at 9.6 m/s, pushes about 4 times the rocket's weight and has no published weight limit. In the simulator it lands as often (99.2% and 99.4%), but typically reaches 50 m, not 57 m, and comes down 6 m from the pad, not 4 m. It is thinner, 24 mm, so the fins would need redrawing. Its ejection charge must not go off while it is still attached, so it needs the 7 second delay, or a club's OK to leave the powder out. **Not in this design yet.**
-- **The landing motor is an F15-0 either way.** Estes sells it for lifting off, not for landing.
+- **Both motors stay F15-0.** The AeroTech E30 was looked at for the first motor. It leaves the rail at 9.6 m/s and has no published weight limit, but it needs a second kind of motor and new fins, and reaches 50 m instead of 57 m. It landed no more often in the simulator, so it was turned down for simplicity.
+- **Estes doesn't sell the F15-0 for landing**, only for lifting off.
 - **The dropped fins still tap the rocket in about 4 flights in 10.** The bump is usually under 1.5 m/s. About 1 flight in 700 fails because of it. By the time the landing motor lights they are at least 1.7 m away in 95% of flights. The model treats them as a ball, so it can't show a fin catching on a leg.
 - **The simulator still has a small fifth servo** from the original leg latch, standing in for the fins letting go of the legs. It opens the legs about 0.04 s before the fins are clear. That is too short to change the landings, but a fin that jams is not modelled.
+- **The simulator's `selftest` still checks the original rocket's numbers**, so nine of its checks fail on rev 1. They are weights, leg sizes, a leg lock and the old steering stop, none of which rev 1 shares.
 
 Better sensors would not help: with perfect ones, an earlier version landed no more often.
 
