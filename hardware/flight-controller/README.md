@@ -2,14 +2,26 @@
 
 A small flight computer for the landing model rocket. It reads the sensors, moves the four servos and lights the landing motor. Drawn in KiCad 10.
 
-**Status (25 December 2026):** the whole schematic is drawn and passes KiCad's electrical check. See `schematic.pdf`. The board layout is still to do, and nothing has been built or tested yet.
+**Status (25 December 2026):** the schematic is drawn (`schematic.pdf`) and the board is laid out and routed (`flight-controller.kicad_pcb`). KiCad finds no electrical, spacing or unconnected faults, and the board matches the schematic. Nothing has been built or tested yet. Have someone who knows electronics check both before ordering.
 
 ## Board
 
-- Flat round board, 72 mm across, 1.6 mm thick, 4 layers. It lies level above the body joint.
+- Flat round board, 72 mm across, 1.6 mm thick, 4 layers. One small flat edge for the USB socket. It lies level above the body joint.
+- Layers from the top: parts and signals, solid ground, power (3.3 V, with a battery area), signals and ground.
 - GPS in the middle of the top face, looking at the nose. Its maker asks for at least 40 x 40 mm of board and nothing tall within 10 mm.
-- Small parts on top, plugs underneath. Three M2 screws, 32.5 mm from the middle.
+- All surface-mount parts are on top. The battery, servo and igniter plugs are underneath.
+- Three M2 screws, 32.5 mm from the middle, at 0 and 108 degrees each way. They match the posts in the rocket, so they are not evenly spaced.
 - Arming switch (Omron D2F-L3) upright at the edge of the top face, lever hinge outwards. Pin in = safe, pin out = armed.
+
+Seen from the nose, USB is at the top, the arming switch at the bottom, the servo plugs on the right and the battery plug on the left. `tools/placement.py` holds every position.
+
+| | |
+|---|---|
+| Thinnest track and gap | 0.15 mm |
+| Vias | 0.5 mm, 0.3 mm hole |
+| Battery to servo plugs | Copper on the power layer and underneath. Loses about 60 mV at 8 A (worked out, not measured) |
+| Battery to arming switch | Loses about 12 mV at the 4 A igniter pulse (worked out, not measured) |
+| Motion sensor (U3) | Turned 180 degrees. Check its directions on the bench before flying |
 
 ## Sheets
 
@@ -57,10 +69,18 @@ VBAT, SW1 pin 1 to 3, R17 (1 ohm, limits the current to about 4 A), Q2, J7, the 
 ## Still to do
 
 - Software: refuse to arm or launch while PA9 reads high (USB cable plugged in), and send no servo pulses while there is no battery.
-- Layout: give U9 a good patch of ground copper, since it turns about 0.2 to 0.5 W into heat.
-- Board layout, then 3D models for the GPS, height sensor, arming switch, screw terminal and buzzer.
+- 3D models for the GPS, height sensor, arming switch, screw terminal and buzzer. They only affect pictures.
+- Feel U9 on the first board. It turns about 0.2 to 0.5 W into heat.
 - Have someone who knows electronics check the schematic before ordering.
 - On the first board, check the battery plug's plus and minus with a meter before plugging in a battery.
+
+## Ordering
+
+`fab/` holds what JLCPCB needs: `gerbers.zip`, `parts.csv` and `positions.csv` for the 88 parts they fit on top. `solder-at-home.csv` lists the 7 plugs and switches to solder yourself.
+
+Solder the igniter terminal (J7) with its wire holes facing the middle of the board. The other side is about 5 mm from the body wall. Either way round works electrically.
+
+Check every part's direction in JLCPCB's preview before paying, because their part angles often differ from KiCad's.
 
 ## Draw it again
 
@@ -69,3 +89,10 @@ The sheets are drawn by scripts, so change the scripts, not the sheets.
 - `cd tools && python3 gen.py REPORT_FOLDER` draws every sheet and runs the checks.
 - `python3 check.py REPORT_FOLDER/netlist.net` compares each chip's pins with KiCad's own symbols and lists the wiring.
 - `python3 footprints.py ../FC.pretty` makes the five footprints KiCad does not have.
+
+Board (`KPY` is the python inside KiCad.app):
+
+1. `kicad-cli sch export netlist --format kicadsexpr -o fc.net flight-controller.kicad_sch`
+2. `KPY tools/board.py fc.net flight-controller.kicad_pcb tools/tracks.json` places the parts and draws the copper. `tools/rules.py` writes the design rules into the project file.
+3. To route again after moving parts, run `board.py` without the tracks, list the pads with `list_pads.py`, then run `route.py` with the compiled `router.cpp`. It takes about a minute.
+4. `python3 tools/fab.py` makes the ordering files.
