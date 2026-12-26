@@ -66,5 +66,6 @@ The numbers and the weak spots are in [REVIEW.md](rev1/REVIEW.md).
 | Folder | What's in it |
 |---|---|
 | [`rev1/`](rev1/README.md) | The current rocket: 3D model, parts list, review, simulator and settings |
+| [`a1/`](a1/README.md) | The same rocket redrawn for a Bambu Lab A1: ordinary PETG and carbon rod legs |
 | [`hardware/flight-controller/`](hardware/flight-controller/README.md) | The circuit board, in KiCad, with files ready to order |
 | [`hardware/`](hardware/README.md), [`firmware/`](firmware/README.md) | The original rocket, kept for reference. Rev 1 still uses its motor data |

@@ -1,0 +1,26 @@
+partdown 3
+part "Steering lead A" {
+  color "#3a3a3c"
+  mass 2.5 g
+  // The steering servo's 100 mm lead, its joint with the extension lead, and the plug under the board
+  servo_wire_1 = tube(along: spline([[-5 mm, 28.75 mm, 68.81 mm], [-4.99 mm, 28.96 mm, 71.15 mm], [-5.14 mm, 29.9 mm, 77.24 mm], [-3.23 mm, 33.42 mm, 92.19 mm], [-1.24 mm, 34.41 mm, 106.12 mm], [-1.25 mm, 34.4 mm, 113.04 mm], [-0.65 mm, 33.6 mm, 124 mm], [-1.25 mm, 30.5 mm, 141.99 mm], [-0.95 mm, 27.5 mm, 159.02 mm]]), d: 1.1 mm)
+  color servo_wire_1 "#7a4a24"
+  servo_wire_2 = tube(along: spline([[-5 mm, 30 mm, 68.7 mm], [-5 mm, 30.2 mm, 71 mm], [-4.6 mm, 31 mm, 77 mm], [-2 mm, 33.4 mm, 92 mm], [0, 34.4 mm, 106 mm], [0, 34.4 mm, 113 mm], [0.6 mm, 33.6 mm, 124 mm], [0, 30.5 mm, 142 mm], [0.3 mm, 27.5 mm, 159 mm]]), d: 1.1 mm)
+  color servo_wire_2 "#c8352b"
+  servo_wire_3 = tube(along: spline([[-5 mm, 31.25 mm, 68.59 mm], [-5.01 mm, 31.44 mm, 70.85 mm], [-4.06 mm, 32.1 mm, 76.76 mm], [-0.77 mm, 33.38 mm, 91.81 mm], [1.24 mm, 34.39 mm, 105.88 mm], [1.25 mm, 34.4 mm, 112.96 mm], [1.85 mm, 33.6 mm, 124 mm], [1.25 mm, 30.5 mm, 142.01 mm], [1.55 mm, 27.5 mm, 158.98 mm]]), d: 1.1 mm)
+  color servo_wire_3 "#e58a1f"
+  extension_1 = tube(along: spline([[-0.93 mm, 27.33 mm, 159.39 mm], [4.84 mm, 20.5 mm, 174.49 mm], [14.4 mm, 11.08 mm, 185.55 mm], [20.42 mm, 5.64 mm, 194.16 mm]]), d: 1.15 mm)
+  color extension_1 "#26262a"
+  extension_2 = tube(along: spline([[0.3 mm, 27.5 mm, 159 mm], [6 mm, 20.8 mm, 174 mm], [15.5 mm, 11.5 mm, 185 mm], [21.54 mm, 6 mm, 193.6 mm]]), d: 1.15 mm)
+  color extension_2 "#c8352b"
+  extension_3 = tube(along: spline([[1.53 mm, 27.67 mm, 158.61 mm], [7.16 mm, 21.1 mm, 173.51 mm], [16.6 mm, 11.92 mm, 184.45 mm], [22.66 mm, 6.36 mm, 193.04 mm]]), d: 1.15 mm)
+  color extension_3 "#e9e7e1"
+  frame joint_plane = place(origin: [-2 mm, 31.21 mm, 146.75 mm], z: [0.1766, -0.2855, 0.942], x: [0.9843, 0.0512, -0.169])
+  sketch joint_plan on joint_plane { outline = rect(7.7 mm, 2.7 mm, corner: 0.4 mm) }
+  joint = extrude(joint_plan, 26 mm)
+  color joint "#1c1c1e"
+  sketch plug_plan on xy(193.6 mm) { outline = rect(7.7 mm, 2.7 mm, center: [21.54 mm, 6 mm], corner: 0.4 mm) }
+  plug = extrude(plug_plan, 14 mm)
+  color plug "#1c1c1e"
+  frame seat = place(origin: [0, 0, 210.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Servo" {
+  bought
+  designation "KST X08H Plus"
+  color "#85b7eb"
+  // KST says 9 g, and 9.5 g is used to be safe. The lead's 0.9 g is counted with the wires
+  mass 8.6 g
+  // Sizes from KST's own drawing: 23.5 x 8 x 16.8 case, motor sticking out to 27.1, ears 26.5 apart
+  sketch case_plan on xy { case = rect(23.5 mm, 8 mm, center: [5.65 mm, 0], corner: 0.8 mm) }
+  case = extrude(case_plan, 16.8 mm, down: true)
+  sketch can_plan on xy(-16.8 mm) { can = circle(d: 7 mm, center: [12.7 mm, 0]) }
+  can = extrude(can_plan, 10.3 mm, down: true)
+  sketch shaft_plan on xy { shaft = circle(d: 3.9 mm) }
+  shaft = extrude(shaft_plan, 3.2 mm)
+  sketch far_ear_view on xz { ear = rect(3.6 mm, 4 mm, center: [18.7 mm, -4.3 mm], corner: 1.2 mm) - circle(d: 1.6 mm, center: [18.9 mm, -4.3 mm]) }
+  far_ear = extrude(far_ear_view, 1 mm, both: true)
+  sketch near_ear_view on xz { ear = rect(3.6 mm, 4 mm, center: [-7.3 mm, -4.3 mm], corner: 0.25 mm) }
+  near_ear = extrude(near_ear_view, 1 mm, both: true)
+  sketch near_hole_view on xz { hole = circle(d: 1.6 mm, center: [-7.6 mm, -4.3 mm]) }
+  near_hole = cut(near_hole_view)
+
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame shaft_a = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame shaft_b = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

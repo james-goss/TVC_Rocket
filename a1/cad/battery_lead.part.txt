@@ -1,0 +1,23 @@
+partdown 3
+part "Battery lead" {
+  color "#3a3a3c"
+  mass 0.01 g
+  // It comes on the battery, and its weight is in the battery's 20 g: the XT30 plug, and the small balance plug for charging, which stays loose
+  battery_wire_1 = tube(along: spline([[-26.5 mm, 6.5 mm, 207.6 mm], [-26.5 mm, 13.5 mm, 207.4 mm], [-27 mm, 16.6 mm, 203.5 mm], [-28.5 mm, 14.5 mm, 196 mm], [-29.75 mm, 7 mm, 189 mm], [-30.3 mm, 3 mm, 186.1 mm]]), d: 2.2 mm)
+  color battery_wire_1 "#c8352b"
+  battery_wire_2 = tube(along: spline([[-21.5 mm, 6.5 mm, 207.6 mm], [-21.5 mm, 13.5 mm, 207.4 mm], [-22 mm, 16.6 mm, 203.5 mm], [-23.5 mm, 14.5 mm, 196 mm], [-26.25 mm, 7 mm, 189 mm], [-27.3 mm, 3 mm, 186.1 mm]]), d: 2.2 mm)
+  color battery_wire_2 "#26262a"
+  sketch xt30_plan on xy(205.3 mm) { outline = rect(9.9 mm, 8.4 mm, center: [-24 mm, 3.9 mm], corner: 1 mm) }
+  xt30 = extrude(xt30_plan, 4.9 mm)
+  color xt30 "#e8b51e"
+  sketch balance_plug_plan on xy(185.9 mm) { outline = rect(9.8 mm, 5.8 mm, center: [-28.5 mm, -4 mm], corner: 0.4 mm) }
+  balance_plug = extrude(balance_plug_plan, 7 mm)
+  color balance_plug "#ece9e2"
+  balance_wire_1 = tube(along: spline([[-31 mm, -4 mm, 192.2 mm], [-31 mm, -5 mm, 195.2 mm], [-30.7 mm, -9.3 mm, 194.3 mm], [-30.2 mm, -9.9 mm, 188 mm], [-30 mm, -6.3 mm, 186.9 mm]]), d: 1.1 mm)
+  color balance_wire_1 "#26262a"
+  balance_wire_2 = tube(along: spline([[-28.5 mm, -4 mm, 192.2 mm], [-28.5 mm, -5 mm, 195.2 mm], [-28.2 mm, -9.3 mm, 194.3 mm], [-27.7 mm, -9.9 mm, 188 mm], [-27.5 mm, -6.3 mm, 186.9 mm]]), d: 1.1 mm)
+  color balance_wire_2 "#e9e7e1"
+  balance_wire_3 = tube(along: spline([[-26 mm, -4 mm, 192.2 mm], [-26 mm, -5 mm, 195.2 mm], [-25.7 mm, -9.3 mm, 194.3 mm], [-25.2 mm, -9.9 mm, 188 mm], [-25 mm, -6.3 mm, 186.9 mm]]), d: 1.1 mm)
+  color balance_wire_3 "#c8352b"
+  frame seat = place(origin: [0, 0, 210.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

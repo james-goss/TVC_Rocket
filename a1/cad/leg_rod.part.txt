@@ -1,0 +1,12 @@
+partdown 3
+part "Leg rod" {
+  bought
+  designation "Solid carbon fibre rod, 5 mm x 358 mm. Two come from each 1 m rod"
+  material "carbon fibre rod" (density: 0.0016 g/mm3)
+  color "#1a1b1d"
+  param long: length = 358 mm in 300..370 mm "Length"
+  sketch plan on xy { rod = circle(d: 5 mm) }
+  rod = extrude(plan, long)
+  frame top = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame low = place(origin: [0, 0, long], z: [0, 0, 1], x: [1, 0, 0])
+}

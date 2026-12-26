@@ -1,0 +1,13 @@
+partdown 3
+part "Igniter lead" {
+  bought
+  designation "2-core silicone wire, 24 AWG, 350 mm"
+  color "#3a3a3c"
+  mass 1.7 g
+  // Two-core wire from the screw terminal under the board, down through the slot in the cone
+  wire_1 = tube(along: spline([[-10.43 mm, 17.95 mm, 43.91 mm], [-15.04 mm, 20.93 mm, 46.82 mm], [-21.25 mm, 26.13 mm, 50.53 mm], [-19.80 mm, 30.35 mm, 58.66 mm], [-18.60 mm, 31.20 mm, 72.24 mm], [-10.74 mm, 35.22 mm, 94.3 mm], [-5.67 mm, 34.59 mm, 106.21 mm], [-5.6 mm, 34.4 mm, 113.01 mm], [-5.4 mm, 33 mm, 124 mm], [-5.8 mm, 26.99 mm, 146.02 mm], [-3.8 mm, 13.95 mm, 172.07 mm], [0.21 mm, -6.11 mm, 192.1 mm], [5.68 mm, -20.56 mm, 203.03 mm], [10.71 mm, -24.83 mm, 206.46 mm], [14.6 mm, -24.9 mm, 207.6 mm]]), d: 1.5 mm)
+  color wire_1 "#c8352b"
+  wire_2 = tube(along: spline([[-9.37 mm, 18.85 mm, 44.69 mm], [-13.96 mm, 22.07 mm, 47.18 mm], [-19.95 mm, 27.07 mm, 50.47 mm], [-18.30 mm, 30.95 mm, 58.34 mm], [-17.10 mm, 31.80 mm, 71.76 mm], [-9.26 mm, 35.18 mm, 93.7 mm], [-4.13 mm, 34.61 mm, 105.79 mm], [-4 mm, 34.4 mm, 112.99 mm], [-3.8 mm, 33 mm, 124 mm], [-4.2 mm, 27.01 mm, 145.98 mm], [-2.2 mm, 14.05 mm, 171.93 mm], [1.79 mm, -5.89 mm, 191.9 mm], [6.32 mm, -19.44 mm, 203.97 mm], [11.29 mm, -23.37 mm, 206.74 mm], [14.6 mm, -23.3 mm, 207.6 mm]]), d: 1.5 mm)
+  color wire_2 "#26262a"
+  frame seat = place(origin: [0, 0, 210.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

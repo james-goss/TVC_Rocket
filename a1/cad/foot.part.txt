@@ -1,0 +1,22 @@
+partdown 3
+part "Foot" {
+  material "PETG"
+  color "#e9e7e1"
+  made by print(walls: 2, infill: 10)
+  // Printed lying on its side with the leg tops. The rod's end is the origin, and the foot points along +z
+  param foot_r: length = 11 mm in 10..18 mm "Foot radius"
+  param thick: length = 14 mm in 10..18 mm "Thickness"
+  sketch side_view on xz {
+    ball = circle(r: foot_r, center: [0, 3 mm])
+    neck = polygon([[-4.8 mm, -17 mm], [4.8 mm, -17 mm], [10.4 mm, 0], [-10.4 mm, 0]])
+    outline = round(ball + neck, 1 mm)
+  }
+  foot = extrude(side_view.outline, thick, both: true)
+  frame mouth = place(origin: [0, 0, -17 mm], z: [0, 0, -1], x: [1, 0, 0])
+  socket = hole(mouth, at: [0, 0], d: 5.3 mm, depth: 17 mm)
+  // A small hole takes a cord for the pull test
+  sketch eye_view on xz { eye = circle(d: 4 mm, center: [0, 6 mm]) }
+  eye = cut(eye_view, depth: thick + 1 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, thick / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

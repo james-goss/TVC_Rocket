@@ -1,0 +1,80 @@
+{
+ "title": "Hard landing: tail",
+ "format": "5.159",
+ "target": 2,
+ "body": "tail",
+ "inputs": [
+  "holder.mass",
+  "landing_motor.mass",
+  "claw.mass"
+ ],
+ "partMaterial": "PETG",
+ "partBox": [
+  [
+   -62.4,
+   -62.4,
+   3
+  ],
+  [
+   62.4,
+   62.4,
+   210.4
+  ]
+ ],
+ "partUp": [
+  0,
+  0,
+  1
+ ],
+ "down": [
+  0,
+  0,
+  -1
+ ],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Body joint",
+   "faces": [
+    [
+     "-38.1 mm",
+     0,
+     "195 mm"
+    ]
+   ],
+   "between": {
+    "z": [
+     "187 mm",
+     "203 mm"
+    ]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ring pivot 1",
+   "faces": [
+    "pivot_bore hole [1,0,0] from [35.05,-1.8,6.2] to [38.9,1.8,9.8] 0t7z-m3x4-314-536m-@qhbi"
+   ],
+   "force": [
+    "16 N",
+    "16 N",
+    "-20 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Ring pivot 2",
+   "faces": [
+    "pivots hole [1,0,0] from [-38.9,-1.8,6.2] to [-35.05,1.8,9.8] 0t7z-s0yb-314-536m-@s23n"
+   ],
+   "force": [
+    "16 N",
+    "16 N",
+    "-20 N"
+   ],
+   "supports": false
+  }
+ ],
+ "temperature": "35 °C"
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Igniter lead, lower end" {
+  color "#3a3a3c"
+  mass 0.5 g
+  // The end of the igniter lead, taped to the motor holder. The landing igniter's two wires are twisted onto it
+  wire_1 = tube(along: spline([[-8.29 mm, 20.54 mm, -5.13 mm], [-9.2 mm, 19.02 mm, -0.06 mm], [-9.4 mm, 17.4 mm, 7.99 mm], [-9.4 mm, 17.2 mm, 29.98 mm], [-10.3 mm, 18 mm, 42.94 mm]]), d: 1.5 mm)
+  color wire_1 "#c8352b"
+  wire_2 = tube(along: spline([[-6.71 mm, 20.46 mm, -4.87 mm], [-7.6 mm, 18.98 mm, 0.06 mm], [-7.8 mm, 17.4 mm, 8.01 mm], [-7.8 mm, 17.2 mm, 30.02 mm], [-8.7 mm, 18 mm, 43.06 mm]]), d: 1.5 mm)
+  color wire_2 "#26262a"
+  frame seat = place(origin: [0, 0, -0.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

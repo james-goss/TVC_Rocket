@@ -1,0 +1,19 @@
+partdown 3
+part "Foil tape on the tail" {
+  bought
+  designation "Black aluminium foil tape, up to 0.12 mm thick with its glue"
+  color "#232529"
+  mass 0.5 g
+  // One strip round the bottom 10 mm, inside, outside and over the edge
+  sketch band_view on xz { band = polygon([[37.48 mm, 3.02 mm], [37.48 mm, 13 mm], [37.6 mm, 13 mm], [37.6 mm, 3 mm], [39.7 mm, 3 mm], [39.7 mm, 13 mm], [39.82 mm, 13 mm], [39.82 mm, 2.88 mm], [37.48 mm, 2.88 mm]]) }
+  band = revolve(band_view, axis: y)
+  // It stays off the steering ring's two pads and their screw holes
+  frame gap_plane = place(origin: [38.9 mm, 0, 8 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch pad_view on gap_plane { pad = rect(12 mm, 20 mm) }
+  pad_gap = cut(pad_view, depth: 12 mm)
+  frame hole_plane = place(origin: [45 mm, 0, 8 mm], z: [1, 0, 0], x: [0, 1, 0])
+  sketch hole_view on hole_plane { hole = circle(d: 8.6 mm) }
+  screw_gap = cut(hole_view, depth: 12 mm)
+  gaps = spin(pad_gap + screw_gap, count: 2, about: z)
+  frame seat = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

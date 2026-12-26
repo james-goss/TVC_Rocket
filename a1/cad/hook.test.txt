@@ -1,0 +1,81 @@
+{
+ "title": "Picked up by one foot: leg clip",
+ "format": "5.159",
+ "target": 2,
+ "body": "leg[0]",
+ "inputs": [
+  "leg.end_z",
+  "tail.mass",
+  "body.mass",
+  "landing_motor.mass",
+  "first_motor.mass",
+  "claw.mass",
+  "leg.mass"
+ ],
+ "partMaterial": "PETG",
+ "partBox": [
+  [
+   -24.6,
+   -7,
+   -142.2
+  ],
+  [
+   14.95,
+   7,
+   38
+  ]
+ ],
+ "partUp": [
+  0.096,
+  0,
+  0.995
+ ],
+ "down": [
+  0,
+  0,
+  0
+ ],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Hinge screw",
+   "faces": [
+    "screw_hole hole [0,-1,0] from [-1.65,-7,-1.65] to [1.65,7,1.65] 0t7z-lpm3-314-@83c6"
+   ]
+  },
+  {
+   "name": "Rod",
+   "faces": [
+    [
+     "5 mm",
+     "2.6 mm",
+     "-40 mm"
+    ]
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Fins' finger",
+   "faces": [
+    [
+     "-19.3 mm",
+     0,
+     "-140.2 mm"
+    ]
+   ],
+   "spot": [
+    "-19.3 mm",
+    0,
+    "-140.2 mm"
+   ],
+   "force": [
+    "-20.8 N",
+    0,
+    "14.7 N"
+   ],
+   "supports": false
+  }
+ ],
+ "temperature": "35 °C"
+}

@@ -1,0 +1,84 @@
+{
+ "title": "Steering stiffness: holder",
+ "format": "5.159",
+ "target": 2,
+ "maxDeflection": "0.3 mm",
+ "body": "holder",
+ "inputs": [],
+ "partMaterial": "PA12",
+ "partBox": [
+  [
+   -26.2,
+   -30.35,
+   0.5
+  ],
+  [
+   26.2,
+   30.35,
+   48
+  ]
+ ],
+ "partUp": [
+  0,
+  0,
+  1
+ ],
+ "down": [
+  0,
+  0,
+  -1
+ ],
+ "loadDuration": 0,
+ "allowances": [
+  {
+   "name": "damp nylon",
+   "strength": 0.8,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Pivot 1",
+   "faces": [
+    "pivot_bore hole [0,-1,0] from [-1.25,-29.35,6.75] to [1.25,-21.35,9.25] 0t7z-o4ff-314-536m-@qhbi"
+   ]
+  },
+  {
+   "name": "Pivot 2",
+   "faces": [
+    "pivot_bore_2 hole [0,-1,0] from [-1.25,21.35,6.75] to [1.25,29.35,9.25] 0t7z-m3x4-314-536m-@fuqs"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Motor push",
+   "faces": [
+    "tape_step flat [0,0,-1] from [-15.4,-15.4,5.6] to [15.4,15.4,5.6] 0t7z-lpm3-7-@2xva"
+   ],
+   "force": [
+    0,
+    0,
+    "25 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod, hard steering",
+   "faces": [
+    "ball_pilot_b hole [-1,0,0] from [7.6,19.1,30.1] to [15.6,20.9,31.9] 0t7z-lpm3-314-@o08c"
+   ],
+   "through": [
+    "21.1 mm",
+    "20 mm",
+    "31 mm"
+   ],
+   "force": [
+    0,
+    0,
+    "10 N"
+   ],
+   "supports": false
+  }
+ ]
+}

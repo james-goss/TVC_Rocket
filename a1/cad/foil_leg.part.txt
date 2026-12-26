@@ -1,0 +1,11 @@
+partdown 3
+part "Foil tape on a leg" {
+  bought
+  designation "Black aluminium foil tape, up to 0.12 mm thick with its glue"
+  color "#232529"
+  mass 0.3 g
+  // It guards the carbon rod near the landing motor's flame. Its axes are the rod's own
+  sketch plan on xy(270 mm) { wrap = circle(r: 2.62 mm) - circle(r: 2.5 mm) }
+  wrap = extrude(plan, 70 mm)
+  frame seat = place(origin: [0, 0, 358 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

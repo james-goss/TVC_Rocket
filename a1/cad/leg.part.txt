@@ -1,0 +1,43 @@
+partdown 3
+part "Leg top" {
+  material "PETG"
+  color "#e9e7e1"
+  made by print(walls: 5, infill: 40)
+  // One flat outline, printed lying on its side, so it needs no supports and the layers run along the load
+  // The hinge screw is the origin. x points out from the rocket, and the leg hangs down
+  // A carbon rod runs up through it, past the hinge screw, and carries most of the bending. This part only holds the rod, the hinge and the hook
+  param thick: length = 14 mm in 10..18 mm "Thickness"
+  param end_z: length = -136 mm in -150..-130 mm "Bottom end, below the hinge"
+  param rod_x: length = 5.6 mm in 5.4..6.5 mm "Rod, out from the hinge screw"
+  param rod_up: length = 156 mm in 100..158 mm "How far the rod goes in"
+  param rod_hole: length = 5.3 mm in 5.1..5.6 mm "Rod hole. The rod is 5 mm, and glue fills the rest"
+  let lean = atan(rod_x / 341 mm)
+  sketch side_view on xz {
+    // The notch near the top holds the rubber ring. The raised pad just below the hinge presses on the tail when the leg is open. The hook on the inside waits behind the fins' horn
+    beam = polygon([[5.00 mm, 38.00 mm], [9.50 mm, 27.00 mm], [14.00 mm, 18.00 mm], [14.00 mm, 14.00 mm], [10.70 mm, 14.00 mm], [10.70 mm, 10.00 mm], [14.00 mm, 10.00 mm], [13.60 mm, 0.00 mm], [13.40 mm, -7.50 mm], [14.50 mm, -9.50 mm], [14.95 mm, -25.00 mm], [14.90 mm, -32.00 mm], [12.40 mm, -52.00 mm], [8.27 mm, -78.00 mm], [7.32 mm, -136.00 mm], [-0.58 mm, -136.00 mm], [-0.31 mm, -119.50 mm], [-1.60 mm, -118.00 mm], [-3.00 mm, -116.80 mm], [-9.10 mm, -116.00 mm], [-10.40 mm, -116.30 mm], [-11.40 mm, -117.10 mm], [-11.90 mm, -118.40 mm], [-12.90 mm, -124.96 mm], [-14.80 mm, -131.33 mm], [-17.18 mm, -136.66 mm], [-20.19 mm, -141.67 mm], [-21.57 mm, -142.20 mm], [-24.60 mm, -140.20 mm], [-22.30 mm, -135.20 mm], [-19.90 mm, -128.10 mm], [-18.00 mm, -120.80 mm], [-17.20 mm, -114.50 mm], [-15.20 mm, -111.50 mm], [-7.10 mm, -105.50 mm], [0.12 mm, -93.00 mm], [0.37 mm, -78.00 mm], [-4.60 mm, -52.00 mm], [-6.80 mm, -36.00 mm], [-7.20 mm, -22.00 mm], [-7.20 mm, -8.00 mm], [-7.50 mm, 1.00 mm], [-9.20 mm, 12.00 mm], [-7.20 mm, 38.00 mm]])
+    outline = round(beam, 0.8 mm)
+  }
+  leg = extrude(side_view.outline, thick, both: true)
+  // The lower part is 3 mm thinner on one side, to save weight
+  sketch slim_view on xz(thick / 2) { slim = rect(60 mm, 120 mm, center: [0, -126 mm]) }
+  slim = cut(slim_view, depth: 3 mm)
+  // The back edges are bevelled, to clear the bevels under the tail's roof
+  sketch bevel_view on xy(20 mm) {
+    near = polygon([[12.7 mm, -8 mm], [12.7 mm, -7 mm], [17 mm, -2.7 mm], [17 mm, -8 mm]])
+    far = polygon([[12.7 mm, 8 mm], [17 mm, 8 mm], [17 mm, 2.7 mm], [12.7 mm, 7 mm]])
+  }
+  bevels = cut(bevel_view, depth: 78 mm)
+  sketch top_bevel_view on xy(22 mm) {
+    near_top = polygon([[11 mm, -8 mm], [11 mm, -7 mm], [17 mm, -1 mm], [17 mm, -8 mm]])
+    far_top = polygon([[11 mm, 8 mm], [17 mm, 8 mm], [17 mm, 1 mm], [11 mm, 7 mm]])
+  }
+  top_bevels = cut(top_bevel_view, depth: 31.5 mm)
+  frame screw_side = place(origin: [0, thick / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  screw_hole = hole(screw_side, at: [0, 0], d: 3.3 mm, depth: thick + 1 mm)
+  // The rod's hole leans in by one degree, so the foot stands right under the hinge
+  frame rod_mouth = place(origin: [rod_x + end_z * tan(lean), 0, end_z], z: [-sin(lean), 0, -cos(lean)], x: [cos(lean), 0, -sin(lean)])
+  rod_socket = hole(rod_mouth, at: [0, 0], d: rod_hole, depth: rod_up)
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame rod_seat = place(origin: [rod_x + (end_z + rod_up) * tan(lean), 0, end_z + rod_up], z: [-sin(lean), 0, -cos(lean)], x: [cos(lean), 0, -sin(lean)])
+  frame print_bed = place(origin: [0, thick / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

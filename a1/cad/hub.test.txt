@@ -1,0 +1,122 @@
+{
+ "title": "Hard landing: leg hinge",
+ "format": "5.159",
+ "target": 2,
+ "body": "tail",
+ "inputs": [
+  "leg.end_z",
+  "leg_rod.long",
+  "foot.foot_r",
+  "tail.open"
+ ],
+ "partMaterial": "PETG",
+ "partBox": [
+  [
+   -62.4,
+   -62.4,
+   3
+  ],
+  [
+   62.4,
+   62.4,
+   210.4
+  ]
+ ],
+ "partUp": [
+  0,
+  0,
+  1
+ ],
+ "down": [
+  0,
+  0,
+  -1
+ ],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Body joint",
+   "faces": [
+    [
+     "-38.1 mm",
+     0,
+     "195 mm"
+    ]
+   ],
+   "between": {
+    "z": [
+     "187 mm",
+     "203 mm"
+    ]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Leg's back under the roof",
+   "faces": [
+    "slot flat [-0.42,-0.42,-0.81] from [38.75,38.75,126.35] to [56.81,56.81,134.54] 0t7z-lpm3-61-@8lj8"
+   ],
+   "force": [
+    "128.4 N",
+    "128.4 N",
+    "232.3 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Leg's top end",
+   "faces": [
+    "slot flat [0.48,0.48,0.74] from [1.07,1.07,120.16] to [33.59,33.59,149] 0t7z-lpm3-58-@8da8"
+   ],
+   "spot": [
+    "10.68 mm",
+    "10.68 mm",
+    "143.16 mm"
+   ],
+   "force": [
+    "-110.1 N",
+    "-110.1 N",
+    "-199.1 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Leg's screw",
+   "faces": [
+    "pin_thread hole [0.71,-0.71,0] from [23.94,38.08,125.65] to [29.8,43.95,128.35] 0t7z-o4ff-138-8nws-@0gwl"
+   ],
+   "force": [
+    "-18.3 N",
+    "-18.3 N",
+    "20.1 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Motor end, on ring pivot 1",
+   "faces": [
+    "pivot_bore hole [1,0,0] from [35.05,-1.8,6.2] to [38.9,1.8,9.8] 0t7z-m3x4-314-536m-@qhbi"
+   ],
+   "force": [
+    "-16 N",
+    "-16 N",
+    "-20 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Motor end, on ring pivot 2",
+   "faces": [
+    "pivots hole [1,0,0] from [-38.9,-1.8,6.2] to [-35.05,1.8,9.8] 0t7z-s0yb-314-536m-@s23n"
+   ],
+   "force": [
+    "-16 N",
+    "-16 N",
+    "-20 N"
+   ],
+   "supports": false
+  }
+ ],
+ "temperature": "35 °C"
+}

@@ -1,0 +1,142 @@
+partdown 3
+assembly "Landing rocket" {
+  use tail = part("tail.part")
+  use ring = part("ring.part")
+  use ring_screws = part("pivot_screw.part", copies: 2)
+  use holder = part("holder.part")
+  use holder_screws = part("pivot_screw.part", copies: 2)
+  joint tilt_a = revolute(tail.ring_pivot, ring.outer_pivot, same_way: true, limit: -10..10 deg)
+  joint tilt_b = revolute(ring.inner_pivot, holder.tilt, same_way: true, limit: -10..10 deg)
+  joint outer_pivots = fixed(ring.outer_seats, ring_screws.seat, same_way: true)
+  joint inner_pivots = fixed(holder.inner_screws, holder_screws.seat, same_way: true)
+
+  // Claws and their servos
+  use claw = part("claw.part", copies: 2)
+  use claw_servo = part("servo.part", copies: 2)
+  use claw_arm = part("horn.part", copies: 2)
+  use claw_point = part("screw.part", length: 6 mm, copies: 2)
+  use claw_servo_screw = part("servo_screw.part", copies: 2)
+  joint claw_a = revolute(holder.claw_a, claw[0].hinge, same_way: true, limit: 4..40 deg, at: 36 deg)
+  joint claw_b = revolute(holder.claw_b, claw[1].hinge, same_way: true, limit: 4..40 deg, at: 36 deg)
+  joint claw_servos = fixed(holder.servo_seats, claw_servo.mount, same_way: true)
+  joint claw_arms = fixed(claw.arm_seat, claw_arm.under, same_way: true)
+  joint claw_points = fixed(claw.screw_seat, claw_point.seat, same_way: true)
+  joint claw_servo_screws = fixed(holder.ear_screws, claw_servo_screw.seat, same_way: true)
+
+  // Heat shield and landing motor
+  use shield = part("shield.part")
+  use shield_washer = part("washer.part", copies: 2)
+  use shield_screw = part("screw.part", length: 6 mm, copies: 2)
+  use landing_motor = part("motor.part", tape: 0.8 mm)
+  joint shield_on = fixed(holder.base, shield.top_face, same_way: true)
+  joint shield_washers = fixed(holder.shield_washers, shield_washer.base, same_way: true)
+  joint shield_screws = fixed(holder.shield_screws, shield_screw.seat, same_way: true)
+  joint landing_motor_in = fixed(holder.base, landing_motor.base, same_way: true)
+
+  // Steering servos, arms and rods
+  use steer_servo = part("servo.part", copies: 2)
+  use steer_arm = part("horn.part", copies: 2)
+  use arm_ball = part("ball.part", copies: 2)
+  use holder_ball = part("ball.part", copies: 2)
+  use rod = part("link.part", copies: 2)
+  use steer_screw = part("servo_screw.part", copies: 4)
+  joint steer_servo_a = fixed(tail.servo_a, steer_servo[0].mount, same_way: true)
+  joint steer_servo_b = fixed(tail.servo_b, steer_servo[1].mount, same_way: true)
+  joint swing_a = revolute(steer_servo[0].shaft_b, steer_arm[0].seat, same_way: true, free: true)
+  joint swing_b = revolute(steer_servo[1].shaft_a, steer_arm[1].seat, same_way: true, free: true)
+  joint arm_balls = fixed(steer_arm.tip, arm_ball.base, same_way: true)
+  joint holder_ball_a = fixed(holder.seat_b, holder_ball[0].base, same_way: true)
+  joint holder_ball_b = fixed(holder.seat_a, holder_ball[1].base, same_way: true)
+  joint rod_low = ball(holder_ball.centre, rod.low, same_way: true)
+  close rod_high = ball(rod.high, arm_ball.centre, same_way: true)
+  joint steer_screw_1 = fixed(tail.servo_screws_a, steer_screw[0].seat, same_way: true)
+  joint steer_screw_2 = fixed(tail.servo_screws_b, steer_screw[1].seat, same_way: true)
+  joint steer_screw_3 = fixed(tail.servo_screws_c, steer_screw[2].seat, same_way: true)
+  joint steer_screw_4 = fixed(tail.servo_screws_d, steer_screw[3].seat, same_way: true)
+
+  // Legs. Each leg pivots straight on the tail, and one rubber ring pulls all four open
+  use leg = part("leg.part", copies: 4)
+  use leg_rod = part("leg_rod.part", copies: 4)
+  use foot = part("foot.part", copies: 4)
+  use hinge_screw = part("hinge_screw.part", copies: 4)
+  // The fins hold the folded legs at 5.5 degrees, however the motor tilts
+  joint leg_a = revolute(tail.legs[0], leg[0].hinge, same_way: true, limit: 5..52 deg, at: 5.5 deg)
+  joint leg_b = revolute(tail.legs[1], leg[1].hinge, same_way: true, limit: 5..52 deg, at: 5.5 deg)
+  joint leg_c = revolute(tail.legs[2], leg[2].hinge, same_way: true, limit: 5..52 deg, at: 5.5 deg)
+  joint leg_d = revolute(tail.legs[3], leg[3].hinge, same_way: true, limit: 5..52 deg, at: 5.5 deg)
+  joint leg_rods = fixed(leg.rod_seat, leg_rod.top, same_way: true)
+  joint feet = fixed(leg_rod.low, foot.seat, same_way: true)
+  joint hinge_screws = fixed(tail.leg_screws, hinge_screw.seat, same_way: true)
+  // The rubber ring sits in a notch above each hinge. It pulls the legs' heads in, which swings their feet out
+  use rubber_ring = part("ring_band.part")
+  joint rubber_ring_on = fixed(tail.rubber_ring, rubber_ring.seat, same_way: true)
+
+  // First motor and drop-off fins
+  use fins = part("fins.part")
+  use first_motor = part("motor.part")
+  joint fall = prismatic(holder.drop, fins.seat, same_way: true, limit: 0..400 mm)
+  joint first_motor_in = fixed(fins.motor_seat, first_motor.base, same_way: true)
+
+  // Electronics and body
+  use board = part("board.part")
+  use board_screw = part("screw.part", length: 6 mm, copies: 3)
+  use battery = part("battery.part")
+  use body = part("body.part")
+  use nose = part("nose.part")
+  use joint_screw = part("screw.part", length: 6 mm, copies: 3)
+  use arming_pin = part("arming_pin.part")
+  joint board_in = fixed(tail.board_seat, board.seat, same_way: true)
+  joint board_screw_in = fixed(tail.board_screws, board_screw.seat, same_way: true)
+  use foam = part("foam.part")
+  joint foam_on = fixed(tail.battery_seat, foam.seat, same_way: true)
+  joint battery_in = fixed(foam.top, battery.seat, same_way: true)
+  joint body_on = fixed(tail.body_seat, body.seat, same_way: true)
+  joint nose_on = fixed(body.nose_seat, nose.seat, same_way: true)
+  joint joint_screws = fixed(tail.joint_screws, joint_screw.seat, same_way: true)
+  joint arming_pin_in = fixed(body.arming, arming_pin.seat, same_way: true)
+
+  // Wires. The lower ends ride on the motor holder and the rest is fixed to the tail, so they part a little when the motor tilts. Real ones bend
+  use claw_lead = part("claw_lead.part", copies: 2)
+  use claw_lead_a = part("claw_lead_a.part")
+  use claw_lead_b = part("claw_lead_b.part")
+  use steer_lead_a = part("steer_lead_a.part")
+  use steer_lead_b = part("steer_lead_b.part")
+  use igniter_lead = part("igniter_lead.part")
+  use igniter_lead_low = part("igniter_lead_low.part")
+  use battery_lead = part("battery_lead.part")
+  use landing_igniter = part("igniter.part")
+  use first_igniter = part("igniter.part")
+  joint claw_leads = fixed(holder.wires, claw_lead.seat, same_way: true)
+  joint claw_lead_a_on = fixed(tail.board_seat, claw_lead_a.seat, same_way: true)
+  joint claw_lead_b_on = fixed(tail.board_seat, claw_lead_b.seat, same_way: true)
+  joint steer_lead_a_on = fixed(tail.board_seat, steer_lead_a.seat, same_way: true)
+  joint steer_lead_b_on = fixed(tail.board_seat, steer_lead_b.seat, same_way: true)
+  joint igniter_lead_on = fixed(tail.board_seat, igniter_lead.seat, same_way: true)
+  joint igniter_lead_low_on = fixed(holder.base, igniter_lead_low.seat, same_way: true)
+  joint battery_lead_on = fixed(tail.board_seat, battery_lead.seat, same_way: true)
+  joint landing_igniter_in = fixed(landing_motor.base, landing_igniter.seat, same_way: true)
+  joint first_igniter_in = fixed(first_motor.base, first_igniter.seat, same_way: true)
+
+  // Tapes
+  use foil_rim = part("foil_rim.part")
+  use foil_leg = part("foil_leg.part", copies: 4)
+  use landing_wrap = part("motor_wrap.part")
+  use first_wrap = part("motor_wrap.part")
+  joint foil_rim_on = fixed(tail.rim, foil_rim.seat, same_way: true)
+  joint foil_legs_on = fixed(leg_rod.low, foil_leg.seat, same_way: true)
+  joint landing_wrap_on = fixed(landing_motor.wrap, landing_wrap.seat, same_way: true)
+  joint first_wrap_on = fixed(first_motor.base, first_wrap.seat, same_way: true)
+
+  // Screws cut their own threads, and pins are pressed in
+  fit thread_1 = threaded(steer_screw, tail)
+  fit thread_2 = threaded(claw_servo_screw, holder)
+  // Pivot holes and the claws' hub bores are drawn undersized, as printed, and opened to size by hand
+  fit ream_3 = pressed(ring_screws, tail, by: 0.21 mm)
+  fit ream_4 = pressed(holder_screws, holder, by: 0.24 mm)
+  fit ream_6 = pressed(holder_screws, ring, by: 0.21 mm)
+  fit ream_7 = pressed(arming_pin, body, by: 0.21 mm)
+  fit ream_5 = pressed(claw_arm, claw, by: 0.23 mm)
+
+  pose flying = [claw_a: 35.5 deg, claw_b: 35.5 deg, leg_a: 5.5 deg, leg_b: 5.5 deg, leg_c: 5.5 deg, leg_d: 5.5 deg, fall: 0]
+  pose landing = [claw_a: 4 deg, claw_b: 4 deg, leg_a: 52 deg, leg_b: 52 deg, leg_c: 52 deg, leg_d: 52 deg, fall: 400 mm]
+}

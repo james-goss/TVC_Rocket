@@ -1,0 +1,326 @@
+{
+ "title": "Crooked landing, 97 in 100 are softer: leg top",
+ "format": "5.159",
+ "target": 2,
+ "body": "leg[0]",
+ "inputs": [
+  "tail.open",
+  "leg_rod.long",
+  "foot.foot_r"
+ ],
+ "partMaterial": "PETG",
+ "partBox": [
+  [
+   -24.6,
+   -7,
+   -142.2
+  ],
+  [
+   14.95,
+   7,
+   38
+  ]
+ ],
+ "partUp": [
+  0.096,
+  0,
+  0.995
+ ],
+ "down": [
+  -0.788,
+  0,
+  -0.616
+ ],
+ "loadDuration": 0,
+ "clamps": [
+  {
+   "name": "Hinge screw",
+   "faces": [
+    "screw_hole hole [0,-1,0] from [-1.65,-7,-1.65] to [1.65,7,1.65] 0t7z-lpm3-314-@83c6"
+   ]
+  },
+  {
+   "name": "Top end on the hub",
+   "faces": [
+    [
+     "-8.2 mm",
+     0,
+     "25 mm"
+    ]
+   ],
+   "rests": true,
+   "between": {
+    "z": [
+     "27 mm",
+     "37.26 mm"
+    ]
+   }
+  },
+  {
+   "name": "Back under the roof",
+   "faces": [
+    [
+     "14.72 mm",
+     0,
+     "-17 mm"
+    ]
+   ],
+   "rests": true,
+   "between": {
+    "z": [
+     "-19.4 mm",
+     "-9 mm"
+    ]
+   }
+  },
+  {
+   "name": "Side against a hub plate, top",
+   "faces": [
+    [
+     "2 mm",
+     "-7 mm",
+     "24 mm"
+    ]
+   ],
+   "rests": true,
+   "between": {
+    "z": [
+     "10 mm",
+     "38 mm"
+    ]
+   }
+  },
+  {
+   "name": "Side against a hub plate, bottom",
+   "faces": [
+    [
+     "2 mm",
+     "7 mm",
+     "-15 mm"
+    ]
+   ],
+   "rests": true,
+   "between": {
+    "z": [
+     "-28 mm",
+     "-2 mm"
+    ]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Rod, along the leg",
+   "faces": [
+    [
+     "4.94 mm",
+     "2.6 mm",
+     "-40 mm"
+    ]
+   ],
+   "force": [
+    0,
+    0,
+    "14.5 N"
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at 10 mm",
+   "spot": [
+    "3.11 mm",
+    0,
+    "10 mm"
+   ],
+   "force": [
+    "-22.3 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at -10 mm",
+   "spot": [
+    "2.79 mm",
+    0,
+    "-10 mm"
+   ],
+   "force": [
+    "-50.4 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at -30 mm",
+   "spot": [
+    "2.46 mm",
+    0,
+    "-30 mm"
+   ],
+   "force": [
+    "-60.3 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at -50 mm",
+   "spot": [
+    "7.43 mm",
+    0,
+    "-50 mm"
+   ],
+   "force": [
+    "102.5 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at -70 mm",
+   "spot": [
+    "7.10 mm",
+    0,
+    "-70 mm"
+   ],
+   "force": [
+    "51.2 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at -110 mm",
+   "spot": [
+    "1.14 mm",
+    0,
+    "-110 mm"
+   ],
+   "force": [
+    "-7.4 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes out or in at -128 mm",
+   "spot": [
+    "6.15 mm",
+    0,
+    "-128 mm"
+   ],
+   "force": [
+    "10.7 N",
+    0,
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at 10 mm",
+   "spot": [
+    "5.76 mm",
+    "-2.65 mm",
+    "10 mm"
+   ],
+   "force": [
+    0,
+    "-25.6 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at -10 mm",
+   "spot": [
+    "5.44 mm",
+    "-2.65 mm",
+    "-10 mm"
+   ],
+   "force": [
+    0,
+    "-57.9 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at -30 mm",
+   "spot": [
+    "5.11 mm",
+    "2.65 mm",
+    "-30 mm"
+   ],
+   "force": [
+    0,
+    "22.3 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at -50 mm",
+   "spot": [
+    "4.78 mm",
+    "2.65 mm",
+    "-50 mm"
+   ],
+   "force": [
+    0,
+    "57.9 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at -70 mm",
+   "spot": [
+    "4.45 mm",
+    "2.65 mm",
+    "-70 mm"
+   ],
+   "force": [
+    0,
+    "17.4 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at -110 mm",
+   "spot": [
+    "3.79 mm",
+    "-2.65 mm",
+    "-110 mm"
+   ],
+   "force": [
+    0,
+    "-20.7 N",
+    0
+   ],
+   "supports": false
+  },
+  {
+   "name": "Rod pushes sideways at -128 mm",
+   "spot": [
+    "3.50 mm",
+    "2.65 mm",
+    "-128 mm"
+   ],
+   "force": [
+    0,
+    "26.4 N",
+    0
+   ],
+   "supports": false
+  }
+ ],
+ "temperature": "35 °C"
+}

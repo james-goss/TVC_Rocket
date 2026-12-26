@@ -1,0 +1,36 @@
+partdown 3
+part "Gimbal ring" {
+  material "6061-T6"
+  color "#c3c8cb"
+  made by machine then drill then thread
+  or made by print(walls: 6, infill: 100) then drill, material "PAHT-CF"
+  // Drawn on the tilt centre: the outer screws lie along X, the inner ones along Y
+  param inner_r: length = 30.8 mm in 30..32 mm "Inside radius"
+  param outer_r: length = 35 mm in 34..36 mm "Outside radius"
+  param tall: length = 8 mm in 6..10 mm "Height"
+  param notch: length = 5.5 mm in 4..6 mm "Claw slots, height"
+  sketch plan on xy(-tall / 2) { ring = circle(r: outer_r) - circle(r: inner_r) }
+  ring = extrude(plan, tall)
+
+  // Four slots clear the claw arms when they open to 40 degrees. A cutter can come in from outside
+  sketch notch_plan on xy(-tall / 2 + notch) {
+    slots = repeat(rect(14 mm, 7.6 mm, corner: 1.5 mm), at: [[33 mm, 14.4 mm], [33 mm, -14.4 mm], [-33 mm, 14.4 mm], [-33 mm, -14.4 mm]])
+  }
+  notches = cut(notch_plan, depth: notch)
+
+  // Flats that keep the inner screws' heads inside the tail
+  sketch flat_plan on xy { flats = rect(8.4 mm, 6 mm, center: [0, 36.4 mm]) + rect(8.4 mm, 6 mm, center: [0, -36.4 mm]) }
+  flats = cut(flat_plan)
+  // Flats that the outer screws' shoulders press on
+  sketch seat_plan on xy { flats = rect(6 mm, 8.4 mm, center: [37.9 mm, 0]) + rect(6 mm, 8.4 mm, center: [-37.9 mm, 0]) }
+  seats = cut(seat_plan)
+
+  // Inner pivots reamed to 4 mm, outer pivots tapped M3
+  sketch inner_view on xz { bore = circle(d: 4 mm) }
+  inner_bores = cut(inner_view)
+  sketch outer_view on yz { bore = circle(d: 2.5 mm) }
+  outer_taps = cut(outer_view)
+  frame outer_pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame inner_pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame outer_seats = spin(place(origin: [38.9 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0]), count: 2, about: z)
+}

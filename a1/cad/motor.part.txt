@@ -1,0 +1,17 @@
+partdown 3
+part "Rocket motor" {
+  bought
+  designation "Estes F15-0, 29 x 114 mm"
+  color "#b8876a"
+  mass 94 g
+  com [0, 0, 53 mm]
+  param tape: length = 0 in 0..1.8 mm "Masking tape ring at the nozzle end, thickness"
+  sketch case_plan on xy { case = circle(d: 29 mm) }
+  case = extrude(case_plan, 114 mm)
+  // A ring of masking tape at the nozzle end carries the landing motor's push into the holder
+  sketch tape_plan on xy { ring = circle(r: 14.4 mm + tape) }
+  tape_ring = extrude(tape_plan, 6 mm)
+  nozzle = hole(case.bottom, at: [0, 0], d: 9 mm, depth: 8 mm)
+  frame wrap = place(origin: [0, 0, 34 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
