@@ -1,0 +1,35 @@
+partdown 3
+part "Leg" {
+  material "PLA"
+  color "#2b2e32"
+  made by print(walls: 5, infill: 100)
+  // One flat outline, printed lying on its side, so it needs no supports and the layers run along the load
+  // The hinge screw is the origin. x points out from the rocket, and the leg hangs down
+  param thick: length = 14 mm in 10..18 mm "Thickness"
+  param foot_z: length = -341 mm in -350..-300 mm "Foot, below the hinge"
+  param foot_r: length = 11 mm in 10..18 mm "Foot radius"
+  sketch side_view on xz {
+    // The notch near the top holds the rubber ring. The raised pad just below the hinge presses on the hub when the leg is open. The hook on the inside waits behind the fins' horn
+    beam = polygon([[5.00 mm, 38.00 mm], [9.50 mm, 27.00 mm], [14.00 mm, 18.00 mm], [14.00 mm, 14.00 mm], [10.70 mm, 14.00 mm], [10.70 mm, 10.00 mm], [14.00 mm, 10.00 mm], [13.60 mm, 0.00 mm], [13.40 mm, -7.50 mm], [14.50 mm, -9.50 mm], [14.95 mm, -25.00 mm], [14.90 mm, -31.00 mm], [12.00 mm, -50.00 mm], [10.60 mm, -70.00 mm], [9.20 mm, -110.00 mm], [8.20 mm, -135.00 mm], [6.00 mm, -180.00 mm], [3.30 mm, -250.00 mm], [2.40 mm, -300.00 mm], [2.40 mm, -322.00 mm], [-5.06 mm, -322.00 mm], [-6.66 mm, -119.00 mm], [-7.00 mm, -117.60 mm], [-7.70 mm, -116.60 mm], [-9.10 mm, -116.00 mm], [-10.40 mm, -116.30 mm], [-11.40 mm, -117.10 mm], [-11.90 mm, -118.40 mm], [-12.90 mm, -124.96 mm], [-14.80 mm, -131.33 mm], [-17.18 mm, -136.66 mm], [-20.19 mm, -141.67 mm], [-21.57 mm, -142.20 mm], [-24.60 mm, -140.20 mm], [-22.30 mm, -135.20 mm], [-19.90 mm, -128.10 mm], [-18.00 mm, -120.80 mm], [-17.20 mm, -114.50 mm], [-15.20 mm, -111.50 mm], [-7.10 mm, -105.50 mm], [-7.50 mm, -14.00 mm], [-7.50 mm, 1.00 mm], [-9.20 mm, 12.00 mm], [-7.20 mm, 38.00 mm]])
+    foot = circle(r: foot_r, center: [0, foot_z])
+    neck = polygon([[2.5 mm, -290 mm], [-5.3 mm, -290 mm], [-10.8 mm, foot_z + 2 mm], [10.8 mm, foot_z + 2 mm]])
+    outline = round(beam + foot + neck, 0.8 mm)
+  }
+  leg = extrude(side_view.outline, thick, both: true)
+  frame screw_side = place(origin: [0, thick / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+  // The leg is a box: solid walls round a hollow core, which prints without supports
+  param skin: length = 2.0 mm in 1..4 mm "Side walls"
+  sketch core_view on xz { core = round(polygon([[9.68 mm, -8.00 mm], [11.59 mm, -25.00 mm], [9.81 mm, -48.00 mm], [8.03 mm, -72.00 mm], [6.70 mm, -110.00 mm], [3.50 mm, -180.00 mm], [0.80 mm, -250.00 mm], [-0.10 mm, -300.00 mm], [-0.10 mm, -317.00 mm], [-3.08 mm, -317.00 mm], [-5.40 mm, -8.00 mm]]), 1.5 mm) }
+  core = cut(core_view, depth: thick - 2 * skin, both: true)
+  sketch head_view on xz { head_core = round(polygon([[-5.40 mm, 7.50 mm], [8.00 mm, 7.50 mm], [8.00 mm, 20.00 mm], [6.20 mm, 27.00 mm], [-4.60 mm, 27.00 mm]]), 1.5 mm) }
+  head_core = cut(head_view, depth: thick - 2 * skin, both: true)
+  // The foot is hollow too, so its smooth shape weighs no more than the open ring did
+  sketch foot_view on xz { foot_core = circle(r: 8 mm, center: [0, foot_z]) + polygon([[-3.2 mm, -292 mm], [0 mm, -292 mm], [7.6 mm, foot_z + 2 mm], [-7.6 mm, foot_z + 2 mm]]) }
+  foot_core = cut(foot_view, depth: thick - 2 * skin, both: true)
+  // A small hole through the foot takes a cord for the pull test
+  sketch eye_view on xz { eye = circle(d: 4 mm, center: [0, foot_z]) }
+  eye = cut(eye_view, depth: thick + 1 mm, both: true)
+  screw_hole = hole(screw_side, at: [0, 0], d: 3.3 mm, depth: thick + 1 mm)
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, thick / 2, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

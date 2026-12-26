@@ -1,5 +1,7 @@
 # TVC Rocket
 
+> **This is the plastic build branch.** The print files, steps and tests are in [`plastic-build`](plastic-build/README.md). The real rocket is on `main`.
+
 A small model rocket that flies up on one motor and lands itself, standing up, on a second one. It aims only for its own launch pad.
 
 **[Fly it in the simulator](https://claude.ai/artifact/UTk67EDin8LmKt1HFb2Z5U)** · **[Open the 3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL)** (both are private until their owner shares them)

@@ -1,0 +1,12 @@
+partdown 3
+part "Dummy tube" {
+  // Test stand-in: a plain open tube, the size and weight of a burnt-out first motor
+  material "PLA"
+  color "#b8876a"
+  made by print(walls: 5, infill: 100)
+  param wall: length = 3.7 mm in 1.2..6 mm "Wall, which sets the weight"
+  sketch plan on xy { tube = circle(r: 14.3 mm) - circle(r: 14.3 mm - wall) }
+  tube = extrude(plan, 114 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

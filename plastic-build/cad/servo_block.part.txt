@@ -1,0 +1,12 @@
+partdown 3
+part "Servo block" {
+  // Test stand-in for a claw servo: a plain block that fills the servo's pocket, with a hole for the claw's pin
+  material "PLA"
+  color "#d9d9d6"
+  made by print(walls: 3, infill: 100)
+  sketch plan on xy { block = rect(26.4 mm, 8 mm, center: [4.2 mm, 0], corner: 0.8 mm) }
+  block = extrude(plan, 16.8 mm, down: true)
+  pin_hole = hole(block.top, at: [0, 0], d: 4 mm, depth: 13 mm)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [0, 4 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+}
