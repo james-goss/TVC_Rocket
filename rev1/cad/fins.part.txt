@@ -11,19 +11,19 @@ part "Drop-off fins" {
   param grip_z: length = -35.3 mm in -42..-30 mm "Collar that the claws hold, middle"
   param blade_t: length = 2.2 mm in 2..6 mm "Leg horn thickness"
 
-  // Sleeve. Its top edge pushes on the heat shield, and the coin stops against the step inside
+  // Sleeve with a solid floor near its top. The first motor pushes on the floor, which is also meant to keep its flame off the landing motor
   sketch sleeve_view on xz {
-    sleeve = polygon([[bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - 4 mm], [19 mm, grip_z - 2 mm], [19 mm, grip_z + 2 mm], [bore_r + wall, grip_z + 5 mm], [bore_r + wall, -1.3 mm], [8.4 mm, -1.3 mm], [8.4 mm, -9.6 mm], [bore_r, -9.6 mm]])
+    sleeve = polygon([[0, -1.3 mm], [0, -11.6 mm], [bore_r, -11.6 mm], [bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - 4 mm], [19 mm, grip_z - 2 mm], [19 mm, grip_z + 2 mm], [bore_r + wall, grip_z + 5 mm], [bore_r + wall, -1.3 mm]])
   }
   sleeve = revolve(sleeve_view, axis: y)
 
-  // Notches for gas and the landing igniter's wires. Their pointed ends print cleanly
-  sketch window_view on yz { window = polygon([[-4.5 mm, 0], [4.5 mm, 0], [4.5 mm, -4 mm], [0, -8.5 mm], [-4.5 mm, -4 mm]]) }
+  // Two crossed grooves over the floor, for gas and the landing igniter's wires. Their pointed ends print cleanly
+  sketch window_view on yz { window = polygon([[-4.5 mm, 0], [4.5 mm, 0], [4.5 mm, -3 mm], [0, -7.5 mm], [-4.5 mm, -3 mm]]) }
   windows_x = cut(window_view)
   windows_y = spin(windows_x, count: 2, step: 90 deg, about: z)
 
   // Four flat fins with straight edges. The leading edge slopes at 45 degrees, so it prints without supports
-  sketch fin_view on xz { fin = polygon([[15.5 mm, -45 mm], [104 mm, -133.5 mm], [104 mm, -207 mm], [15.5 mm, -125.4 mm]]) }
+  sketch fin_view on xz { fin = round(polygon([[-24.5 mm, -5 mm], [106 mm, -135.5 mm], [106 mm, -208.8 mm], [-24.5 mm, -88.6 mm]]), 12 mm) & rect(120 mm, 260 mm, center: [75.5 mm, -110 mm]) }
   fin = extrude(fin_view, fin_t, both: true)
   fins = spin(fin, count: 4, about: z)
 
@@ -43,6 +43,5 @@ part "Drop-off fins" {
 
   frame print_bed = place(origin: [0, 0, -1.3 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame seat = place(origin: [0, 0, -1.3 mm], z: [0, 0, -1], x: [1, 0, 0])
-  frame lid_seat = place(origin: [0, 0, -9.6 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame motor_seat = place(origin: [0, 0, -125.6 mm], z: [0, 0, 1], x: [1, 0, 0])
 }

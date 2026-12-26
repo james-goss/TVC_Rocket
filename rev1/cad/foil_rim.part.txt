@@ -1,8 +1,8 @@
 partdown 3
 part "Foil tape on the tail" {
   bought
-  designation "Aluminium foil tape, up to 0.12 mm thick with its glue"
-  color "#d5d8dc"
+  designation "Black aluminium foil tape, up to 0.12 mm thick with its glue"
+  color "#232529"
   mass 0.5 g
   // One strip round the bottom 10 mm, inside, outside and over the edge
   sketch band_view on xz { band = polygon([[37.48 mm, 3.02 mm], [37.48 mm, 13 mm], [37.6 mm, 13 mm], [37.6 mm, 3 mm], [39.7 mm, 3 mm], [39.7 mm, 13 mm], [39.82 mm, 13 mm], [39.82 mm, 2.88 mm], [37.48 mm, 2.88 mm]]) }

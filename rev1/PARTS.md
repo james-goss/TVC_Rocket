@@ -1,6 +1,6 @@
 # Parts list
 
-60 pieces of 23 kinds, counting both motors and every screw, plus five wires and some tape. About 960 g ready to fly. Weights are estimates until the parts are weighed.
+58 pieces of 22 kinds, counting both motors and every screw, plus five wires and some tape. About 950 g ready to fly. Weights are estimates until the parts are weighed.
 
 **Rev 1 has not had a safety check. Have someone qualified in rocketry check it before building or using it.**
 
@@ -13,7 +13,7 @@ No part needs supports. Dry the PAHT-CF at 80 °C for 8 to 12 hours first.
 | Motor holder. Print this first, as the test piece | 1 | PAHT-CF | Standing up, 5 walls, 100% infill | 20 g |
 | Leg | 4 (same part) | PAHT-CF | On its side, corner to corner, one per plate, 5 walls, 100% infill. Its hollow core is already drawn in | 53 g |
 | Tail, with the leg hinges built in | 1 | PAHT-CF | Standing up, 6 walls, 40% infill | 190 g |
-| Drop-off fins | 1 | PAHT-CF | Top end down, 3 walls, 100% infill, with a brim | 51 g |
+| Drop-off fins | 1 | PAHT-CF | Top end down, 3 walls, 100% infill, with a brim. The solid floor inside keeps the first motor’s flame off the landing motor | 53 g |
 | Body and nose | 1 | ASA Aero, white | Collar down, 3 walls, 100% infill, with a brim. 319 mm tall, and the printer's limit is 325 | 57 g |
 
 That is about 475 g of PAHT-CF and 57 g of ASA Aero. Buy a 1 kg spool of PAHT-CF, so there is plenty for test prints and a spare leg or two. The body must stay carbon-free, or the GPS cannot see the sky.
@@ -31,7 +31,7 @@ Screw holes are drawn at their finished size. Only the steering pivots are opene
 | Heat shield, laser cut 0.8 mm 304 steel | 1 | JLCCNC | 7.8 g |
 | Flight computer, 72 mm round board | 1 | JLCPCB, files in `hardware/flight-controller/fab` | 26 g |
 
-**Buy and measure the servo arms before ordering the claws.** Two sizes on the claw come from the real arm.
+**Print one claw in plastic and try it on a real servo arm before ordering the steel ones.** Two sizes on the claw come from that arm.
 
 ## Buy
 
@@ -42,16 +42,23 @@ Screw holes are drawn at their finished size. Only the steering pivots are opene
 | Aluminium servo arm, 15 tooth, M2 thread 10 mm out | 4 | |
 | MP JET ball links: two packs of 2408, or one pack of 2409 | 4 balls, 4 ends | Must lean 22 degrees each way |
 | M2 threaded rod, 15 mm | 2 | Joins the ball link ends |
-| Shoulder screw, 4 x 4 mm, M3 | 4 | Steering pivots |
+| Shoulder screw, 4 x 4 mm, M3, with a 2 mm hex socket | 4 | Steering pivots |
 | M3 x 25 button head screw | 4 | Leg hinges |
 | M2 x 6 pan head screw | 10 | |
 | M2 fibreglass (G10) washer | 2 | Behind the heat shield |
 | Nitrile O-ring, 70 x 3 mm | 1 | Opens all four legs. Look at it before every flight |
-| 10 cent coin | 2 | Metal discs that take the heat |
 | 2S LiPo, about 300 mAh, 45 x 17 x 12 mm | 1 | Must supply all four servos at once |
 | Arming pin, 4 mm, with a red tag | 1 | |
 | Servo extension lead, 200 mm | 2 | Claw servos. Their own 100 mm leads do not reach the board |
 | Servo extension lead, 100 mm | 2 | Steering servos |
 | Two-core silicone wire, 24 AWG, 350 mm | 1 | Landing igniter |
 
-Also: 300 °C silicone, aluminium foil tape (tail rim and lower legs), 24 mm masking tape, medium threadlocker, double-sided foam tape and a hook-and-loop strap.
+Every wire is off the shelf. There are no custom cables.
+
+Also: black aluminium foil tape (the tail’s bottom edge and the lower legs), 24 mm masking tape, medium threadlocker, double-sided foam tape and a hook-and-loop strap.
+
+## Tools
+
+A small Phillips screwdriver, a 2 mm hex key, small pliers, a 4 mm drill bit turned by hand, a charger for the battery, and a fire extinguisher.
+
+The flight computer is meant to centre the servos, so there is no servo tester to buy. That start-up software still has to be written for the board.

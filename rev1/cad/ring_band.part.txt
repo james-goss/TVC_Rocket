@@ -3,7 +3,7 @@ part "Rubber ring" {
   bought
   designation "O-ring, nitrile rubber, 70 x 3 mm"
   material "nitrile rubber" (density: 0.0013 g/mm3)
-  color "#D85A30"
+  color "#1b1c1e"
   mass 2 g
   // One ring stretched round the heads of all four legs. It is drawn as it sits when they are folded
   sketch plan on xy(-1.5 mm) { band = round(polygon([[49.01 mm, 36.96 mm], [36.96 mm, 49.01 mm], [-36.96 mm, 49.01 mm], [-49.01 mm, 36.96 mm], [-49.01 mm, -36.96 mm], [-36.96 mm, -49.01 mm], [36.96 mm, -49.01 mm], [49.01 mm, -36.96 mm]]), 1.4 mm) - polygon([[46.01 mm, 35.72 mm], [35.72 mm, 46.01 mm], [-35.72 mm, 46.01 mm], [-46.01 mm, 35.72 mm], [-46.01 mm, -35.72 mm], [-35.72 mm, -46.01 mm], [35.72 mm, -46.01 mm], [46.01 mm, -35.72 mm]]) }

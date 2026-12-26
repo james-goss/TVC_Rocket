@@ -1,7 +1,7 @@
 partdown 3
 part "Shoulder screw" {
   bought
-  designation "Shoulder screw, 4 mm shoulder x 4 mm, M3 x 5"
+  designation "Shoulder screw, 4 mm shoulder x 4 mm, M3 x 5, 2 mm hex socket"
   material "304 stainless"
   color "#7d8388"
   param shoulder: length = 4 mm in 4..10 mm "Shoulder length"

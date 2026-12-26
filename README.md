@@ -9,14 +9,14 @@ A small model rocket that flies up on one motor and lands itself, standing up, o
 <img src="rev1/pictures/landed.png" height="420" alt="Landed: four legs open, fins dropped">
 </p>
 
-**Rev 1 is ready to print and test on the ground. It is not ready to fly.** Nothing has been built yet, and every number here comes from a computer. Have someone qualified in rocketry check it first. See [before it flies](#before-it-flies).
+**Rev 1 is ready to print as a ground test piece, with no motors in it. It is not ready to fly.** Nothing has been built yet, and every number here comes from a computer. Have someone qualified in rocketry check it first. See [before it flies](#before-it-flies).
 
 ## How it works
 
-1. **Up.** The first motor lifts it about 55 m. The fins steady it and hold the legs folded.
+1. **Up.** The first motor lifts it about 57 m. The fins steady it and hold the legs folded.
 2. **Drop.** As it starts to fall, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
 3. **Down.** The second motor lights. It tilts to steer, and the claws close into its flame to control the push.
-4. **Land.** It touches down at about 0.8 m/s.
+4. **Land.** It touches down at about 0.8 m/s, with about the same again sideways.
 
 | Steering and claws | Wiring | Cut in half |
 |:---:|:---:|:---:|
@@ -32,13 +32,13 @@ Both flown in the same simulator on the same 720 days, with wind from 0 to 7 m/s
 |---|---|---|
 | Landed well | 67% | **99%** |
 | Landed well in 5 to 7 m/s wind | 43% | **98%** |
-| Typical touchdown speed | 2.2 m/s | **0.8 m/s** |
+| Typical touchdown speed, straight down | 2.2 m/s | **0.8 m/s** |
 | Typical distance from the pad | 16 m | **7 m** |
-| Typical height | 53 m | **55 m** |
-| Pieces, counting every screw but not wires or tape | about 150 | **60** |
+| Typical height | 53 m | **57 m** |
+| Pieces, counting every screw but not wires or tape | about 150 | **58** |
 | Printed parts | 16 | **8** |
 
-It is 639 mm tall, 79.5 mm across and about 960 g ready to fly.
+It is 639 mm tall, 79.5 mm across and about 950 g ready to fly.
 
 ## Build it
 
@@ -46,16 +46,18 @@ It is 639 mm tall, 79.5 mm across and about 960 g ready to fly.
 - **Order:** two steel claws, one aluminium ring, one steel heat shield and the circuit board.
 - **Buy:** two Estes F15-0 motors per flight, four KST X08H Plus servos, four servo extension leads, a small battery and screws.
 
-The full list is in [PARTS.md](rev1/PARTS.md). The 25 assembly steps are in the Build it tab of the [3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL).
+The full list is in [PARTS.md](rev1/PARTS.md). The 29 assembly steps are in the Build it tab of the [3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL).
 
 ## Before it flies
 
-1. **Someone qualified checks it**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
-2. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.
-3. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.
-4. **Check the circuit board.** Someone who knows electronics should look at it before it is ordered.
-5. **Move the flight software onto the board.** So far it only runs in the simulator.
-6. **Pick a calm day, on open ground, with everyone well back.** There is no parachute, so a failed landing is a crash. Check the launch rules with a local rocketry club first.
+1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 950 g. It is also not sold for landing. Someone qualified has to say whether it can fly at all.
+2. **Fix the dropped fins.** They fall too close to the rocket, and the simulator does not count a bump. See the weak spots in the review.
+3. **Someone qualified checks everything**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
+4. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.
+5. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.
+6. **Check the circuit board.** Someone who knows electronics should look at it before it is ordered.
+7. **Move the flight software onto the board.** So far it only runs in the simulator. It also has to hold all four servos at their middle when it switches on, and beep once the arming pin is out: the build guide counts on both.
+8. **Fly in 5 m/s of wind or less, on level, open ground, with everyone well back.** Stronger wind and sloping ground cause most of the hard landings. There is no parachute, so a failed landing is a crash. Check the launch rules with a local rocketry club first.
 
 The numbers and the weak spots are in [REVIEW.md](rev1/REVIEW.md).
 

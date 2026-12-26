@@ -69,21 +69,17 @@ assembly "Landing rocket" {
 
   // First motor and drop-off fins
   use fins = part("fins.part")
-  use sleeve_lid = part("coin.part")
   use first_motor = part("motor.part")
   joint fall = prismatic(holder.drop, fins.seat, same_way: true, limit: 0..400 mm)
-  joint lid_in = fixed(fins.lid_seat, sleeve_lid.top_face, same_way: true)
   joint first_motor_in = fixed(fins.motor_seat, first_motor.base, same_way: true)
 
   // Electronics and body
-  use hub_lid = part("coin.part")
   use board = part("board.part")
   use board_screw = part("screw.part", length: 6 mm, copies: 3)
   use battery = part("battery.part")
   use body = part("body.part")
   use joint_screw = part("screw.part", length: 6 mm, copies: 3)
   use arming_pin = part("arming_pin.part")
-  joint hub_lid_on = fixed(tail.lid_seat, hub_lid.top_face, same_way: true)
   joint board_in = fixed(tail.board_seat, board.seat, same_way: true)
   joint board_screw_in = fixed(tail.board_screws, board_screw.seat, same_way: true)
   use foam = part("foam.part")
@@ -115,15 +111,13 @@ assembly "Landing rocket" {
   joint landing_igniter_in = fixed(landing_motor.base, landing_igniter.seat, same_way: true)
   joint first_igniter_in = fixed(first_motor.base, first_igniter.seat, same_way: true)
 
-  // Tapes and glue
+  // Tapes
   use foil_rim = part("foil_rim.part")
   use foil_leg = part("foil_leg.part", copies: 4)
-  use silicone = part("silicone.part")
   use landing_wrap = part("motor_wrap.part")
   use first_wrap = part("motor_wrap.part")
   joint foil_rim_on = fixed(tail.rim, foil_rim.seat, same_way: true)
   joint foil_legs_on = fixed(leg.hinge, foil_leg.hinge, same_way: true)
-  joint silicone_on = fixed(tail.lid_seat, silicone.seat, same_way: true)
   joint landing_wrap_on = fixed(landing_motor.wrap, landing_wrap.seat, same_way: true)
   joint first_wrap_on = fixed(first_motor.base, first_wrap.seat, same_way: true)
 

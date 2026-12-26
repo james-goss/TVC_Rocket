@@ -12,8 +12,8 @@ part "Body and nose" {
   let q = (outer_r * outer_r + nose_l * nose_l) / (2 * outer_r)
   // The nose: a circle's arc that leaves the body smoothly, with a small round tip
   sketch wall_view on xz {
-    outside = path([0, 187 mm], line([37.9 mm, 187 mm]), line([37.9 mm, 203.6 mm]), line([39.3 mm, 205 mm]), line([outer_r, 205 mm]), line([outer_r, nose_z]), arc([4 mm, nose_z + sqrt(q * q - (q - outer_r + 4 mm) * (q - outer_r + 4 mm))], radius: q, way: ccw), arc([0, nose_z + nose_l - 2.6 mm], radius: 4.4 mm, way: ccw))
-    inside = path([0, 180 mm], line([36.4 mm, 180 mm]), line([36.4 mm, 207 mm]), line([outer_r - wall, 211 mm]), line([outer_r - wall, nose_z]), arc([2.5 mm, nose_z + sqrt((q - wall) * (q - wall) - (q - outer_r + 2.5 mm) * (q - outer_r + 2.5 mm))], radius: q - wall, way: ccw), line([0, nose_z + nose_l - 4.6 mm]))
+    outside = path([0, 187 mm], line([37.9 mm, 187 mm]), line([37.9 mm, 203.6 mm]), line([39.3 mm, 205 mm]), line([outer_r, 205 mm]), line([outer_r, nose_z]), arc([5.413 mm, nose_z + 113.499 mm], radius: 204.998 mm, way: ccw), arc([0, nose_z + 116.400 mm], radius: 6.5 mm, way: ccw))
+    inside = path([0, 180 mm], line([36.4 mm, 180 mm]), line([36.4 mm, 207 mm]), line([outer_r - wall, 211 mm]), line([outer_r - wall, nose_z]), arc([4.414 mm, nose_z + 112.834 mm], radius: 203.798 mm, way: ccw), arc([0, nose_z + 115.200 mm], radius: 5.3 mm, way: ccw))
     half = outside - inside
   }
   skin = revolve(wall_view, axis: y)

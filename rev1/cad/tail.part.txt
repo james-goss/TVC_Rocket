@@ -5,7 +5,7 @@ part "Tail" {
   made by print(walls: 6, infill: 40) then drill
   // Heights are measured up from the end of the landing motor's nozzle. It prints standing up
   // One tube carries everything: the steering ring and its servos below, then a cone, then the four legs and the flight computer
-  // The cone is the wall between motor and electronics. It leans at 45 degrees, so it needs no supports
+  // The cone is the wall between motor and electronics. It leans at 45 degrees, so it needs no supports, and its tip is twice as thick, against the landing motor's last puff
   param outer_r: length = 39.7 mm in 39..41 mm "Outside radius"
   param thin: length = 1.26 mm in 1.2..2.8 mm "Wall"
   param top_z: length = 117 mm in 112..125 mm "Where the legs start"
@@ -68,7 +68,7 @@ part "Tail" {
   let head_y = slot_w / 2 + cheek_t
 
   sketch wall_view on xz {
-    wall = polygon([[38.1 mm, 112.4 mm], [outer_r, 112.4 mm], [outer_r, 204.8 mm], [39.1 mm, 204.8 mm], [38.1 mm, 203.8 mm], [38.1 mm, 186.5 mm], [outer_r - wall_t, 184 mm], [outer_r - wall_t, 115.2 mm], [0, 153.3 mm], [0, 150.5 mm]])
+    wall = polygon([[38.1 mm, 112.4 mm], [outer_r, 112.4 mm], [outer_r, 204.8 mm], [39.1 mm, 204.8 mm], [38.1 mm, 203.8 mm], [38.1 mm, 186.5 mm], [outer_r - wall_t, 184 mm], [outer_r - wall_t, 115.2 mm], [12 mm, 141.3 mm], [12 mm, 144.5 mm], [0, 156.5 mm], [0, 150.5 mm]])
   }
   wall = revolve(wall_view, axis: y)
 
@@ -77,7 +77,7 @@ part "Tail" {
   sketch leg_beam_view on leg_plane { leg_beam = polygon([[2 mm, hub_top], [39 mm, 112 mm], [39 mm, hub_top]]) }
   leg_beam = extrude(leg_beam_view, slot_w + 2 * beam_t, both: true)
   // The hinge block leans out of the tail in one smooth brace. It is lower on the inside, so the rubber ring can pass over it, and the step outside stops the ring sliding off
-  sketch cheek_view on leg_plane { cheek = polygon([[38.2 mm, 66 mm], [39.6 mm, 66 mm], [40.4 mm, 76 mm], [49 mm, 100.3 mm], [reach, 91 mm + reach - 39.7 mm], [reach, floor_z + 19 mm], [reach - 5 mm, floor_z + 24 mm], [65 mm, floor_z + 24 mm], [61.5 mm, floor_z + 20.5 mm], [43 mm, floor_z + 20.5 mm], [37 mm, floor_z + 26.5 mm]]) }
+  sketch cheek_view on leg_plane { cheek = path([38.2 mm, 63 mm], line([39.6 mm, 63 mm]), spline([[42.4 mm, 80.8 mm], [50.2 mm, 100.2 mm], [60.3 mm, 113.1 mm], [70.4 mm, 123.3 mm]]), spline([[74.4 mm, 128.5 mm], [75.4 mm, 134.1 mm], [72.9 mm, 139.3 mm], [68.0 mm, 141 mm]]), line([65 mm, 141 mm]), line([61.5 mm, floor_z + 20.5 mm]), line([43 mm, floor_z + 20.5 mm]), line([37 mm, floor_z + 26.5 mm])) }
   cheek = extrude(cheek_view, slot_w + 2 * cheek_t, both: true)
   beams = spin(leg_beam + cheek, count: 4, about: z)
 
@@ -123,8 +123,6 @@ part "Tail" {
   frame servo_screws_c = place(origin: [servo_x - 4.3 mm, -servo_y - 0.5 mm, 69.8 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame servo_screws_d = place(origin: [servo_x - 4.3 mm, -servo_y - 0.5 mm, 43.3 mm], z: [0, -1, 0], x: [1, 0, 0])
   frame body_seat = place(origin: [0, 0, 205 mm], z: [0, 0, 1], x: [1, 0, 0])
-  // The disc rests in the cone by its rim, so it centres itself
-  frame lid_seat = place(origin: [0, 0, 138.68 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame legs = spin(place(origin: [48 mm * cos(45 deg), 48 mm * sin(45 deg), hinge_z], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0]), count: 4, about: z)
   frame leg_screws = spin(place(origin: [48 mm * cos(45 deg) + (head_y - 1.4 mm) * sin(45 deg), 48 mm * sin(45 deg) - (head_y - 1.4 mm) * cos(45 deg), hinge_z], z: [sin(45 deg), -cos(45 deg), 0], x: [cos(45 deg), sin(45 deg), 0]), count: 4, about: z)
   frame rubber_ring = place(origin: [0, 0, 140.14 mm], z: [0, 0, 1], x: [1, 0, 0])

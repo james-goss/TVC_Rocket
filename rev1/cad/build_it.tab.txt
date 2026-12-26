@@ -13,7 +13,7 @@
   {
    "name": "Servo extension leads, 200 mm",
    "count": 2,
-   "note": "For the claw servos: their own 100 mm leads don’t reach the flight computer."
+   "note": "For the claw servos: their own 100 mm leads don’t reach the flight computer. Off the shelf, 3-pin servo plugs: no custom cables."
   },
   {
    "name": "Servo extension leads, 100 mm",
@@ -22,14 +22,10 @@
   },
   {
    "name": "Two-core silicone wire, 24 AWG, 350 mm",
-   "note": "The landing igniter’s lead."
+   "note": "The landing igniter’s lead. Bare both ends: one goes in a screw terminal, the other is twisted onto the igniter."
   },
   {
-   "name": "High-temperature silicone, 300 °C",
-   "note": "Sticks a 10-cent coin inside the tail."
-  },
-  {
-   "name": "Aluminium foil tape",
+   "name": "Black aluminium foil tape",
    "note": "Heat protection on the tail’s rim and the legs’ lower ends. It stays on: patch it only if it burns."
   },
   {
@@ -55,27 +51,24 @@
   }
  ],
  "tools": [
-  "Calipers",
-  "Servo tester",
-  "4 mm drill bit, turned by hand",
   "Small Phillips screwdriver",
-  "2 mm hex key, and one for the shoulder screws",
-  "Long bent-nose pliers",
+  "2 mm hex key",
+  "Small pliers",
+  "4 mm drill bit, turned by hand",
   "Charger for the 2-cell battery",
   "Fire extinguisher"
  ],
  "before": [
   {
-   "title": "Buy and measure the servo arms",
-   "note": "Buy the servos, arms and ball links (MP JET 2408, two packs of 2, or 2409, one pack of 6) first.\nLean a link on its ball: it must go 22 degrees each way.\nMeasure the round hub under an arm, and the small hole near its end. Before you order the claws, set their bore 0.2 mm bigger than the hub, and their peg 0.1 mm bigger than the small hole.",
+   "title": "Try one claw in plastic first",
+   "note": "Buy the servos, arms and ball links (MP JET 2408, two packs of 2, or 2409, one pack of 6) first.\nLean a link on its ball: it must go 22 degrees each way.\nPrint one claw in the carbon nylon. The round hub under a servo arm must slide into its big hole, and its peg into the arm’s small hole, with no wobble.\nIf not, change those two sizes by 0.1 mm and print again. Only then order the steel ones.",
    "do": {
-    "tool": "calipers",
+    "tool": "printer_3d",
     "scrap": [
-     "7 mm",
-     "4.5 mm",
-     "steel"
-    ],
-    "on": "all"
+     "30 mm",
+     "20 mm",
+     "plastic"
+    ]
    }
   },
   {
@@ -199,7 +192,7 @@
    "steps": [
     {
      "title": "Print the four legs flat",
-     "note": "Each lies on its side, with no supports, so the layers run along the leg.\nThe leg is a box with solid walls round a hollow core. Keep the 100% infill setting: the hollow is already drawn in.\nThey’re 390 mm long, so turn them to lie corner to corner on the bed.\nTest each one before you use it, and wear glasses. Clamp its top end and tie a cord through the hole in the foot. Hang 3.5 kg the way the leg opens, then 2 kg sideways. That’s about the push of a hard landing. If it cracks, don’t use it.",
+     "note": "Each lies on its side, with no supports, so the layers run along the leg.\nThe leg is a box with solid walls round a hollow core. Keep the 100% infill setting: the hollow is already drawn in.\nThey’re 390 mm long, so turn them to lie corner to corner on the bed.\nTest each one before you use it, and wear glasses. Clamp its top end and tie a cord, 3 mm or thinner, through the hole in the foot. Hang 3.5 kg the way the leg opens, then 2 kg sideways. That’s about the push of a hard landing. If it cracks, don’t use it.",
      "do": {
       "tool": "printer_3d"
      }
@@ -243,10 +236,13 @@
  ],
  "steps": [
   {
-   "title": "Centre the two steering servos",
-   "note": "Plug each one into the servo tester and set it to 1500.\nLeave the shaft there until its arm is on.",
+   "title": "Centre the four servos",
+   "note": "Plug all four into the flight computer, then plug in the battery. No motor or igniter anywhere near.\nIt’s meant to hold each servo at its middle, 1500, at switch-on. That start-up software still has to be written for the board, so test it first.\nLeave them plugged in until their arms are on.",
    "show": [
-    "steer_servo"
+    "steer_servo",
+    "claw_servo",
+    "board",
+    "battery"
    ]
   },
   {
@@ -296,38 +292,20 @@
    ]
   },
   {
-   "title": "Stick a coin inside the tail",
-   "note": "Hold the tail upside down and drop a 10-cent coin into the cone. It centres itself. Stick it with the high-temperature silicone.\nIt’s meant to shield the electronics from the landing motor’s last puff.",
-   "moves": [
-    {
-     "add": "hub_lid",
-     "on": "tail",
-     "from": "-z",
-     "glue": true
-    },
-    {
-     "add": "silicone",
-     "on": "hub_lid",
-     "from": "-z",
-     "glue": true
-    }
-   ]
-  },
-  {
-   "title": "Tape the tail’s bottom rim",
-   "note": "Wrap foil tape over the bottom 10 mm, inside, outside and over the edge.\nKeep it off the two flat pads inside, and off their screw holes: the steering ring runs only 0.15 mm from them.",
+   "title": "Wrap tape round the tail’s bottom edge",
+   "note": "The edge is part of the tail, so nothing is glued on here. This is just foil tape that shields it from the flame.\nCover the bottom 10 mm, inside, outside and over the edge.\nKeep it off the two flat pads inside, and off their screw holes: the steering ring runs only 0.15 mm from them.",
    "moves": [
     {
      "add": "foil_rim",
      "on": "tail",
      "from": "-z",
-     "glue": true
+     "with": "tape"
     }
    ]
   },
   {
    "title": "Fit the balls and claw servos",
-   "note": "Screw the other two balls into the holder. Stop when the base touches: the thread is only nylon.\nSlide each servo in sideways, motor end first. Nothing gets cut.\nTuck its wire out through the notch at the bottom, so the heat shield can’t pinch it, and tape it up the side of the holder.\nOne of the servo’s own screws holds each, through the ear at the top.",
+   "note": "Screw the other two balls into the holder. Stop when the base touches: the thread is only nylon.\nSlide each servo in sideways, motor end first. Nothing gets cut.\nUnplug it for this, and plug it back in after. Tuck its wire out through the notch at the bottom, so the heat shield can’t pinch it, and tape it up the side of the holder.\nOne of the servo’s own screws holds each, through the ear at the top.",
    "moves": [
     {
      "add": "holder_ball",
@@ -400,7 +378,7 @@
   },
   {
    "title": "Lock the claws on",
-   "note": "Set each servo to 1500 on the tester. Hold the claw half open, then push the arm through its bore onto the nearest tooth. The peg on the claw goes into the arm’s small hole.\nFit the servo’s centre screw. It pulls the arm down onto the peg, which is a cone, so there’s no rattle.\nOn the other side, one M2 screw. Turn it in until the claw stops moving, then back a quarter turn, so it swings freely.",
+   "note": "With the servo still held at its middle, hold the claw half open, then push the arm through its bore onto the nearest tooth. The peg on the claw goes into the arm’s small hole.\nFit the servo’s centre screw. It pulls the arm down onto the peg, which is a cone, so there’s no rattle.\nOn the other side, one M2 screw. Turn it in until the claw stops moving, then back a quarter turn, so it swings freely.",
    "moves": [
     {
      "add": "claw_arm[0]",
@@ -434,7 +412,7 @@
   },
   {
    "title": "Hang the holder in the ring",
-   "note": "Lower the ring over the holder, notches down. The plain 4 mm holes go to the holder’s two posts.\nTighten until the shoulder seats, and no further: the thread is nylon.\nThen press each rod’s lower end onto its ball until it clicks. The two steering servos now hang from the rods.",
+   "note": "This lets the landing motor tilt every way, which is how the rocket steers.\nLower the ring over the holder, notches down. The plain 4 mm holes go to the holder’s two posts.\nTighten until the shoulder seats, and no further: the thread is nylon.",
    "moves": [
     {
      "add": "ring",
@@ -458,46 +436,80 @@
    ]
   },
   {
-   "title": "Slide the steering unit into the tail",
-   "note": "Plug an extension onto each servo lead first: 200 mm for the claws, 100 mm for the steering. Tape over each joint, and label both ends.\nFeed all four, and the landing igniter’s lead, up through the two slots in the cone.\nHold both steering servos in against the motor holder, and push everything up from below.\nOnce their ears pass the upper beams, slide each servo out against the wall, toward the side its arm is on.",
+   "title": "Clip the steering servos to the holder",
+   "note": "Each servo pushes and pulls the holder through its rod.\nPress the rod’s lower end onto the ball on the holder until it clicks. There’s one ball on each side, so one servo hangs on each side.\nBoth servos now hang loose from their rods. That’s right: the tail’s wall will hold them later.",
    "moves": [
     {
-     "add": "holder",
-     "on": "tail",
-     "from": "-z"
-    },
-    {
      "add": "steer_servo[0]",
-     "on": "tail",
-     "from": "-z"
+     "on": "holder_ball[0]",
+     "from": "+x",
+     "by": "snap"
     },
     {
      "add": "steer_servo[1]",
-     "on": "tail",
-     "from": "-z"
+     "on": "holder_ball[1]",
+     "from": "+x",
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Plug an extension onto each servo",
+   "note": "The flight computer sits above the tail, so the servo leads need to be longer.\nThe two 200 mm leads go on the claw servos, and the two 100 mm leads on the steering servos.\nWrap tape round each joint, so it can’t pull apart, and label both ends: claw 1, claw 2, steer 1, steer 2.\nTape the igniter’s two-core wire up the holder, with its bare end at the bottom.",
+   "moves": [
+    {
+     "add": "claw_lead_a",
+     "on": "claw_lead[0]",
+     "from": "+z"
     },
     {
-     "add": [
-      "claw_lead_a",
-      "steer_lead_a",
-      "igniter_lead"
-     ],
-     "on": "tail",
-     "from": "-z"
+     "add": "claw_lead_b",
+     "on": "claw_lead[1]",
+     "from": "+z"
     },
     {
-     "add": [
-      "claw_lead_b",
-      "steer_lead_b"
-     ],
+     "add": "steer_lead_a",
+     "on": "steer_servo[0]",
+     "from": "+z"
+    },
+    {
+     "add": "steer_lead_b",
+     "on": "steer_servo[1]",
+     "from": "+z"
+    },
+    {
+     "add": "igniter_lead",
+     "on": "igniter_lead_low",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Thread the five wires through the tail",
+   "note": "Inside the tail is a cone with two slots. It keeps the flame away from the electronics, and the wires pass through the slots.\nFrom below, push one claw wire, one steering wire and the igniter’s wire up through one slot, and the other two through the other.\nPull them through from the top as the unit comes near.",
+   "show": [
+    "tail",
+    "claw_lead_a",
+    "claw_lead_b",
+    "steer_lead_a",
+    "steer_lead_b",
+    "igniter_lead"
+   ]
+  },
+  {
+   "title": "Push the unit up into the tail",
+   "note": "Hold both steering servos in against the holder, and push everything straight up from below.\nPull the slack in the wires up as you go, so none gets trapped.\nStop when the ring’s two screw holes line up with the two holes near the tail’s bottom edge.",
+   "moves": [
+    {
+     "add": "holder",
      "on": "tail",
      "from": "-z"
     }
    ]
   },
   {
-   "title": "Screw it in from outside",
-   "note": "Two shoulder screws hold the ring. Stop when the shoulder seats.\nThe servos’ own screws go in through the holes in the tail’s wall. No threadlocker: it attacks some plastics.\nLeave 10 mm of slack in each claw wire below the cone. Then tilt the holder 10 degrees each way: nothing may touch, and no wire may pull or rub.",
+   "title": "Screw in the ring",
+   "note": "These two screws carry the holder. It tilts on them.\nPut one in from each side, through the tail and into the ring. Stop when the shoulder seats.",
    "moves": [
     {
      "add": "ring_screws[0]",
@@ -512,7 +524,13 @@
      "from": "-x",
      "by": "screw",
      "with": "hex_key"
-    },
+    }
+   ]
+  },
+  {
+   "title": "Screw the steering servos to the wall",
+   "note": "Slide each servo outwards until it lies flat against the tail’s wall. Its two ears line up with two small holes.\nTwo of the servo’s own screws hold each one, from outside. No threadlocker: it attacks some plastics.",
+   "moves": [
     {
      "add": [
       "steer_screw[0]",
@@ -533,6 +551,17 @@
      "by": "screw",
      "with": "screwdriver"
     }
+   ]
+  },
+  {
+   "title": "Check that the motor holder tilts freely",
+   "note": "Unplug the servos first.\nTilt the holder 10 degrees each way by hand. Nothing may touch, and no wire may pull or rub.\nLeave 10 mm of slack in each claw wire below the cone.",
+   "show": [
+    "holder",
+    "ring",
+    "rod",
+    "steer_servo",
+    "claw_lead"
    ]
   },
   {
@@ -623,7 +652,7 @@
   },
   {
    "title": "Roll on the rubber ring",
-   "note": "One O-ring, 70 x 3 mm, opens all four legs.\nRoll it down over the body’s end and drop it into the notch above each leg’s screw.\nStick foil tape round the last 100 mm of each leg.\nHold the rocket up and tape a 20-cent and a 10-cent coin (17 g) on each foot. Every leg must snap open and stay there. If one sags, look for something rubbing.\nLook at the ring before each flight. Fit a new one if it’s cracked or sticky, and at least every ten flights.",
+   "note": "One O-ring, 70 x 3 mm, opens all four legs.\nRoll it down over the body’s end and drop it into the notch above each leg’s screw.\nStick black foil tape round the last 100 mm of each leg. Black takes in more heat than silver, so look at it after the first test firing.\nHold the rocket up and tape a 17 g weight on each foot, such as twelve M3 x 25 screws. Every leg must snap open and stay there. If one sags, look for something rubbing.\nLook at the ring before each flight. Fit a new one if it’s cracked or sticky, and at least every ten flights.",
    "moves": [
     {
      "add": "rubber_ring",
@@ -724,7 +753,7 @@
   },
   {
    "title": "Push in the arming pin",
-   "note": "It slides over the switch’s lever and holds it down: pin in is safe, pin out is armed.\nCheck with a meter that it really switches.\nIt stays in whenever a motor is fitted. Pull it only on the pad, with everyone clear.",
+   "note": "It slides over the switch’s lever and holds it down: pin in is safe, pin out is armed.\nWith no motor or igniter fitted, plug in the battery and pull the pin: it’s meant to beep. Push it in: the beep must stop.\nIt stays in whenever a motor is fitted. Pull it only on the pad, with everyone clear.",
    "moves": [
     {
      "add": "arming_pin",
@@ -735,11 +764,11 @@
   },
   {
    "title": "Test on the ground before flying",
-   "note": "Nothing here has flown yet.\nHave someone qualified in rocketry check the build and your plan.\nFire the claws, the coin and one leg on a test stand first.\nWeigh the push on the stand with the claws open, then shut. Shut should leave about 15% of it. Up to 28% still lands well in the simulator. If more gets past, don’t fly it: the claws need changing first."
+   "note": "Nothing here has flown yet.\nHave someone qualified in rocketry check the build and your plan.\nFire the first motor against the floor in the fins, and the claws and one leg, on a test stand first. If the floor burns more than 1 mm deep, don’t fly it.\nWeigh the push on the stand with the claws open, then shut. Shut should leave about 15% of it. Up to 28% still lands well in the simulator. If more gets past, don’t fly it: the claws need changing first."
   },
   {
    "title": "Launch day: set up the site",
-   "note": "Use a stand with an open hole or an angled deflector under the motor, never a flat plate.\nLand on bare or wet ground: dry grass will light.\nHave the extinguisher ready, and never fly on a fire-ban day.\nFold and let go of all four legs: they must snap fully open."
+   "note": "Fly in 5 m/s of wind or less, on a level field such as a sports oval. Stronger wind and sloping ground cause most of the hard landings in the simulator.\nUse a stand with an open hole or an angled deflector under the motor, never a flat plate.\nLand on bare or wet ground: dry grass will light.\nHave the extinguisher ready, and never fly on a fire-ban day.\nFold and let go of all four legs: they must snap fully open."
   },
   {
    "title": "Load the landing motor",
@@ -780,13 +809,8 @@
   },
   {
    "title": "Load the first motor in the fins",
-   "note": "Drop a 10-cent coin in first, up against the step.\nThen the motor, nozzle down, with one wrap of tape so it’s snug.\nThe coin is meant to stop it lighting the landing motor.",
+   "note": "Look at the solid floor inside first. It’s meant to stop this motor lighting the landing motor. If any pit in it is deeper than 1 mm, print new fins.\nPut one wrap of tape round the motor so it’s snug, and push it in, nozzle down, until it stops against the floor.",
    "moves": [
-    {
-     "add": "sleeve_lid",
-     "on": "fins",
-     "from": "-z"
-    },
     {
      "add": [
       "first_motor",
@@ -858,7 +882,6 @@
   "first_igniter",
   "foil_rim",
   "foil_leg",
-  "silicone",
   "foam"
  ]
 }
