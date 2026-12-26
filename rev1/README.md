@@ -28,8 +28,8 @@ rev1/sim/tvc_sim rev1/config/original.cfg montecarlo 200
 ## How it steers
 
 1. **Climb nearly straight up.** It leans at most 8 degrees, a little into the wind. It works out the wind from the sideways push it feels, so nothing is typed in.
-2. **Brake early, then settle.** The landing burn slows it to about 0.7 m/s by 0.6 m up and holds that to the grass.
-3. **Stop the drift, don't chase the pad.** It lands upright near the pad instead of leaning hard to hit the middle, and keeps 3 m clear of its own dropped fins.
+2. **Brake early, then settle.** The landing burn slows it to about 0.5 to 0.7 m/s by 0.6 m up and holds that to the grass.
+3. **Stop the drift, don't chase the pad.** It cancels the sideways slide within about half a second, lands upright near the pad instead of leaning hard to hit the middle, and keeps 3 m clear of its own dropped fins.
 4. **The claws correct themselves** by comparing the push they feel with the push they asked for.
 5. **The motor never tilts more than 10 degrees**, or it would hit the tail.
 

@@ -14,9 +14,9 @@ A small model rocket that flies up on one motor and lands itself, standing up, o
 ## How it works
 
 1. **Up.** The first motor lifts it about 57 m. The fins steady it and hold the legs folded.
-2. **Drop.** As it starts to fall, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
+2. **Drop.** Just before the top, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
 3. **Down.** The second motor lights. It tilts to steer, and the claws close into its flame to control the push.
-4. **Land.** It touches down at about 0.8 m/s, with about the same again sideways.
+4. **Land.** It touches down at about 0.9 m/s, counting the sideways part.
 
 | Steering and claws | Wiring | Cut in half |
 |:---:|:---:|:---:|
@@ -31,7 +31,7 @@ Both flown in the same simulator on the same 720 days, with wind from 0 to 7 m/s
 | | Original | Rev 1 |
 |---|---|---|
 | Landed well | 67% | **99%** |
-| Landed well in 5 to 7 m/s wind | 43% | **98%** |
+| Landed well in 5 to 7 m/s wind | 43% | **99%** |
 | Typical touchdown speed, straight down | 2.2 m/s | **0.8 m/s** |
 | Typical distance from the pad | 16 m | **7 m** |
 | Typical height | 53 m | **57 m** |
@@ -50,8 +50,8 @@ The full list is in [PARTS.md](rev1/PARTS.md). The 29 assembly steps are in the 
 
 ## Before it flies
 
-1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 950 g. It is also not sold for landing. Someone qualified has to say whether it can fly at all.
-2. **Fix the dropped fins.** They fall too close to the rocket, and the simulator does not count a bump. See the weak spots in the review.
+1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 950 g. It is also not sold for landing. A better first motor, the AeroTech E30, is in the review. Someone qualified has to approve the motors either way.
+2. **Drop-test the plastic build.** With no motors, check that all four legs open and the fins fall clear without catching. In the simulator they tap the rocket in about 4 flights in 10.
 3. **Someone qualified checks everything**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
 4. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.
 5. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.

@@ -61,7 +61,7 @@ Commands FlightComputer::update(const SensorData& data) {
             break;
 
         case FlightState::Coast:
-            if (cfg.lab_fin_ctrl > 0) steer(data, Vec3{0, 0, 1}, cmd);
+            if (cfg.lab_fin_ctrl > 0) steer(data, cfg.lab_gd_cl > 0 && velocity.z > cfg.lab_gd_cv ? climbGuide(data) : Vec3{0, 0, 1}, cmd);
             // Past the top and starting to fall: let the legs go while the air is still slow enough for their springs
             if (velocity.z < -cfg.leg_release_speed && cfg.lab_sep_hold <= 0) sleeve_dropped = true;
             if (cfg.lab_leg_alt <= 0 && (velocity.z < -cfg.leg_release_speed || cfg.lab_release_at_burnout > 0)) releaseLegs();
@@ -262,7 +262,7 @@ void FlightComputer::steer(const SensorData& data, Vec3 target, Commands& cmd) {
         if (state == FlightState::Boost) thrust_now = ascent_curve.thrust(data.time - state_start - cfg.ascent_ignition_delay);
         else thrust_now = curve.thrust(data.time - landing_lit_at) * last_throttle;
         if (cfg.lab_felt > 0) thrust_now = thrust_felt;
-        thrust_now = std::clamp(thrust_now, 5.0, 25.0);
+        thrust_now = std::clamp(thrust_now, 5.0, state == FlightState::Boost ? 60.0 : 25.0);
     }
     double torque_per_radian = burning ? thrust_now * lever_arm : 0;
     if (fins_on) {  // the fins on the spent motor steer too. Their push follows the airspeed along the rocket, and flips when falling tail first
@@ -324,16 +324,23 @@ void FlightComputer::feelWind(const SensorData& data, double dt) {
 // upwind of the pad, drifting toward it at the speed a steady gentle lean in the landing burn will stop.
 Vec3 FlightComputer::climbGuide(const SensorData& data) const {
     double left = ascent_curve.burnTime() - (data.time - state_start - cfg.ascent_ignition_delay) - cfg.lab_gd_up;
-    if (left < 0.25) return Vec3{0, 0, 1};  // stand up straight before the motor stops
+    bool coast = state == FlightState::Coast;
+    if (!coast && left < cfg.lab_gd_cut) return Vec3{0, 0, 1};  // stand up straight before the motor stops
+    if (coast) left = 0;
     Vec3 w = cfg.lab_feel_wind > 0 ? wind_guess * std::pow(cfg.lab_fw_h / std::max(altitude, 3.0), 0.15) : Vec3{cfg.lab_wx, cfg.lab_wy, 0} * cfg.lab_gd_up_wind, x{position.x, position.y, 0}, v{velocity.x, velocity.y, 0}, a;  // the wind up high is stronger than at the pad
     auto blow = [&](const Vec3& vel, double k) { Vec3 r = w - vel; return r * (k * length(r)); };
     double slope_last = 1;
     for (int it = 0; it < 4; it++) {
         Vec3 xx = x + v * left + a * (0.5 * left * left), vv = v + a * left;
         double T = cfg.lab_gd_up;  // upright end of the burn, then the coast up
-        const int n = 24; double total = T + cfg.lab_gd_Tc, h = total / n;
+        const int n = 24; double total = coast ? std::max(velocity.z, 0.0) / GRAVITY * 0.95 + cfg.lab_gd_Tc * 0.45 : T + cfg.lab_gd_Tc, h = total / n;
         for (int i = 0; i < n; i++) { Vec3 f = blow(vv, i * h < total * 0.5 ? cfg.lab_gd_kb : cfg.lab_gd_kf); xx += vv * h + f * (0.5 * h * h); vv += f * h; }
         Vec3 miss = xx + vv * (0.5 * cfg.lab_gd_TL);
+        if (coast) {  // no motor now: lean the nose away from where we would end up, and let the air on the fins and body bend the path back
+            double most = cfg.lab_gd_cl * DEG, want = length(miss) * cfg.lab_gd_ck * DEG, lean = std::min(want, most) * std::clamp((velocity.z - cfg.lab_gd_cv) / 5, 0.0, 1.0);
+            if (length(miss) < 1e-3) return Vec3{0, 0, 1};
+            Vec3 way = normalize(miss) * -std::sin(lean); return normalize(Vec3{way.x, way.y, std::cos(lean)});
+        }
         double slope = 0.5 * left * left + left * (0.75 * total + 0.5 * cfg.lab_gd_TL * 0.55);
         a = a - miss * (1 / slope); slope_last = slope;
     }

@@ -10,7 +10,7 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 |---|---|
 | Can it be made? | On paper, yes. The plastic all prints on the H2D without supports. The metal parts have not been quoted |
 | Will it go high enough? | About 57 m. Two in three flights pass 55 m |
-| Will it land? | About 99 in 100 in the simulator, if the claws block as much push as calculated. That only counts coming down softly and staying upright. It leaves out distance from the pad and bumping its own dropped fins |
+| Will it land? | About 99 in 100 in the simulator, if the claws block as much push as calculated. That counts coming down softly and staying upright, with bumps from the dropped fins included. It leaves out distance from the pad |
 | Is the motor rated for this? | **No.** Estes rates the F15-0 for rockets up to 539 g at lift-off, and this one is about 950 g. It is sold as a booster motor, not for landing. A qualified person has to settle this before any flight |
 | Is there a backup? | No. If the landing motor, a claw, a leg or the electronics fails, it crashes |
 | Is it strong enough? | On paper, yes. The legs have the least to spare |
@@ -37,6 +37,8 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 - **No coins.** The fins now have a solid printed floor, at least 4 mm thick, between the two motors. It cannot be left out by mistake. The tail's cone has a thicker tip instead of the other coin. Both are plastic and will char, so look at them after the first test firing.
 - **Smoother shapes:** one rounded nose tip, curved leg hinges, tapered feet, rounded fins and black foil tape.
 - **Calmer landings:** the landing burn now keeps 0.6 s of push in hand instead of 0.2 s.
+- **Less sideways slide:** the landing burn stops the drift about twice as hard. Total touchdown speed fell from 1.18 to 0.87 m/s on the same 720 days.
+- **Fins dropped just before the top**, not just after, so the air helps pull them away. Touches fell from 62% to 44% of flights.
 - **Flying limits:** 5 m/s of wind or less, on level ground.
 - **Easier to build:** no silicone, servo tester, calipers or meter, and the steering unit goes in over seven small steps.
 
@@ -55,43 +57,47 @@ How many times the expected load each part should take.
 | Fin finger | Rocket picked up by one foot | 4.3 | 2 |
 | Aluminium ring | Motor push | 7.6 | 2 |
 
-- **A leg should break about once in 350 landings** within the flying limits, and once in 110 in wind up to 7 m/s. Most of those had weak claws. A poor print would break in the crooked landing above, so pull-test every leg.
+- **A leg should break about once in 240 landings** within the flying limits, and once in 90 in wind up to 7 m/s. A poor print would break in the crooked landing above, so pull-test every leg.
 - Lift the rocket by its body, not by a foot. The clips are only meant to survive it once in a while.
 - The tests leave out heat and repeated landings.
 
 ## Flights
 
-1,440 flights each way. "Landed well" means it came down at under 4 m/s and stayed standing. It says nothing about height, distance or the dropped fins, so those have their own rows.
+720 flights each way. "Landed well" means it came down at under 4 m/s and stayed standing, with bumps from the dropped fins counted. It says nothing about height or distance, so those have their own rows.
 
 | | Flying limits: wind up to 5 m/s, nearly level ground | Tougher: wind up to 7 m/s, slopes up to 2 degrees |
 |---|---|---|
-| Landed well | 99.9% | 99.4% |
-| Landed well, went over 50 m and came down within 5 m of the pad | 50% | 36% |
-| The same, within 3 m | 28% | 22% |
-| Typical touchdown, straight down | 0.74 m/s | 0.83 m/s |
-| Typical touchdown, sideways | 0.83 m/s | 0.89 m/s |
-| Both together | 1.20 m/s. 31% are under 1 m/s | 1.34 m/s. 23% are under 1 m/s |
-| Typical distance from the pad | 4.7 m. One in ten is past 15 m | 7.5 m. One in ten is past 31 m |
-| Typical height | 57 m. 94% pass 50 m | 57 m. 95% pass 50 m |
-| Typical lean in the climb | 9 degrees | 11 degrees |
-| Typical worst lean in the fall | 41 degrees | 43 degrees |
-| Tipped past 90 degrees on the way down | 0.8% | 1.5% |
+| Landed well | 99.4% | 98.9% |
+| Landed well, went over 50 m and came down within 5 m of the pad | 53% | 33% |
+| The same, within 3 m | 32% | 18% |
+| Typical touchdown, straight down | 0.73 m/s | 0.89 m/s |
+| Typical touchdown, sideways | 0.36 m/s | 0.44 m/s |
+| Both together | 0.87 m/s. 65% are under 1 m/s | 1.07 m/s. 45% are under 1 m/s |
+| Typical distance from the pad | 4.3 m. One in ten is past 14 m | 8.5 m. One in ten is past 30 m |
+| Typical height | 57 m. 95% pass 50 m | 57 m. 93% pass 50 m |
+| Typical lean in the climb | 9 degrees | 10 degrees |
+| Typical worst lean in the fall | 43 degrees | 46 degrees |
+| Tipped past 90 degrees on the way down | 0.6% | 2.2% |
+| The dropped fins touched the rocket | 44% | 39% |
 
 What happens when something is off, 240 flights each in wind up to 7 m/s:
 
 | Change | Landed well |
 |---|---|
-| Claws 15% weaker | 98% |
-| Claws 30% weaker | 93% |
-| Claws half as strong | 65% |
+| Claws 15% weaker | 99% |
+| Claws 30% weaker | 95% |
+| Claws half as strong | 74% |
 | 40 g heavier | 99%, but half the flights then miss 50 m |
-| Legs open late, 15 m up | 95% |
+| Legs open late, 15 m up | 97% |
 | Wind up to 10 m/s | 96% |
+| Fins pushed off very weakly, wind up to 5 m/s | 99.6%, though 92% touch the rocket |
 
 ## Weak spots
 
-- **The motor is overloaded.** The rocket is about 76% over the F15-0's rated lift-off weight. Its push is only about 1.5 times the rocket's weight, so it leaves the pad slowly.
-- **The dropped fins stay too close.** Only the legs' rubber ring pushes them away. When their fall is modelled with tumbling and wind (`lab_sep_cda = 0.006`), they hang near the tail or come within 40 cm of the rocket in about 4 flights in 10. The simulator does not model a bump, so the landing figures leave this out. It needs fixing before any flight.
+- **The first motor is overloaded.** The rocket is about 76% over the F15-0's rated lift-off weight. It leaves a 1.1 m rail at only 5.4 m/s. The F15-0 also bursts out of its top when it burns out, and only the printed floor keeps that off the landing motor.
+- **A better first motor exists: the AeroTech E30.** It leaves the rail at 9.6 m/s, pushes about 4 times the rocket's weight and has no published weight limit. In the simulator it lands as often (99.2% and 99.4%), but typically reaches 50 m, not 57 m, and comes down 6 m from the pad, not 4 m. It is thinner, 24 mm, so the fins would need redrawing. Its ejection charge must not go off while it is still attached, so it needs the 7 second delay, or a club's OK to leave the powder out. **Not in this design yet.**
+- **The landing motor is an F15-0 either way.** Estes sells it for lifting off, not for landing.
+- **The dropped fins still tap the rocket in about 4 flights in 10.** The bump is usually under 1.5 m/s. About 1 flight in 700 fails because of it. By the time the landing motor lights they are at least 1.7 m away in 95% of flights. The model treats them as a ball, so it can't show a fin catching on a leg.
 - **The simulator still has a small fifth servo** from the original leg latch, standing in for the fins letting go of the legs. It opens the legs about 0.04 s before the fins are clear. That is too short to change the landings, but a fin that jams is not modelled.
 
 Better sensors would not help: with perfect ones, an earlier version landed no more often.
@@ -108,7 +114,7 @@ Better sensors would not help: with perfect ones, an earlier version landed no m
 1. How much push the shut claws block, and whether they survive the heat.
 2. Whether the fins survive beside a burning motor.
 3. Whether the printed floor in the fins stops the first motor lighting the landing motor early. The landing fails if it doesn't.
-4. Whether the rubber ring opens all four legs in the air.
+4. Whether the rubber ring opens all four legs in the air, how hard it pushes the fins away, and whether a fin can catch on a leg. The plastic build can show this with no motors.
 5. How hard a real leg can be pushed before it breaks.
 6. The real play in the servos and ball links.
 7. Whether the battery holds up with all four servos moving.

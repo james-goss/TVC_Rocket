@@ -67,7 +67,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     // The dropped fins and spent motor tumble, so their air drag, their sideways glide and the coils' shove differ every flight
     std::mt19937 sep_rng((unsigned)seed * 104729u + 11u); std::uniform_real_distribution<double> sep_u(0, 1);
     double sep_drag = 0.5 * 1.225 * truth.lab_sep_cda * (0.6 + 0.9 * sep_u(sep_rng)), sep_a = 2 * PI * sep_u(sep_rng), sep_g = 0.15 * sep_u(sep_rng);
-    Vec3 sep_lift{sep_g * std::cos(sep_a), sep_g * std::sin(sep_a), 0}; double sep_shove = 0.3 + 0.7 * sep_u(sep_rng); bool sep_armed = false; double sep_t = -1, sep_m = 0;
+    Vec3 sep_lift{sep_g * std::cos(sep_a), sep_g * std::sin(sep_a), 0}; double sep_shove = truth.lab_push_lo + (truth.lab_push_hi - truth.lab_push_lo) * sep_u(sep_rng); bool sep_armed = false; double sep_t = -1, sep_m = 0;
 
     // Things that can touch the ground besides the feet: the nozzle (the first point), the aft rim, the cheek lobes
     // and the nose tip, all from the CAD
@@ -212,6 +212,43 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         }
         setMotors(t);
         double ascent_now = ascent.thrust(t), landing_now = landing.thrust(t);  // N, before the flutter
+        if (truth.lab_bump > 0 && spent.out && !spent.down && !result.touched_down) {  // the dropped fins can bump the rocket, and the landing motor's blast blows them away
+            const BodyProps& b = mech.props();
+            Vec3 p = rotateBack(state.attitude, spent.position - state.position) + b.cg;  // where they are, seen from the rocket
+            double nozzle = vehicle.contacts.nozzle_exit_landing.x, below = nozzle - p.x, side = std::hypot(p.y, p.z);
+            if (landing_now > 1.0) {
+                if (result.lit_gap < 0) result.lit_gap = length(p - Vec3{nozzle, 0, 0});
+                if (below > 0) {
+                    double jet = 0.015 + 0.13 * below, share = std::min(1.0, 0.0025 / (jet * jet)) * std::exp(-std::pow(side / (jet + 0.05), 2));
+                    Vec3 f = Vec3{-1, side > 1e-4 ? 0.3 * p.y / side : 0.2, side > 1e-4 ? 0.3 * p.z / side : 0.2} * (landing_now * share);
+                    spent.velocity += rotate(state.attitude, f) * (dt / sep_m);
+                    if (below < 0.10 && side < 0.07) {  // so close that the blast bounces back sideways onto the tail
+                        Vec3 back{0, -0.5 * f.y, -0.5 * f.z};
+                        state.velocity += rotate(state.attitude, back) * (dt / b.mass);
+                        state.angular_velocity += b.inverse_inertia * cross(Vec3{nozzle, 0, 0} - b.cg, back) * dt;
+                    }
+                }
+            }
+            auto touch = [&](Vec3 a, Vec3 c, double radius) {  // against a rod from a to c
+                Vec3 ac = c - a; double s = std::clamp(dot(p - a, ac) / dot(ac, ac), 0.0, 1.0); Vec3 at = a + ac * s, off = p - at; double d = length(off);
+                if (d > radius + truth.lab_can_r || d < 1e-6) return;
+                Vec3 n = off * (1 / d), arm = at + n * radius - b.cg;
+                Vec3 v_can = rotateBack(state.attitude, spent.velocity), v_here = rotateBack(state.attitude, state.velocity) + cross(state.angular_velocity, arm);
+                double closing = -dot(v_can - v_here, n);
+                if (closing <= 0) return;
+                Vec3 turn = cross(b.inverse_inertia * cross(arm, n), arm);
+                double J = 1.3 * closing / (1 / sep_m + 1 / b.mass + dot(turn, n));
+                Vec3 rate = b.inverse_inertia * cross(arm, n * -J);
+                spent.velocity += rotate(state.attitude, n * J) * (1 / sep_m);
+                state.velocity += rotate(state.attitude, n * -J) / b.mass;
+                state.angular_velocity += Vec3{0, rate.y, rate.z};
+                if (closing > 0.05) result.bumps++;
+                result.bump_v = std::max(result.bump_v, closing); result.bump_turn = std::max(result.bump_turn, std::hypot(rate.y, rate.z) / DEG);
+                spent.position += rotate(state.attitude, n * std::min(radius + truth.lab_can_r - d, 0.002));
+            };
+            touch({0.12 + 0.04, 0, 0}, {0.60, 0, 0}, 0.04);
+            for (int i = 0; i < 4; i++) if (mech.leg[i].angle > 25 * DEG) touch(vehicle.legs.leg[i].hinge_origin, mech.footCentre(i), 0.008);
+        }
         double landing_burned = landing.burned(t);
         const BodyProps& mp = mech.props();
 
@@ -416,7 +453,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             result.hardest_impact = std::max(result.hardest_impact, -state.velocity.z);
 
             if (!result.touched_down) {
-                result.touched_down = true;
+                result.touched_down = true; result.vt_x = state.velocity.x; result.vt_y = state.velocity.y; result.ve_x = computer.velocity.x - state.velocity.x; result.ve_y = computer.velocity.y - state.velocity.y; result.ve_z = computer.velocity.z - state.velocity.z;
                 if (spent.out) result.case_gap = std::hypot(state.position.x - spent.position.x, state.position.y - spent.position.y);
                 result.touchdown_time = t;
                 result.touchdown_vertical_speed = -state.velocity.z;
