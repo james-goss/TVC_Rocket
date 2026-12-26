@@ -863,7 +863,7 @@
 			(uuid "4ec0928c-dbd9-494b-a4db-7d1164a57064")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_VQFN-HR-12_2x2.5mm_P0.5mm.step"
+		(model "${KIPRJMOD}/FC.3dshapes/Texas_VQFN-HR-12_2x2.5mm_P0.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4197,6 +4197,17 @@
 			(uuid "dcd3ef65-35b1-42f0-bd0a-cabea37c0ee3")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/FC.3dshapes/BMP384_LGA-10_2x2mm.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Package_TO_SOT_SMD:SOT-583-8"
 		(layer "F.Cu")
@@ -7285,6 +7296,17 @@
 			(uuid "13d10380-edfb-49dd-b5f4-3f56de28e88e")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/FC.3dshapes/Omron_D2F-L3.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "F.Cu")
@@ -11396,7 +11418,7 @@
 			(uuid "fdb57dff-04d0-465d-a0c2-5747de51f199")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
+		(model "${KIPRJMOD}/FC.3dshapes/USB_C_Receptacle_HRO_TYPE-C-31-M-12.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -12369,6 +12391,17 @@
 			(uuid "85f06e7f-650c-42b5-b3fb-fdd4afc62a30")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/FC.3dshapes/ublox_SAM-M10Q.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -14657,7 +14690,7 @@
 			(uuid "c073d45e-1008-4de0-990d-d3b0d435dc6c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Button_Switch_SMD.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
+		(model "${KIPRJMOD}/FC.3dshapes/SW_Push_1P1T_XKB_TS-1187A.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18728,6 +18761,17 @@
 			(uuid "f579d555-c592-4a96-b2c2-6203cc64dd50")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/FC.3dshapes/MLT-5030.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
@@ -21989,6 +22033,17 @@
 			(uuid "e428934f-1842-4ce1-9703-d4b3b903965d")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/FC.3dshapes/KF350-3.5-2P.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal"
 		(layer "B.Cu")
@@ -22439,7 +22494,7 @@
 			(uuid "ec790d86-9634-4dcd-a859-8626b7a4de53")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_AMASS.3dshapes/AMASS_XT30PW-M_1x02_P2.50mm_Horizontal.step"
+		(model "${KIPRJMOD}/FC.3dshapes/AMASS_XT30PW-M_1x02_P2.50mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)

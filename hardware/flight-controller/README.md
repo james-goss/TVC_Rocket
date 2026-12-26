@@ -2,7 +2,9 @@
 
 A small flight computer for the landing model rocket. It reads the sensors, moves the four servos and lights the landing motor. Drawn in KiCad 10.
 
-**Status (25 December 2026):** the schematic is drawn (`schematic.pdf`) and the board is laid out and routed (`flight-controller.kicad_pcb`). KiCad finds no electrical, spacing or unconnected faults, and the board matches the schematic. Nothing has been built or tested yet. Have someone who knows electronics check both before ordering.
+**Status (26 December 2026):** the schematic is drawn (`schematic.pdf`) and the board is laid out and routed (`flight-controller.kicad_pcb`). KiCad finds no electrical, spacing or unconnected faults, and the board matches the schematic. Nothing has been built or tested yet. Have someone who knows electronics check both before ordering.
+
+![The board with every part on it](../../rev1/pictures/flight-controller.png)
 
 ## Board
 
@@ -69,7 +71,6 @@ VBAT, SW1 pin 1 to 3, R17 (1 ohm, limits the current to about 4 A), Q2, J7, the 
 ## Still to do
 
 - Software: refuse to arm or launch while PA9 reads high (USB cable plugged in), and send no servo pulses while there is no battery.
-- 3D models for the GPS, height sensor, arming switch, screw terminal and buzzer. They only affect pictures.
 - Feel U9 on the first board. It turns about 0.2 to 0.5 W into heat.
 - Have someone who knows electronics check the schematic before ordering.
 - On the first board, check the battery plug's plus and minus with a meter before plugging in a battery.
@@ -89,6 +90,7 @@ The sheets are drawn by scripts, so change the scripts, not the sheets.
 - `cd tools && python3 gen.py REPORT_FOLDER` draws every sheet and runs the checks.
 - `python3 check.py REPORT_FOLDER/netlist.net` compares each chip's pins with KiCad's own symbols and lists the wiring.
 - `python3 footprints.py ../FC.pretty` makes the five footprints KiCad does not have.
+- Every part has a 3D shape. KiCad supplies most of them, and `FC.3dshapes/` holds the nine it lacks, drawn simply to the makers' outside sizes by `models.py`.
 
 Board (`KPY` is the python inside KiCad.app):
 

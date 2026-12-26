@@ -7,7 +7,7 @@ part "Tail" {
   // One tube carries everything: the steering ring and its servos below, then a cone, then the four legs and the flight computer
   // The cone is the wall between motor and electronics. It leans at 45 degrees, so it needs no supports
   param outer_r: length = 39.7 mm in 39..41 mm "Outside radius"
-  param thin: length = 1.6 mm in 1.2..2.8 mm "Wall"
+  param thin: length = 1.26 mm in 1.2..2.8 mm "Wall"
   param top_z: length = 117 mm in 112..125 mm "Where the legs start"
   param servo_x: length = 10.8 mm in 9..14 mm "Steering servos' front face"
   param servo_y: length = 30 mm in 29..31 mm "Steering servos, out from the middle"
@@ -16,7 +16,7 @@ part "Tail" {
   param hinge_z: length = 127 mm in 120..130 mm "Leg pins' height"
   param open: angle = 52 deg in 48..58 deg "Legs' angle when open"
   param slot_w: length = 14.4 mm in 14..18 mm "Slot for the leg"
-  param cheek_t: length = 5.5 mm in 3..8 mm "Hinge plate thickness"
+  param cheek_t: length = 5.6 mm in 3..8 mm "Hinge plate thickness"
   param beam_t: length = 3.4 mm in 2..4 mm "Beam thickness each side of the slot, inside the tube. The battery stands between two beams"
   param board_z: length = 210.4 mm in 206..214 mm "Underside of the flight computer"
   param post_r: length = 32.5 mm in 30..33 mm "Flight computer's screws, from the middle"
@@ -42,7 +42,10 @@ part "Tail" {
     beam = polygon([[-34 mm, 73.2 mm], [-34 mm, 46.5 mm], [-12 mm, 68.5 mm], [14.6 mm, 68.5 mm], [34 mm, 49.1 mm], [34 mm, 73.2 mm]])
   }
   beam = extrude(beam_view, 2.7 mm, down: true)
-  beam_2 = mirror(beam, across: xz)
+  // A groove down the beam's outer face lets the servo's lead past
+  sketch lead_plan on xy(74 mm) { lead = rect(5.4 mm, 3 mm, center: [-5 mm, -29.45 mm]) }
+  lead_groove = cut(lead_plan, depth: 28 mm)
+  beam_2 = mirror(beam + lead_groove, across: xz)
   sketch beam_trim_plan on xy(74.2 mm) { far = circle(r: 60 mm) - circle(r: outer_r) }
   beam_trim = cut(beam_trim_plan, depth: 30 mm)
   // Each lower ear lies on a small block that leans out of the wall at 45 degrees
@@ -74,7 +77,7 @@ part "Tail" {
   sketch leg_beam_view on leg_plane { leg_beam = polygon([[2 mm, hub_top], [39 mm, 112 mm], [39 mm, hub_top]]) }
   leg_beam = extrude(leg_beam_view, slot_w + 2 * beam_t, both: true)
   // The hinge block leans out of the tail in one smooth brace. It is lower on the inside, so the rubber ring can pass over it, and the step outside stops the ring sliding off
-  sketch cheek_view on leg_plane { cheek = polygon([[37.9 mm, 74 mm], [39.7 mm, 74 mm], [49 mm, 100.3 mm], [reach, 91 mm + reach - 39.7 mm], [reach, floor_z + 19 mm], [reach - 5 mm, floor_z + 24 mm], [65 mm, floor_z + 24 mm], [61.5 mm, floor_z + 20.5 mm], [43 mm, floor_z + 20.5 mm], [37 mm, floor_z + 26.5 mm]]) }
+  sketch cheek_view on leg_plane { cheek = polygon([[38.2 mm, 66 mm], [39.6 mm, 66 mm], [40.4 mm, 76 mm], [49 mm, 100.3 mm], [reach, 91 mm + reach - 39.7 mm], [reach, floor_z + 19 mm], [reach - 5 mm, floor_z + 24 mm], [65 mm, floor_z + 24 mm], [61.5 mm, floor_z + 20.5 mm], [43 mm, floor_z + 20.5 mm], [37 mm, floor_z + 26.5 mm]]) }
   cheek = extrude(cheek_view, slot_w + 2 * cheek_t, both: true)
   beams = spin(leg_beam + cheek, count: 4, about: z)
 
@@ -111,6 +114,7 @@ part "Tail" {
   post_3 = spin(post + board_pilot + joint_hole, count: 2, step: -108 deg, about: z)
 
   frame print_bed = place(origin: [0, 0, 3 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame rim = place(origin: [0, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame ring_pivot = place(origin: [0, 0, 8 mm], z: [1, 0, 0], x: [0, 0, 1])
   frame servo_a = place(origin: [servo_x, servo_y, 62.2 mm], z: [1, 0, 0], x: [0, 0, -1])
   frame servo_b = place(origin: [servo_x, -servo_y, 62.2 mm], z: [1, 0, 0], x: [0, 0, -1])

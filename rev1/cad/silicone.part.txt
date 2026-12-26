@@ -1,0 +1,11 @@
+partdown 3
+part "High-temperature silicone" {
+  bought
+  designation "Silicone sealant, 300 °C"
+  color "#b5442e"
+  mass 0.2 g
+  // A bead round the coin inside the tail
+  sketch bead_view on xz { bead = polygon([[11.84 mm, 0], [11.84 mm, -1.8 mm], [13.6 mm, -1.8 mm]]) }
+  bead = revolve(bead_view, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

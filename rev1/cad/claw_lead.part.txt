@@ -1,0 +1,13 @@
+partdown 3
+part "Claw servo lead" {
+  color "#3a3a3c"
+  mass 0.3 g
+  // The claw servo's own lead, as far as it rides on the motor holder. It leaves the servo beside the heat shield and goes out through the notch
+  wire_1 = tube(along: spline([[19.43 mm, 3.85 mm, 2.16 mm], [22.4 mm, 3.95 mm, 1.9 mm], [25.18 mm, 3.85 mm, 1.94 mm], [27.2 mm, 3.85 mm, 3.6 mm], [27.6 mm, 3.85 mm, 9 mm], [27.6 mm, 3.85 mm, 22.05 mm], [27.71 mm, 4.87 mm, 34.2 mm], [28.22 mm, 7.4 mm, 42.34 mm]]), d: 1.1 mm)
+  color wire_1 "#7a4a24"
+  wire_2 = tube(along: spline([[19.4 mm, 5 mm, 2.2 mm], [22.4 mm, 5.1 mm, 1.9 mm], [25.2 mm, 5 mm, 1.95 mm], [27.2 mm, 5 mm, 3.6 mm], [27.6 mm, 5 mm, 9 mm], [27.6 mm, 5 mm, 22 mm], [27.7 mm, 6 mm, 34 mm], [28.2 mm, 8.5 mm, 42 mm]]), d: 1.1 mm)
+  color wire_2 "#c8352b"
+  wire_3 = tube(along: spline([[19.37 mm, 6.15 mm, 2.24 mm], [22.4 mm, 6.25 mm, 1.9 mm], [25.22 mm, 6.15 mm, 1.96 mm], [27.2 mm, 6.15 mm, 3.6 mm], [27.6 mm, 6.15 mm, 9 mm], [27.6 mm, 6.15 mm, 21.95 mm], [27.69 mm, 7.13 mm, 33.8 mm], [28.18 mm, 9.6 mm, 41.66 mm]]), d: 1.1 mm)
+  color wire_3 "#e58a1f"
+  frame seat = place(origin: [0, 0, -0.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

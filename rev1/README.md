@@ -10,11 +10,13 @@ The current rocket. Designed and simulated, not yet built. The front page has th
 | `sim/` | The flight simulator, with the flight software in `sim/flight_software` |
 | `config/rev1.cfg` | Every setting for rev 1. `config/original.cfg` flies the original rocket |
 
-The model opens in [3D Builds](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL), which also exports STEP, STL and 3MF files.
+The model opens in [3D Builds](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL), which also exports STEP, STL and 3MF files. It has every part, wire, plug and strip of tape in it.
 
 ## Fly the simulator
 
-Needs g++ and make. Run from the top of the repo:
+To just watch, open the [flight simulator page](https://claude.ai/artifact/UTk67EDin8LmKt1HFb2Z5U). It plays 400 different days.
+
+To run it yourself, you need g++ and make. Run from the top of the repo:
 
 ```
 make -C rev1/sim

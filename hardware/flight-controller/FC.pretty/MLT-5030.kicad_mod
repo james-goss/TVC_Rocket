@@ -6,4 +6,5 @@
 (fp_line (start -2.7 -1) (end -2.7 1) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))(fp_line (start 2.7 -1) (end 2.7 2.7) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))(fp_line (start 2.7 2.7) (end -1 2.7) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))(fp_text user "+" (at -3.2 -2.6 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))
 (pad "1" smd rect (at 1.75 -2.288) (size 1.12 2.42) (layers "F.Cu" "F.Mask" "F.Paste"))
 (pad "2" smd rect (at -1.75 -2.288) (size 1.12 2.42) (layers "F.Cu" "F.Mask" "F.Paste"))
-(pad "3" smd rect (at -1.75 2.288) (size 1.12 2.42) (layers "F.Cu" "F.Mask" "F.Paste")))
+(pad "3" smd rect (at -1.75 2.288) (size 1.12 2.42) (layers "F.Cu" "F.Mask" "F.Paste"))
+(model "${KIPRJMOD}/FC.3dshapes/MLT-5030.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0))))

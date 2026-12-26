@@ -12,5 +12,6 @@ part "Rocket motor" {
   sketch tape_plan on xy { ring = circle(r: 14.4 mm + tape) }
   tape_ring = extrude(tape_plan, 6 mm)
   nozzle = hole(case.bottom, at: [0, 0], d: 9 mm, depth: 8 mm)
+  frame wrap = place(origin: [0, 0, 34 mm], z: [0, 0, 1], x: [1, 0, 0])
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

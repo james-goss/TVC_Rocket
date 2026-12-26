@@ -1,0 +1,26 @@
+partdown 3
+part "Claw lead A" {
+  color "#3a3a3c"
+  mass 2.8 g
+  // The rest of the claw servo's 100 mm lead, its joint with the extension lead, and the plug under the board
+  servo_wire_1 = tube(along: spline([[28.42 mm, 7.75 mm, 43.28 mm], [30.12 mm, 11.31 mm, 51.33 mm], [30.17 mm, 13.93 mm, 61.29 mm], [29.2 mm, 16.62 mm, 72.5 mm], [25.16 mm, 22.47 mm, 83.66 mm]]), d: 1.1 mm)
+  color servo_wire_1 "#7a4a24"
+  servo_wire_2 = tube(along: spline([[28.35 mm, 8.9 mm, 42.8 mm], [29.6 mm, 12.4 mm, 51 mm], [29.6 mm, 15 mm, 61 mm], [28.6 mm, 17.6 mm, 72 mm], [24.4 mm, 23.2 mm, 83 mm]]), d: 1.1 mm)
+  color servo_wire_2 "#c8352b"
+  servo_wire_3 = tube(along: spline([[28.28 mm, 10.05 mm, 42.32 mm], [29.08 mm, 13.49 mm, 50.67 mm], [29.03 mm, 16.07 mm, 60.71 mm], [28 mm, 18.58 mm, 71.5 mm], [23.64 mm, 23.93 mm, 82.34 mm]]), d: 1.1 mm)
+  color servo_wire_3 "#e58a1f"
+  extension_1 = tube(along: spline([[24.97 mm, 22.45 mm, 83.89 mm], [16.28 mm, 30.25 mm, 95.89 mm], [7.72 mm, 34.54 mm, 105.64 mm], [5.89 mm, 34.39 mm, 113.14 mm], [5.9 mm, 33.6 mm, 123.95 mm], [4.3 mm, 32.39 mm, 141.08 mm], [5.32 mm, 28.91 mm, 157.23 mm], [10.82 mm, 19.67 mm, 171.92 mm], [19.36 mm, 9.52 mm, 181.38 mm], [23.9 mm, 0.75 mm, 186.86 mm], [20.38 mm, -1.78 mm, 193.06 mm]]), d: 1.15 mm)
+  color extension_1 "#26262a"
+  extension_2 = tube(along: spline([[24.4 mm, 23.2 mm, 83 mm], [15.4 mm, 30.6 mm, 95 mm], [6.6 mm, 34.4 mm, 105 mm], [4.6 mm, 34.4 mm, 113 mm], [4.6 mm, 33.6 mm, 124 mm], [5.6 mm, 32.4 mm, 141 mm], [6.6 mm, 29 mm, 157 mm], [12 mm, 20 mm, 171.5 mm], [20.5 mm, 10 mm, 181 mm], [25.2 mm, 0.8 mm, 186.8 mm], [21.54 mm, -2 mm, 193.6 mm]]), d: 1.15 mm)
+  color extension_2 "#c8352b"
+  extension_3 = tube(along: spline([[23.83 mm, 23.95 mm, 82.11 mm], [14.52 mm, 30.95 mm, 94.11 mm], [5.48 mm, 34.26 mm, 104.36 mm], [3.31 mm, 34.41 mm, 112.86 mm], [3.3 mm, 33.6 mm, 124.05 mm], [6.9 mm, 32.41 mm, 140.92 mm], [7.88 mm, 29.09 mm, 156.77 mm], [13.18 mm, 20.33 mm, 171.08 mm], [21.64 mm, 10.48 mm, 180.62 mm], [26.5 mm, 0.85 mm, 186.74 mm], [22.7 mm, -2.22 mm, 194.14 mm]]), d: 1.15 mm)
+  color extension_3 "#e9e7e1"
+  frame joint_plane = place(origin: [30.21 mm, 17.48 mm, 72.88 mm], z: [-0.4469, 0.4402, 0.7788], x: [-0.5248, 0.576, -0.6268])
+  sketch joint_plan on joint_plane { outline = rect(7.7 mm, 2.7 mm, corner: 0.4 mm) }
+  joint = extrude(joint_plan, 26 mm)
+  color joint "#1c1c1e"
+  sketch plug_plan on xy(193.6 mm) { outline = rect(7.7 mm, 2.7 mm, center: [21.54 mm, -2 mm], corner: 0.4 mm) }
+  plug = extrude(plug_plan, 14 mm)
+  color plug "#1c1c1e"
+  frame seat = place(origin: [0, 0, 210.4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

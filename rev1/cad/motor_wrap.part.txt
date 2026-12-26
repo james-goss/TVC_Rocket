@@ -1,0 +1,11 @@
+partdown 3
+part "Masking tape wrap" {
+  bought
+  designation "24 mm masking tape, cut to half width"
+  color "#e3cf9a"
+  mass 0.1 g
+  // One wrap, so the motor sits snug
+  sketch plan on xy { band = circle(d: 29.3 mm) - circle(d: 29 mm) }
+  band = extrude(plan, 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

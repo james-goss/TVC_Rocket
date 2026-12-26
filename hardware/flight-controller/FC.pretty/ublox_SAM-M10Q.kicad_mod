@@ -914,4 +914,5 @@
 		(uuid "bc5e00f7-69cb-407b-bdbd-e39f99965cfd")
 	)
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/FC.3dshapes/ublox_SAM-M10Q.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

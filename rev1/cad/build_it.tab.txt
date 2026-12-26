@@ -11,6 +11,20 @@
  ],
  "buy": [
   {
+   "name": "Servo extension leads, 200 mm",
+   "count": 2,
+   "note": "For the claw servos: their own 100 mm leads don’t reach the flight computer."
+  },
+  {
+   "name": "Servo extension leads, 100 mm",
+   "count": 2,
+   "note": "For the steering servos."
+  },
+  {
+   "name": "Two-core silicone wire, 24 AWG, 350 mm",
+   "note": "The landing igniter’s lead."
+  },
+  {
    "name": "High-temperature silicone, 300 °C",
    "note": "Sticks a 10-cent coin inside the tail."
   },
@@ -66,7 +80,7 @@
   },
   {
    "title": "Order the metal parts",
-   "note": "JLC3DP, one order in 316L steel: the two claws, as printed.\nJLCCNC, one order: the aluminium ring, and the heat shield laser-cut from 0.8 mm 304 steel.\nEverything plastic is printed at home on the Bambu H2D, in two filaments: carbon nylon (PAHT-CF) and white foaming ASA (ASA Aero).\nDry the carbon nylon at 80 °C for 8 to 12 hours first. No part needs supports.\nPrint everything solid (100% infill) except the tail, which takes 6 walls and 40%. The print files already carry these settings.",
+   "note": "JLC3DP, one order in 316L steel: the two claws, as printed.\nJLCCNC, one order: the aluminium ring, and the heat shield laser-cut from 0.8 mm 304 steel.\nEverything plastic is printed at home on the Bambu H2D, in two filaments: white foaming ASA (ASA Aero) for the body and nose, so the GPS can see out, and carbon nylon (PAHT-CF) for the rest.\nDry the carbon nylon at 80 °C for 8 to 12 hours first. No part needs supports.\nPrint everything solid (100% infill) except the tail, which takes 6 walls and 40%. The print files already carry these settings.",
    "do": {
     "tool": "laptop"
    }
@@ -290,148 +304,30 @@
      "on": "tail",
      "from": "-z",
      "glue": true
+    },
+    {
+     "add": "silicone",
+     "on": "hub_lid",
+     "from": "-z",
+     "glue": true
     }
    ]
   },
   {
    "title": "Tape the tail’s bottom rim",
-   "note": "Wrap foil tape over the bottom 10 mm, inside and out.\nLeave the two steering holes open.",
-   "do": {
-    "tool": "tape",
-    "along": [
-     [
-      [
-       "39.8 mm",
-       0.0,
-       "8 mm"
-      ],
-      [
-       "38.44 mm",
-       "10.3 mm",
-       "8 mm"
-      ],
-      [
-       "34.47 mm",
-       "19.9 mm",
-       "8 mm"
-      ],
-      [
-       "28.14 mm",
-       "28.14 mm",
-       "8 mm"
-      ],
-      [
-       "19.9 mm",
-       "34.47 mm",
-       "8 mm"
-      ],
-      [
-       "10.3 mm",
-       "38.44 mm",
-       "8 mm"
-      ],
-      [
-       0.0,
-       "39.8 mm",
-       "8 mm"
-      ],
-      [
-       "-10.3 mm",
-       "38.44 mm",
-       "8 mm"
-      ],
-      [
-       "-19.9 mm",
-       "34.47 mm",
-       "8 mm"
-      ],
-      [
-       "-28.14 mm",
-       "28.14 mm",
-       "8 mm"
-      ],
-      [
-       "-34.47 mm",
-       "19.9 mm",
-       "8 mm"
-      ],
-      [
-       "-38.44 mm",
-       "10.3 mm",
-       "8 mm"
-      ],
-      [
-       "-39.8 mm",
-       0.0,
-       "8 mm"
-      ],
-      [
-       "-38.44 mm",
-       "-10.3 mm",
-       "8 mm"
-      ],
-      [
-       "-34.47 mm",
-       "-19.9 mm",
-       "8 mm"
-      ],
-      [
-       "-28.14 mm",
-       "-28.14 mm",
-       "8 mm"
-      ],
-      [
-       "-19.9 mm",
-       "-34.47 mm",
-       "8 mm"
-      ],
-      [
-       "-10.3 mm",
-       "-38.44 mm",
-       "8 mm"
-      ],
-      [
-       -0.0,
-       "-39.8 mm",
-       "8 mm"
-      ],
-      [
-       "10.3 mm",
-       "-38.44 mm",
-       "8 mm"
-      ],
-      [
-       "19.9 mm",
-       "-34.47 mm",
-       "8 mm"
-      ],
-      [
-       "28.14 mm",
-       "-28.14 mm",
-       "8 mm"
-      ],
-      [
-       "34.47 mm",
-       "-19.9 mm",
-       "8 mm"
-      ],
-      [
-       "38.44 mm",
-       "-10.3 mm",
-       "8 mm"
-      ],
-      [
-       "39.8 mm",
-       -0.0,
-       "8 mm"
-      ]
-     ]
-    ]
-   }
+   "note": "Wrap foil tape over the bottom 10 mm, inside, outside and over the edge.\nKeep it off the two flat pads inside, and off their screw holes: the steering ring runs only 0.15 mm from them.",
+   "moves": [
+    {
+     "add": "foil_rim",
+     "on": "tail",
+     "from": "-z",
+     "glue": true
+    }
+   ]
   },
   {
    "title": "Fit the balls and claw servos",
-   "note": "Screw the other two balls into the holder. Stop when the base touches: the thread is only nylon.\nSlide each servo in sideways, motor end first. Nothing gets cut.\nOne of the servo’s own screws holds each, through the ear at the top.",
+   "note": "Screw the other two balls into the holder. Stop when the base touches: the thread is only nylon.\nSlide each servo in sideways, motor end first. Nothing gets cut.\nTuck its wire out through the notch at the bottom, so the heat shield can’t pinch it, and tape it up the side of the holder.\nOne of the servo’s own screws holds each, through the ear at the top.",
    "moves": [
     {
      "add": "holder_ball",
@@ -441,7 +337,10 @@
      "with": "pliers"
     },
     {
-     "add": "claw_servo[0]",
+     "add": [
+      "claw_servo[0]",
+      "claw_lead[0]"
+     ],
      "on": "holder",
      "from": "-y"
     },
@@ -453,7 +352,10 @@
      "with": "screwdriver"
     },
     {
-     "add": "claw_servo[1]",
+     "add": [
+      "claw_servo[1]",
+      "claw_lead[1]"
+     ],
      "on": "holder",
      "from": "+y"
     },
@@ -463,6 +365,12 @@
      "from": "-x",
      "by": "screw",
      "with": "screwdriver"
+    },
+    {
+     "add": "igniter_lead_low",
+     "on": "holder",
+     "from": "+y",
+     "glue": true
     }
    ]
   },
@@ -551,7 +459,7 @@
   },
   {
    "title": "Slide the steering unit into the tail",
-   "note": "Feed all four servo leads and the landing igniter’s lead up through the two slots first.\nHold both steering servos in against the motor holder, and push everything up from below.\nOnce their ears pass the upper beams, slide each servo out against the wall, toward the side its arm is on.",
+   "note": "Plug an extension onto each servo lead first: 200 mm for the claws, 100 mm for the steering. Tape over each joint, and label both ends.\nFeed all four, and the landing igniter’s lead, up through the two slots in the cone.\nHold both steering servos in against the motor holder, and push everything up from below.\nOnce their ears pass the upper beams, slide each servo out against the wall, toward the side its arm is on.",
    "moves": [
     {
      "add": "holder",
@@ -567,12 +475,29 @@
      "add": "steer_servo[1]",
      "on": "tail",
      "from": "-z"
+    },
+    {
+     "add": [
+      "claw_lead_a",
+      "steer_lead_a",
+      "igniter_lead"
+     ],
+     "on": "tail",
+     "from": "-z"
+    },
+    {
+     "add": [
+      "claw_lead_b",
+      "steer_lead_b"
+     ],
+     "on": "tail",
+     "from": "-z"
     }
    ]
   },
   {
    "title": "Screw it in from outside",
-   "note": "Two shoulder screws hold the ring. Stop when the shoulder seats.\nThe servos’ own screws go in through the holes in the tail’s wall. No threadlocker: it attacks some plastics.\nThen tilt the holder 10 degrees each way. Nothing may touch, and no wire may pull or rub.",
+   "note": "Two shoulder screws hold the ring. Stop when the shoulder seats.\nThe servos’ own screws go in through the holes in the tail’s wall. No threadlocker: it attacks some plastics.\nLeave 10 mm of slack in each claw wire below the cone. Then tilt the holder 10 degrees each way: nothing may touch, and no wire may pull or rub.",
    "moves": [
     {
      "add": "ring_screws[0]",
@@ -704,16 +629,31 @@
      "add": "rubber_ring",
      "on": "leg[0]",
      "from": "+z"
+    },
+    {
+     "add": "foil_leg",
+     "on": "leg",
+     "from": "-z",
+     "glue": true
     }
    ]
   },
   {
    "title": "Fit the battery and flight computer",
-   "note": "Stand the battery on its shelf between two beams, and hold it with foam tape. Leave it unplugged.\nPlug the servo wires in under the flight computer, then lay it on the three posts, GPS up, with the arming switch on the side facing you.\nThree M2 screws hold it.",
+   "note": "Stand the battery on its shelf between two beams, on foam tape. Leave it unplugged.\nTape the wires together between the beams, so none can reach a leg’s slot. A wire in there can jam a leg.\nPlug the servo wires in under the flight computer and screw the igniter lead into its green terminal. Then lay the board on the three posts, GPS up, with the arming switch on the side facing you.\nThree M2 screws hold it. Swing every leg once more: nothing may touch a wire.",
    "moves": [
     {
-     "add": "battery",
+     "add": "foam",
      "on": "tail",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": [
+      "battery",
+      "battery_lead"
+     ],
+     "on": "foam",
      "from": "+z"
     },
     {
@@ -806,7 +746,10 @@
    "note": "Only at the launch site, with the arming pin in.\nBuild a ring of masking tape {landing_motor.tape as length (mm):1} thick and 6 mm wide round the nozzle end. It carries the motor’s push. Put one wrap round the top so it’s snug.\nOpen the claws fully by hand, and push the motor up until the tape ring stops.",
    "moves": [
     {
-     "add": "landing_motor",
+     "add": [
+      "landing_motor",
+      "landing_wrap"
+     ],
      "on": "holder",
      "from": "-z"
     }
@@ -845,7 +788,10 @@
      "from": "-z"
     },
     {
-     "add": "first_motor",
+     "add": [
+      "first_motor",
+      "first_wrap"
+     ],
      "on": "fins",
      "from": "-z"
     }
@@ -853,19 +799,14 @@
   },
   {
    "title": "On the pad: fit the landing igniter",
-   "note": "Arming pin in, everyone else clear.\nPush it into the landing motor and tape its wires so they lead out sideways.\nPlug it into the lead from the tail.",
-   "do": {
-    "tool": "hand",
-    "does": "nothing",
-    "at": [
-     [
-      0,
-      0,
-      "1 mm"
-     ]
-    ],
-    "from": "-z"
-   }
+   "note": "Arming pin in, everyone else clear.\nPush it into the landing motor and tape its wires so they lead out sideways.\nTwist its two wires onto the bare ends of the lead from the tail, and tape each joint so they can’t touch.",
+   "moves": [
+    {
+     "add": "landing_igniter",
+     "on": "landing_motor",
+     "from": "-z"
+    }
+   ]
   },
   {
    "title": "Clip on the drop-off fins",
@@ -881,18 +822,13 @@
   {
    "title": "Fit the first motor’s igniter last",
    "note": "Only once everything else is done and the rocket stands on its launch stand.\nLeave the launch controller’s far end unplugged, with its key out, until everyone is back.\nStand to the side, never over the rocket. Push the igniter in and clip the leads on.\nStill from the side, pull the arming pin and wait for the ready beep. Any other sound: push the pin straight back in.\nWalk back, check nobody is near, then plug the controller in.\nIf it doesn’t light, unplug the controller and wait a minute. When you go back, push the arming pin in before you touch anything else.\nHave someone qualified in rocketry agree to this order first.",
-   "do": {
-    "tool": "hand",
-    "does": "nothing",
-    "at": [
-     [
-      0,
-      0,
-      "-125 mm"
-     ]
-    ],
-    "from": "-z"
-   }
+   "moves": [
+    {
+     "add": "first_igniter",
+     "on": "first_motor",
+     "from": "-z"
+    }
+   ]
   },
   {
    "title": "After it lands, wait ten minutes",
@@ -909,6 +845,20 @@
   "steer_arm",
   "steer_servo",
   "leg",
-  "rubber_ring"
+  "rubber_ring",
+  "claw_lead",
+  "claw_lead_a",
+  "claw_lead_b",
+  "steer_lead_a",
+  "steer_lead_b",
+  "igniter_lead",
+  "igniter_lead_low",
+  "battery_lead",
+  "landing_igniter",
+  "first_igniter",
+  "foil_rim",
+  "foil_leg",
+  "silicone",
+  "foam"
  ]
 }

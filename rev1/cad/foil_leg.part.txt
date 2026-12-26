@@ -1,0 +1,15 @@
+partdown 3
+part "Foil tape on a leg" {
+  bought
+  designation "Aluminium foil tape, up to 0.12 mm thick with its glue"
+  color "#d5d8dc"
+  mass 0.5 g
+  // It guards the leg near the landing motor's flame. Its axes are the leg's own
+  sketch wrap_view on xz { wrap = polygon([[3.42 mm, -250 mm], [2.52 mm, -300 mm], [2.52 mm, -321 mm], [-5.19 mm, -321 mm], [-5.75 mm, -250 mm]]) - polygon([[3.30 mm, -250 mm], [2.40 mm, -300 mm], [2.40 mm, -321 mm], [-5.068 mm, -321 mm], [-5.628 mm, -250 mm]]) }
+  wrap = extrude(wrap_view, 14 mm, both: true)
+  sketch side_view on xz(7 mm) { side = polygon([[3.42 mm, -250 mm], [2.52 mm, -300 mm], [2.52 mm, -321 mm], [-5.19 mm, -321 mm], [-5.75 mm, -250 mm]]) }
+  side = extrude(side_view, 0.12 mm)
+  sketch side_2_view on xz(-7 mm) { side = polygon([[3.42 mm, -250 mm], [2.52 mm, -300 mm], [2.52 mm, -321 mm], [-5.19 mm, -321 mm], [-5.75 mm, -250 mm]]) }
+  side_2 = extrude(side_2_view, 0.12 mm, down: true)
+  frame hinge = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

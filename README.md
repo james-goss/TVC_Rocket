@@ -2,6 +2,8 @@
 
 A small model rocket that flies up on one motor and lands itself, standing up, on a second one. It aims only for its own launch pad.
 
+**[Fly it in the simulator](https://claude.ai/artifact/UTk67EDin8LmKt1HFb2Z5U)** · **[Open the 3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL)** (both are private until their owner shares them)
+
 <p align="center">
 <img src="rev1/pictures/ready-to-fly.png" height="420" alt="Ready to fly: legs folded, fins on">
 <img src="rev1/pictures/landed.png" height="420" alt="Landed: four legs open, fins dropped">
@@ -11,14 +13,16 @@ A small model rocket that flies up on one motor and lands itself, standing up, o
 
 ## How it works
 
-1. **Up.** The first motor lifts it about 57 m. The fins steady it and hold the legs folded.
+1. **Up.** The first motor lifts it about 55 m. The fins steady it and hold the legs folded.
 2. **Drop.** As it starts to fall, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
 3. **Down.** The second motor lights. It tilts to steer, and the claws close into its flame to control the push.
 4. **Land.** It touches down at about 0.8 m/s.
 
-| Steering and claws | Cut in half | Flight computer |
+| Steering and claws | Wiring | Cut in half |
 |:---:|:---:|:---:|
-| <img src="rev1/pictures/claws-and-steering.png" height="300" alt="Landing motor, four servos and two steel claws"> | <img src="rev1/pictures/cutaway.png" height="300" alt="Cutaway showing both motors, the battery and the board"> | <img src="rev1/pictures/flight-controller.png" height="300" alt="The 72 mm round circuit board"> |
+| <img src="rev1/pictures/claws-and-steering.png" height="300" alt="Landing motor, four servos and two steel claws"> | <img src="rev1/pictures/wiring.png" height="300" alt="Every wire between the servos, battery, igniter and board"> | <img src="rev1/pictures/cutaway.png" height="300" alt="Cutaway showing both motors, the battery and the board"> |
+
+<p align="center"><img src="rev1/pictures/flight-controller.png" width="520" alt="The 72 mm round flight computer"></p>
 
 ## Rev 1 against the original
 
@@ -27,22 +31,22 @@ Both flown in the same simulator on the same 720 days, with wind from 0 to 7 m/s
 | | Original | Rev 1 |
 |---|---|---|
 | Landed well | 67% | **99%** |
-| Landed well in 5 to 7 m/s wind | 43% | **97%** |
+| Landed well in 5 to 7 m/s wind | 43% | **98%** |
 | Typical touchdown speed | 2.2 m/s | **0.8 m/s** |
 | Typical distance from the pad | 16 m | **7 m** |
-| Typical height | 53 m | **57 m** |
-| Pieces, counting every screw | about 150 | **60** |
+| Typical height | 53 m | **55 m** |
+| Pieces, counting every screw but not wires or tape | about 150 | **60** |
 | Printed parts | 16 | **8** |
 
-It is 639 mm tall, 79.5 mm across and about 950 g ready to fly.
+It is 639 mm tall, 79.5 mm across and about 960 g ready to fly.
 
 ## Build it
 
-- **Print at home:** eight parts in two filaments, none needing supports.
+- **Print at home:** eight parts, none needing supports. Carbon nylon for everything except the body, which is ASA Aero so the GPS can see out.
 - **Order:** two steel claws, one aluminium ring, one steel heat shield and the circuit board.
-- **Buy:** two Estes F15-0 motors per flight, four KST X08H Plus servos, a small battery and screws.
+- **Buy:** two Estes F15-0 motors per flight, four KST X08H Plus servos, four servo extension leads, a small battery and screws.
 
-The full list is in [PARTS.md](rev1/PARTS.md). The 25 assembly steps are in the Build it tab of the [3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL) (private until its owner shares it).
+The full list is in [PARTS.md](rev1/PARTS.md). The 25 assembly steps are in the Build it tab of the [3D model](https://claude.ai/artifact/WtmLHYzaL3hYGhHaGsNyfL).
 
 ## Before it flies
 
@@ -51,7 +55,7 @@ The full list is in [PARTS.md](rev1/PARTS.md). The 25 assembly steps are in the 
 3. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.
 4. **Check the circuit board.** Someone who knows electronics should look at it before it is ordered.
 5. **Move the flight software onto the board.** So far it only runs in the simulator.
-6. **First flights go up only, with a parachute.** Rev 1 has none, so they need a separate test nose. Check the launch rules with a local rocketry club.
+6. **Pick a calm day, on open ground, with everyone well back.** There is no parachute, so a failed landing is a crash. Check the launch rules with a local rocketry club first.
 
 The numbers and the weak spots are in [REVIEW.md](rev1/REVIEW.md).
 

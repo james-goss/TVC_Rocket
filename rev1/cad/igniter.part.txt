@@ -1,0 +1,15 @@
+partdown 3
+part "Motor igniter" {
+  bought
+  designation "Estes igniter, usually packed with the motors"
+  color "#c9ccd1"
+  mass 0.3 g
+  // Two thin wires with a dab at the tip, held in the nozzle. The wires lead out sideways
+  param out: length = 21 mm in 10..40 mm "How far the wires lead out"
+  sketch tip_plan on xy(4.4 mm) { tip = circle(d: 2 mm) }
+  tip = extrude(tip_plan, 2.8 mm)
+  color tip "#4a4a4d"
+  wire_1 = tube(along: [[-0.5 mm, 0, 5 mm], [-0.5 mm, 0, -3.6 mm], [-1.2 mm, out, -4.4 mm]], d: 0.6 mm, bend: 1.5 mm)
+  wire_2 = tube(along: [[0.5 mm, 0, 5 mm], [0.5 mm, 0, -3.6 mm], [1.2 mm, out, -4.4 mm]], d: 0.6 mm, bend: 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -79,6 +79,9 @@ def build(netfile, out, tracks=None):
         for p in ps: pin[p] = n
     for ref, p in parts.P.items():
         lib, name = p['fp'].split(':'); fp = pcbnew.FootprintLoad(os.path.join(HERE, '..', 'FC.pretty') if lib == 'FC' else LIB + lib + '.pretty', name)
+        ours = '%s.step' % name
+        if os.path.exists(os.path.join(HERE, '..', 'FC.3dshapes', ours)):   # 3D shapes KiCad does not come with
+            m = pcbnew.FP_3DMODEL(); m.m_Filename = '${KIPRJMOD}/FC.3dshapes/' + ours; fp.Models().clear(); fp.Models().push_back(m)
         fp.SetFPID(pcbnew.LIB_ID(lib, name)); fp.SetReference(ref); fp.SetValue(p['value'])
         x, y, a, *side = pl.PLACE[ref]
         b.Add(fp); fp.SetPosition(V(x, y))

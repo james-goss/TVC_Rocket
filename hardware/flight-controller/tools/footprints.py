@@ -3,7 +3,10 @@ import os, re, sys
 K = '/Applications/KiCad/KiCad.app/Contents/SharedSupport/footprints/'
 
 
-def fp(name, desc, attr, pads, body, marks='', model=None, off=(0, 0, 0), rot=(0, 0, 0)):
+MODEL = '(model "${KIPRJMOD}/FC.3dshapes/%s.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))'
+
+
+def fp(name, desc, attr, pads, body, marks=''):
     x1, y1, x2, y2 = body
     o = ['(footprint "%s" (version 20241229) (generator "fc-gen") (layer "F.Cu") (descr "%s") (attr %s)' % (name, desc, attr),
          '(property "Reference" "REF**" (at %g %g 0) (layer "F.SilkS") (effects (font (size 0.8 0.8) (thickness 0.12))))' % ((x1 + x2) / 2, y1 - 1.2),
@@ -14,7 +17,7 @@ def fp(name, desc, attr, pads, body, marks='', model=None, off=(0, 0, 0), rot=(0
     for n, kind, x, y, w, h, d in pads:
         if d: o.append('(pad "%s" thru_hole %s (at %g %g) (size %g %g) (drill %g) (layers "*.Cu" "*.Mask"))' % (n, kind, x, y, w, h, d))
         else: o.append('(pad "%s" smd %s (at %g %g) (size %g %g) (layers "F.Cu" "F.Mask" "F.Paste"))' % (n, kind, x, y, w, h))
-    if model: o.append('(model "${KIPRJMOD}/models/%s" (offset (xyz %g %g %g)) (scale (xyz 1 1 1)) (rotate (xyz %g %g %g)))' % ((model,) + off + rot))
+    o.append(MODEL % name)
     return '\n'.join(x for x in o if x) + ')\n'
 
 
@@ -41,7 +44,7 @@ def build(out):
       line(-2.7, -1, -2.7, 1) + line(2.7, -1, 2.7, 2.7) + line(2.7, 2.7, -1, 2.7) + word('+', -3.2, -2.6)))
     # u-blox kept the SAM-M8Q pads for the SAM-M10Q
     t = open(K + 'RF_GPS.pretty/ublox_SAM-M8Q.kicad_mod').read().replace('"ublox_SAM-M8Q"', '"ublox_SAM-M10Q"')
-    i = t.find('(model '); w('ublox_SAM-M10Q', t if i < 0 else t[:i].rstrip() + '\n)\n')
+    i = t.find('(model '); w('ublox_SAM-M10Q', (t[:t.rstrip().rfind(')')] if i < 0 else t[:i]).rstrip() + '\n\t' + MODEL % 'ublox_SAM-M10Q' + '\n)\n')
 
 
 if __name__ == '__main__':
