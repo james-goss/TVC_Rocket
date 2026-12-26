@@ -189,11 +189,14 @@ void crushFeet(const Config& cfg, const Ground& ground, const StepInputs& in, co
     }
 }
 
+// A springy leg rings a little before it settles: a fifth of what would stop it dead, N per m/s
+static double gripDamping(const StepInputs& in) { return 0.4 * std::sqrt(in.tube_stiffness * in.body.mass / 4); }
+
 // Pushes from the ground on everything that touches it. Each point gets pushed back out along the ground's
 // surface normal (which tilts on slopes and bumps), with a damper for the bounciness asked for. Friction fights
 // sliding. That gives landings, skids and tipping over. When foot_out is given, the foot forces are saved there.
 static void groundForces(const Config& cfg, const StepInputs& in, const RigidBodyState& s, Vec3& force_world,
-                         Vec3& torque_body, FootLoads* foot_out) {
+                         Vec3& torque_body, FootLoads* foot_out, FootGrip* new_grip = nullptr) {
     const BodyProps& b = in.body;
     const Ground& ground = *in.ground;
 
@@ -232,7 +235,20 @@ static void groundForces(const Config& cfg, const StepInputs& in, const RigidBod
         Vec3 f = out * push;
         Vec3 sliding = v - out * sinking;
         double slide = length(sliding);
-        if (slide > 1e-6) {
+        if (cfg.lab_grip > 0 && foot >= 0) {
+            // Grip, then slip: the leg bends sideways like a spring until the push passes what friction can hold
+            Vec3 stretch;
+            if (in.foot_grip.held[foot]) { stretch = s.position + rotate(s.attitude, arm) - in.foot_grip.anchor[foot]; stretch = stretch - out * dot(stretch, out); }
+            Vec3 pull = stretch * in.tube_stiffness + sliding * gripDamping(in);
+            double size = length(pull), most_grip = cfg.ground_friction * push;
+            if (size > 1e-9) f = f - pull * (std::min(size, most_grip) / size);
+            if (new_grip) {
+                Vec3 at = s.position + rotate(s.attitude, arm);
+                double bend = length(stretch) * in.tube_stiffness;
+                if (bend > most_grip) stretch = stretch * (most_grip / bend);
+                new_grip->anchor[foot] = at - stretch; new_grip->held[foot] = true;
+            }
+        } else if (slide > 1e-6) {
             Vec3 direction = sliding / slide;
             double stopping_force = 0.2 * slide / (give(arm, direction) * cfg.physics_dt);
             double friction = cfg.lab_contact > 0 ? cfg.ground_friction * push * std::tanh(slide / 0.05) : std::min(cfg.ground_friction * push, stopping_force);
@@ -264,6 +280,12 @@ static void groundForces(const Config& cfg, const StepInputs& in, const RigidBod
         double k = ground.stiffness(point.x, point.y);
         apply(arm, out, k * below * out.z, k, below * out.z, -1, false);
     }
+}
+
+void slipFeet(const Config& cfg, const StepInputs& in, const RigidBodyState& s, FootGrip& grip) {
+    FootGrip now; Vec3 force, torque; StepInputs feet_only = in; feet_only.body_points = nullptr; feet_only.foot_grip = grip;
+    if (in.ground_active) groundForces(cfg, feet_only, s, force, torque, nullptr, &now);
+    grip = now;
 }
 
 void footLoads(const Config& cfg, const StepInputs& in, const RigidBodyState& s, FootLoads& out) {

@@ -38,6 +38,8 @@ private:
 
 // How far each foot's EPS ball has been crushed flat. It never springs back, so this only ever grows.
 using FootCrush = std::array<double, 4>;
+// Where each foot last gripped the ground (world). The leg bends sideways from there until the foot slips
+struct FootGrip { std::array<Vec3, 4> anchor{}; std::array<bool, 4> held{}; };
 
 // Everything that stays the same during one physics step
 struct StepInputs {
@@ -59,6 +61,7 @@ struct StepInputs {
     std::array<Vec3, 4> foot_centre{};  // ball centres, body frame
     std::array<Vec3, 4> leg_dir{};      // unit vector along each leg tube, hinge to foot
     FootCrush foot_crush{};
+    FootGrip foot_grip{};
     double foot_radius = 0.0125;   // EPS ball
     double tube_stiffness = 1e4;   // N/m: how much the carbon tube bends at its tip (3 E I / L^3)
     const std::vector<Vec3>* body_points = nullptr;  // other things that can touch down: nozzle, rim, lobes, nose
@@ -76,6 +79,8 @@ double airDensity(double altitude);  // kg/m^3 at a height above the pad
 double lowestPoint(const Config& cfg, const Ground& ground, const StepInputs& in, const RigidBodyState& s);
 // After each step: any foot ball pressed in further than before gives way and stays flat
 void crushFeet(const Config& cfg, const Ground& ground, const StepInputs& in, const RigidBodyState& s, FootCrush& crush);
+// After each step: a foot that slips drags its grip point along, and a foot in the air lets go
+void slipFeet(const Config& cfg, const StepInputs& in, const RigidBodyState& s, FootGrip& grip);
 // The ground forces on the feet right now
 void footLoads(const Config& cfg, const StepInputs& in, const RigidBodyState& s, FootLoads& out);
 RigidBodyState rk4Step(const Config& cfg, const StepInputs& in, const RigidBodyState& s, double dt);

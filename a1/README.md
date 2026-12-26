@@ -29,12 +29,14 @@ The electronics, servos, claws, steering, motors, rubber ring and screws are the
 | | Rev 1 | A1 version |
 |---|---|---|
 | Landed well, within the flying limits (5 m/s wind, level ground) | 99.8% | 99.8% |
-| Landed well, wind up to 7 m/s and rougher ground | 99.6% | 99.3% |
+| Landed well, wind up to 7 m/s and rougher ground | 99.5% | 99.3% |
 | Typical height | 57 m | 54 m |
 | Typical touchdown speed, straight down | 0.75 m/s | 0.71 m/s |
 | Typical distance from the pad | 4.8 m | 4.5 m |
 | Tipped past sideways near the top, within the limits | 0.5% | 1.5% |
 | Weight ready to fly | about 945 g | about 960 g |
+
+**Grip on grass.** The feet can slide or stick. The numbers above assume a grip of 0.5, where grip is the sideways push it takes to slide, divided by the weight. Within the flying limits the A1 version lands 99.6% of the time at a grip of 0.3, 0.5 or 0.7, 99.4% at 1.0 and 98.3% at 2.0 (480 days each). For scale, a golf ball slides on artificial turf at about 0.3 and football boots grip real grass at about 0.7. Nobody has measured printed PETG feet on grass.
 
 ## Print
 

@@ -137,6 +137,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     double fin_scale = 1, sleeve_drop_time = -1;
     if (truth.lab_fin_cn_mc > 0) { std::mt19937 r3(seed * 104729u); std::normal_distribution<double> g3(0, 1); fin_scale = std::max(0.3, 1 + truth.lab_fin_cn_mc * g3(r3)); }
     FootCrush crush{};
+    FootGrip grip{};
     FootLoads loads;
     auto writeLog = [&](double t, const BodyProps& mp, const Commands& c) {
         if (!log.is_open()) return;
@@ -357,6 +358,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         in.ground_active = falling;  // the legs come out on the way down
         in.ground = &ground;
         in.foot_crush = crush;
+        in.foot_grip = grip;
         in.foot_radius = truth.lab_foot_r > 0 ? truth.lab_foot_r : vehicle.legs.foot_radius;
         in.tube_stiffness = tube_k;
         in.body_points = &body_points;
@@ -444,6 +446,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
 
         footLoads(truth, in, state, loads);  // with the crush from before this step, the same forces the step used
         crushFeet(truth, ground, in, state, crush);
+        if (truth.lab_grip > 0) slipFeet(truth, in, state, grip);
         double lowest = lowestPoint(truth, ground, in, state);
         bool was_touching = touching;
         touching = lowest <= 0;
