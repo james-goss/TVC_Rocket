@@ -115,6 +115,7 @@ private:
     bool wind_set = false; Vec3 side_felt; double wind_time = 0, gy_now = 0, gz_now = 0, held_cmd_y = 0, held_cmd_z = 0;
     void feelWind(const SensorData& data, double dt);
     Vec3 push_felt;  // m/s^2 (east, north, up), everything but gravity, smoothed
+    double peak_at = -1;         // when it stopped climbing
     double pushed_at = 0;        // when the first motor was last felt pushing
     double landing_lit_at = -1;  // when we expect the landing motor to light
     Vec3 rate_prev, alpha_f;

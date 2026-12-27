@@ -108,7 +108,7 @@ Config loadConfig(const std::string& path) {
     OPT(lab_fc_imu_comp);
     OPT(max_slide_speed);
     OPT(fc_learn); OPT(fc_claw_tau); OPT(fc_motor_sure); OPT(fc_claws_sure); OPT(fc_learn_noise); OPT(fc_motor_drift); OPT(fc_claws_drift);
-    OPT(fc_brake_hard); OPT(fc_sync); OPT(fc_warm_air); OPT(fc_burnout_wait); OPT(fc_level); OPT(fc_level_max);
+    OPT(fc_brake_hard); OPT(fc_sync); OPT(fc_warm_air); OPT(fc_burnout_wait); OPT(fc_leg_wait); OPT(fc_level); OPT(fc_level_max);
     OPT(real_world); OPT(rw_motor_thrust); OPT(rw_motor_time); OPT(rw_motor_peak); OPT(rw_motor_fade); OPT(rw_igniter_spread); OPT(rw_igniter_slow); OPT(rw_igniter_slow_by); OPT(rw_no_light); OPT(rw_early_light); OPT(rw_claw_leak); OPT(rw_claw_wear); OPT(rw_claw_curve); OPT(rw_claw_side); OPT(rw_claw_lag); OPT(rw_claw_arm); OPT(rw_battery_full); OPT(rw_battery_low); OPT(rw_battery_ohms); OPT(rw_servo_amps); OPT(rw_igniter_amps); OPT(rw_slop); OPT(rw_soft_mount); OPT(rw_delay); OPT(rw_crooked_motor); OPT(rw_crooked_sensor); OPT(rw_sensor_drift); OPT(rw_shake); OPT(rw_puff); OPT(rw_hot_day); OPT(rw_drag); OPT(rw_tail_grip); OPT(rw_plume_drag); OPT(rw_gusts); OPT(rw_thermals); OPT(rw_veer); OPT(rw_gust_twist); OPT(rw_ground);
     OPT(lab_aero_face);
     OPT(lab_stowed_drag);

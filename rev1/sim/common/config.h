@@ -24,6 +24,7 @@ struct Config {
     double fc_motor_sure = 0.08, fc_claws_sure = 0.2, fc_learn_noise = 0.02, fc_motor_drift = 0.03, fc_claws_drift = 0.1;  // how sure it is at the start, how noisy the push feels, how fast both change
     double fc_brake_hard = 0;  // share of this motor's push it may use to stop when time is short (0 = never brake harder than landing_brake)
     double fc_level = 0, fc_level_max = 5;  // how hard each GPS fix corrects which way is up, and the biggest GPS disagreement it believes (m/s)
+    double fc_leg_wait = -1;     // s after the peak that a leg servo lets the legs go. Below 0 = no leg servo, the dropping fins free them
     double fc_burnout_wait = 0;  // s the push has to stay gone before it believes the first motor has burnt out
     double fc_warm_air = 0;    // 1 = correct the height for the air temperature
 

@@ -30,6 +30,7 @@ struct FlightResult {
     double landing_y = 0;
 
     // The legs
+    double peak_time = -1, light_time = -1, leg_slam = 0;  // when it stopped climbing, when the landing motor lit, fastest a leg hit its stop (rad/s)
     double leg_release_time = -1;  // when the release command reached the keeper servo's goal
     double legs_out_time = -1;     // when the last leg latched
     int legs_latched_at_touchdown = 0;  // how many were locked out when the rocket first touched down

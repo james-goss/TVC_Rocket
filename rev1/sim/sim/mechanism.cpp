@@ -515,7 +515,7 @@ void Mechanism::updateLegs(double t, double dt, const MechanismMotion& m) {
         L.angle += L.rate * dt;
 
         if (down) {
-            if (L.angle < hi) { L.angle = hi; if (L.rate < 0) L.rate = -truth.leg_stop_restitution * L.rate; if (!L.latched) { L.latched = true; if (L.deploy_time < 0) L.deploy_time = t; } }
+            if (L.angle < hi) { L.angle = hi; L.slam = std::max(L.slam, -L.rate); if (L.rate < 0) L.rate = -truth.leg_stop_restitution * L.rate; if (!L.latched) { L.latched = true; if (L.deploy_time < 0) L.deploy_time = t; } }
             if (L.angle > 178 * DEG) { L.angle = 178 * DEG; if (L.rate > 0) L.rate = -truth.leg_stop_restitution * L.rate; }
             continue;
         }

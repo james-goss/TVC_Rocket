@@ -72,6 +72,7 @@ struct Leg {
     bool failed = false;          // the plunger hole or pin gave way
     double plunger_load = 0;      // N on the plunger pin now
     double peak_plunger_load = 0;
+    double slam = 0;              // fastest it hit the stop, rad/s
     double deploy_time = -1;      // when it first reached the stop
     double inertia = 0;           // about the hinge axis
 };

@@ -68,7 +68,9 @@ Commands FlightComputer::update(const SensorData& data) {
             if (cfg.lab_fin_ctrl > 0) steer(data, cfg.lab_gd_cl > 0 && velocity.z > cfg.lab_gd_cv ? climbGuide(data) : Vec3{0, 0, 1}, cmd);
             // Past the top and starting to fall: let the legs go while the air is still slow enough for their springs
             if (velocity.z < -cfg.leg_release_speed && cfg.lab_sep_hold <= 0) sleeve_dropped = true;
-            if (cfg.lab_leg_alt <= 0 && (velocity.z < -cfg.leg_release_speed || cfg.lab_release_at_burnout > 0)) releaseLegs();
+            if (velocity.z < 0 && peak_at < 0) peak_at = data.time;
+            if (cfg.fc_leg_wait >= 0) { if (peak_at >= 0 && data.time >= peak_at + cfg.fc_leg_wait) releaseLegs(); }
+            else if (cfg.lab_leg_alt <= 0 && (velocity.z < -cfg.leg_release_speed || cfg.lab_release_at_burnout > 0)) releaseLegs();
             if (cfg.landing_motor && timeToLight(data)) {
                 cmd.fire_landing = true;
                 landing_lit_at = data.time + cfg.landing_ignition_delay;

@@ -471,7 +471,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
 
         result.apogee = std::max(result.apogee, state.position.z - start_cg);
         if (state.velocity.z < 0 && result.apogee > 1.0) {
-            if (!falling) result.apogee_tilt_deg = tiltDegrees(state.attitude);
+            if (!falling) { result.apogee_tilt_deg = tiltDegrees(state.attitude); result.peak_time = t; }
             falling = true;
         }
         if (!falling) continue;
@@ -512,7 +512,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         result.foot_crush_used = std::max(result.foot_crush_used, crush[i]);
         result.plunger_failed = result.plunger_failed || mech.leg[i].failed;
         result.peak_plunger_load = std::max(result.peak_plunger_load, mech.leg[i].peak_plunger_load);
-        result.legs_out_time = std::max(result.legs_out_time, mech.leg[i].deploy_time);
+        result.legs_out_time = std::max(result.legs_out_time, mech.leg[i].deploy_time); result.leg_slam = std::max(result.leg_slam, mech.leg[i].slam); result.light_time = landing.ignition_time;
     }
     result.leg_open = g_leg_open; result.leg_side = g_leg_side; result.leg_both = g_leg_both; result.leg_axial = g_leg_axial;
     result.boost_mean_tilt_deg = boost_steps ? boost_tilt_sum / boost_steps : 0;
