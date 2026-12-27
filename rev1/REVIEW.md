@@ -92,6 +92,14 @@ How many times the expected load each part should take.
 
 A second set of 400 days inside the flying limits, the ones on the [simulator page](https://james-goss.github.io/TVC_Rocket/), landed 93%, and another 800 landed 92%. Together that is 92% of 1680 flights. With every part twice as wrong, 45% landed well.
 
+**These flights left from a 1.1 m launch rail. The rocket no longer uses one, and it makes no real difference.** Flown both ways on the same days, 480 for each wind limit, on the standard test:
+
+| | With a rail | No rail |
+|---|---|---|
+| Landed well, wind up to 5 m/s | 90.2% | 91.5% |
+| Landed well, wind up to 7 m/s | 88.5% | 88.5% |
+| Typical height | 52 to 53 m | 52 to 53 m |
+
 Why 89 of the 960 standard test flights failed:
 
 | Reason | Flights |
@@ -134,8 +142,10 @@ What happens when something is off, 240 flights each in wind up to 7 m/s:
 
 ## Weak spots
 
-- **The first motor is overloaded.** The rocket is about 81% over the F15-0's rated lift-off weight. It leaves a 1.1 m rail at only 5.3 m/s. The F15-0 also bursts out of its top when it burns out, and only the printed floor keeps that off the landing motor.
-- **Both motors stay F15-0.** The AeroTech E30 was looked at for the first motor. It leaves the rail at 9.6 m/s and has no published weight limit, but it needs a second kind of motor and new fins, and reached 50 m when this one reached 57 m. It landed no more often in the simulator, so it was turned down for simplicity.
+- **The first motor is overloaded.** The rocket is about 81% over the F15-0's rated lift-off weight. It lifts off slowly, and is doing only about 5.3 m/s after 1.1 m. The F15-0 also bursts out of its top when it burns out, and only the printed floor keeps that off the landing motor.
+- **Both motors stay F15-0.** The AeroTech E30 was looked at for the first motor. It would be doing 9.6 m/s after 1.1 m and has no published weight limit, but it needs a second kind of motor and new fins, and reached 50 m when this one reached 57 m. It landed no more often in the simulator, so it was turned down for simplicity.
+- **Only tape holds the first motor in the fins.** When it bursts out of its top, the pressure pushes the hot case back out of the sleeve, and roughly half a bar would beat the tape. It needs a proper lock before any flight.
+- **There is no launch rail, and no stand yet.** The rocket steers from the moment it lifts off. On its own feet it blows over in a steady wind of about 6 m/s (worked out), so it needs a stand that holds all four. The [US hobby safety code](https://nar.org/ModelRocketSafetyCode) asks for a launch rod, tower or rail, so a rocketry club has to agree to this first.
 - **Estes doesn't sell the F15-0 for landing**, only for lifting off.
 - **The dropped fins still tap the rocket in about 1 flight in 3.** The bump is usually under 1.5 m/s. About 1 flight in 700 fails because of it. By the time the landing motor lights they are at least 1.7 m away in 95% of flights. The model treats them as a ball, so it can't show a fin catching on a leg.
 - **The simulator still has a small fifth servo** from the original leg latch, standing in for the fins letting go of the legs. It opens the legs about 0.04 s before the fins are clear. That is too short to change the landings, but a fin that jams is not modelled.
