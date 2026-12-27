@@ -31,7 +31,10 @@ Commands FlightComputer::update(const SensorData& data) {
     if (cfg.lab_felt > 0) {  // feel the motor push instead of guessing it from the clock
         double up = rotateBack(attitude, velocity).x, drag = state == FlightState::LandingBurn ? drag_k * up * up : 0;
         thrust_felt += ((data.accel.x - drag) * mass - thrust_felt) * (dt / (0.03 + dt));
-        if (state == FlightState::LandingBurn && !lit_felt && thrust_felt > 3.5) lit_felt = true;
+        if (state == FlightState::LandingBurn && !lit_felt && thrust_felt > 3.5) {
+            lit_felt = true;
+            if (cfg.fc_sync > 0) landing_lit_at = data.time - 0.10;  // it really lit now, not when the plan said, so read the thrust curve from here
+        }
     }
     if (cfg.lab_guide > 0) {
         if (sleeve_dropped && !fins_set) { fins_set = true; fins_at = Vec3{position.x + 1.3 * velocity.x + 0.1 * wind_guess.x, position.y + 1.3 * velocity.y + 0.1 * wind_guess.y, 0}; }
@@ -56,8 +59,9 @@ Commands FlightComputer::update(const SensorData& data) {
                 steer(data, normalize(normalize(air) * cfg.lab_aim_mix + Vec3{0, 0, 1} * (1 - cfg.lab_aim_mix)), cmd);
             } else if (cfg.lab_guide > 0) steer(data, climbGuide(data), cmd);
             else steer(data, padDirection(data, cfg.pad_return, cfg.boost_max_lean_deg), cmd);  // (with lab_aim_T: climb slightly upwind, so the wind carries it back over the pad)
-            // Burnout: the push along the nose drops off
-            if (data.time - state_start > 1.0 && data.accel.x < 5.0) changeState(FlightState::Coast, data.time);
+            // Burnout: the push along the nose drops off and stays off. One low reading can just be the motor shaking the sensor
+            if (data.accel.x >= 5.0) pushed_at = data.time;
+            if (data.time - state_start > 1.0 && data.accel.x < 5.0 && data.time - pushed_at >= cfg.fc_burnout_wait) changeState(FlightState::Coast, data.time);
             break;
 
         case FlightState::Coast:
@@ -84,7 +88,12 @@ Commands FlightComputer::update(const SensorData& data) {
             if (cfg.lab_fc_touch > 0 && data.time > landing_lit_at + 0.5 && altitude < 1.2 && length(data.accel) > 35) touched = true;
             if (touched) cmd.throttle = cfg.throttle_min;
             last_throttle = cmd.throttle;
-            if (cfg.lab_trim > 0 && !touched) {
+            if (cfg.fc_learn > 0 && !touched) {  // ask the claws for the blocking that really gives the push we want
+                learnMotor(data);
+                double block = std::clamp((1 - cmd.throttle) / claws, 0.0, 1 - cfg.throttle_min);
+                asked_block += (block - asked_block) * std::min(1.0, dt / cfg.fc_claw_tau);  // the claws follow a moment later
+                cmd.throttle = 1 - block;
+            } else if (cfg.lab_trim > 0 && !touched) {
                 double step = trim_t < 0 ? 0 : std::clamp(data.time - trim_t, 0.0, 0.05); trim_t = data.time;
                 double full = curve.thrust(data.time - landing_lit_at);
                 expected += (cmd.throttle - expected) * std::min(1.0, step / 0.06);
@@ -187,11 +196,15 @@ void FlightComputer::estimate(const SensorData& data, double dt) {
     }
     rate_prev = rate;
     // Velocity: integrate the accelerometer, which feels every force except gravity
-    velocity += (rotate(attitude, a_body) - Vec3{0, 0, GRAVITY}) * dt;
+    Vec3 push = rotate(attitude, a_body);
+    velocity += (push - Vec3{0, 0, GRAVITY}) * dt;
+    push_felt += (push - push_felt) * (dt / (0.1 + dt));
 
     // Altitude: integrate the velocity, and gently pull both toward the barometer
     double w = cfg.estimator_gain;
-    double error = data.baro_altitude - ground_altitude - altitude;
+    double risen = data.baro_altitude - ground_altitude;
+    if (cfg.fc_warm_air > 0) risen *= (273.15 + data.air_temp) / 288.15;  // warm air is thinner, so the same pressure drop means more height
+    double error = risen - altitude;
     if (cfg.lab_fc_baro > 0) error -= cfg.lab_fc_baro * dot(velocity, velocity) / (2 * GRAVITY);  // moving air makes the barometer read high by a known amount
     if (data.time - laser_seen < 0.3) error = 0;  // the laser is better
     if (data.laser_new && altitude < 12 && std::fabs(data.laser_height - altitude) < 3) { altitude += 0.2 * (data.laser_height - altitude); laser_seen = data.time; }
@@ -207,7 +220,15 @@ void FlightComputer::estimate(const SensorData& data, double dt) {
         Vec3 then = history.front().velocity;
         for (const Snapshot& s : history)
             if (s.time <= data.time - cfg.gps_latency) then = s.velocity;
-        velocity += (data.gps_velocity - then) * cfg.gps_velocity_gain;
+        Vec3 off = data.gps_velocity - then;
+        velocity += off * cfg.gps_velocity_gain;
+        // The shaking motor slowly spoils our idea of which way is up. If "up" is wrong, the push we feel adds up to a speed in
+        // the wrong direction, so while something is pushing, the difference from the GPS shows which way to turn it back.
+        double hard = dot(push_felt, push_felt);
+        if (cfg.fc_level > 0 && state != FlightState::Pad && length(off) < cfg.fc_level_max) {
+            Vec3 turn = cross(push_felt, off) * (cfg.fc_level / (hard + 25));
+            attitude = normalize(fromAxisAngle(turn, length(turn)) * attitude);
+        }
     }
 }
 
@@ -352,7 +373,7 @@ Vec3 FlightComputer::climbGuide(const SensorData& data) const {
 
 Vec3 FlightComputer::landGuide(const SensorData& data) const {
     double h = std::max(altitude, 0.0), down = std::max(-velocity.z, 0.3);
-    double lit = data.time - landing_lit_at, left = std::max(curve.burnTime() - std::max(lit, 0.0), 0.2);
+    double lit = data.time - landing_lit_at, left = std::max(lit < 0 ? curve.burnTime() : burnLeft(data.time), 0.2);
     double T = std::min(2 * h / (down + cfg.touchdown_speed), left);
     Vec3 x{position.x, position.y, 0}, v{velocity.x, velocity.y, 0};
     bool dodge = false;
@@ -437,7 +458,7 @@ bool FlightComputer::timeToLight(const SensorData& data) const {
 // (braking evenly at landing_brake, easing to touchdown_speed at the ground). Falling too fast,
 // open the paddles. Too slow, close them.
 double FlightComputer::landingThrottle(const SensorData& data) const {
-    double full_thrust = curve.thrust(data.time - landing_lit_at);
+    double full_thrust = landingFull(data.time);
     if (full_thrust <= 0) return 1;  // motor isn't burning yet (as far as we know)
 
     double height = std::max(altitude, 0.0);
@@ -458,13 +479,18 @@ double FlightComputer::landingThrottle(const SensorData& data) const {
         braking = std::max(0.0, cfg.lab_share_plan * full_thrust / std::max(mass, 0.1) - GRAVITY);
     }
     if (cfg.lab_burn_margin > 0) {  // be down before the motor runs out: slowing evenly to a stop takes 2 h / v, so never fall slower than that allows
-        double left = curve.burnTime() - (data.time - landing_lit_at) - cfg.lab_burn_margin;
+        double left = burnLeft(data.time) - cfg.lab_burn_margin;
         double need = left > 0.15 ? 2 * height / left - cfg.lab_need_td : 0;
         if (cfg.lab_plan > 0) {  // brake first, settle last: fall no slower than gets us down in time at a steady speed
             left = std::max(left, 0.12);
             double spare = cfg.lab_spare * std::max(0.0, std::hypot(position.x, position.y) - 8.0);  // near the pad the ground is where we expect it
             need = (height + spare) / left;
-            double vmax = std::max(std::sqrt(2 * cfg.landing_brake * height), spare > 0 ? 1.6 : 0.0);  // but never faster than the motor can still stop
+            double hard = cfg.landing_brake;
+            if (cfg.fc_brake_hard > 0) {  // a strong motor burns out sooner but can also stop harder, and a weak one the other way round
+                double push = motor * curve.thrust(std::clamp((data.time - landing_lit_at) * motor, 0.9, curve.burnTime() - 0.4));
+                hard = std::max(cfg.fc_brake_hard * push / std::max(mass, 0.1) - GRAVITY, 3.0);
+            }
+            double vmax = std::max(std::sqrt(2 * hard * height), spare > 0 ? 1.6 : 0.0);  // but never faster than the motor can still stop
             need = std::min(need, std::max(vmax, cfg.touchdown_speed));
         }
         if (need > -target_speed && (height > 0.3 || cfg.lab_spare > 0)) { target_speed = -std::min(need, 25.0); braking = std::min(cfg.landing_brake, target_speed * target_speed / (2 * std::max(height, 0.3))); }
@@ -475,7 +501,34 @@ double FlightComputer::landingThrottle(const SensorData& data) const {
     // Only the upward part of the thrust slows us down
     double pointing_up = std::max(rotate(attitude, {1, 0, 0}).z, 0.5);
     double wanted_thrust = (wanted_accel + GRAVITY) * mass / pointing_up;
-    double least = cfg.throttle_min;
+    double least = cfg.fc_learn > 0 ? 0 : cfg.throttle_min;
     if (cfg.lab_steer_thr > 0 && altitude > 1.5) least = std::clamp(cfg.lab_steer_thr / full_thrust * std::clamp((tiltDegrees(attitude) - 3) / 5, 0.0, 1.0), cfg.throttle_min, 1.0);  // leaning: keep enough thrust to push it back upright
     return std::clamp(wanted_thrust / full_thrust, least, 1.0);
+}
+
+double FlightComputer::landingFull(double time) const {
+    double t = time - landing_lit_at;
+    if (cfg.fc_learn <= 0) return curve.thrust(t);
+    t *= motor;
+    if (t > curve.burnTime() - 0.1 && thrust_felt > 2) t = curve.burnTime() - 0.1;  // still pushing, so it hasn't run out yet
+    return motor * curve.thrust(t);
+}
+
+double FlightComputer::burnLeft(double time) const { return curve.burnTime() / (cfg.fc_learn > 0 ? motor : 1) - (time - landing_lit_at); }
+
+// The push we feel is motor x (1 - claws x blocking) of what the motor should give. Two unknowns, so keep a running best fit
+// of both: start sure to within fc_motor_sure and fc_claws_sure, and shift them a little with every reading.
+void FlightComputer::learnMotor(const SensorData& data) {
+    double step = learn_t < 0 ? 0 : std::clamp(data.time - learn_t, 0.0, 0.05), t = data.time - landing_lit_at, full = curve.thrust(std::min(t * motor, curve.burnTime() - 0.1));
+    if (learn_t < 0) { sure_mm = cfg.fc_motor_sure * cfg.fc_motor_sure; sure_cc = cfg.fc_claws_sure * cfg.fc_claws_sure; sure_mc = 0; }
+    learn_t = data.time;
+    if (!lit_felt || t < 0.45 || step <= 0 || thrust_felt < 2) return;  // the first spike is different every time, so wait for it to pass
+    double felt = (data.accel.x - drag_k * velocity.z * velocity.z) * mass / full, c = motor * claws;  // felt = motor - c x blocking
+    double miss = felt - (motor - c * asked_block), noise = cfg.fc_learn_noise * cfg.fc_learn_noise / step;
+    double pm = sure_mm - asked_block * sure_mc, pc = sure_mc - asked_block * sure_cc, size = pm - asked_block * pc + noise;
+    double km = pm / size, kc = pc / size;
+    motor += km * miss; c += kc * miss;
+    sure_mm -= km * pm; sure_mc -= km * pc; sure_cc -= kc * pc;
+    sure_mm += cfg.fc_motor_drift * cfg.fc_motor_drift * step; sure_cc += cfg.fc_claws_drift * cfg.fc_claws_drift * step;  // both change slowly as it burns
+    motor = std::clamp(motor, 0.75, 1.3); claws = std::clamp(c / motor, 0.4, 1.3);
 }

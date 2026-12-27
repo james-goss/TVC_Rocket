@@ -1,5 +1,6 @@
 #include "simulation.h"
 #include <cmath>
+#include <deque>
 #include <fstream>
 #include <random>
 #include "flight_computer.h"
@@ -54,9 +55,15 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     Vec3 cg_shift = sideways() * truth.cg_offset;
     Vec3 kick_direction = sideways();
 
-    Motor ascent{&ascent_curve, truth.ascent_thrust_scale};
-    Motor landing{&curve, truth.landing_thrust_scale};
+    const bool real = truth.real_world > 0;
+    ThrustCurve ascent_real = ascent_curve.shaped(truth.rw_ascent_peak, truth.rw_ascent_fade), landing_real = curve.shaped(truth.rw_landing_peak, truth.rw_landing_fade);
+    Motor ascent{&ascent_real, truth.ascent_thrust_scale};
+    Motor landing{&landing_real, truth.landing_thrust_scale};
     if (truth.lab_mc_burn_time > 0 && seed > 0) { std::mt19937 r2(seed * 7919u); std::normal_distribution<double> g2(0, 1); ascent.ts = 1 + truth.lab_mc_burn_time * g2(r2); landing.ts = 1 + truth.lab_mc_burn_time * g2(r2); }
+    ascent.ts *= truth.rw_ascent_time; landing.ts *= truth.rw_landing_time;
+    const double air_scale = 288.15 / (273.15 + truth.rw_temp), usual_push = curve.totalImpulse() / curve.burnTime();
+    double claw_now = 0;  // share blocked, a moment behind the claws
+    bool popped = false, puffed_drop = false, puffed_light = false;
     double exhaust_speed = curve.totalImpulse() / curve.propellantMass();  // thrust / exhaust_speed = kg/s burned
 
     // The spent ascent motor, once the landing motor has kicked it out
@@ -129,7 +136,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
                "claw_r_deg,claw_l_deg,blocked_share,keeper_ring_deg,"
                "leg1_deg,leg2_deg,leg3_deg,leg4_deg,legs_released,legs_latched,legs_failed,"
                "plunger1_n,plunger2_n,plunger3_n,plunger4_n,foot1_n,foot2_n,foot3_n,foot4_n,"
-               "crush1_mm,crush2_mm,crush3_mm,crush4_mm,gimbal_at_stop\n";
+               "crush1_mm,crush2_mm,crush3_mm,crush4_mm,gimbal_at_stop,landing_full_n,landing_push_n,asked_share,learned_motor,learned_claws\n";
     }
     ServoTargets targets;
     std::mt19937 laser_rng(seed * 7919u + 17); double laser_next = 0, laser_scale = 0.01 * std::normal_distribution<double>(0, 1)(laser_rng);
@@ -137,7 +144,9 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     double fin_scale = 1, sleeve_drop_time = -1;
     if (truth.lab_fin_cn_mc > 0) { std::mt19937 r3(seed * 104729u); std::normal_distribution<double> g3(0, 1); fin_scale = std::max(0.3, 1 + truth.lab_fin_cn_mc * g3(r3)); }
     FootCrush crush{};
+    FootGrip grip{};
     FootLoads loads;
+    double landing_full_push = 0, landing_push = 0;  // N, the landing motor with the claws open, and what is left after they block it
     auto writeLog = [&](double t, const BodyProps& mp, const Commands& c) {
         if (!log.is_open()) return;
         Vec3 w = wind.velocity(state.position.z);
@@ -176,7 +185,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             << length(loads.force[0]) << "," << length(loads.force[1]) << "," << length(loads.force[2]) << ","
             << length(loads.force[3]) << ","
             << crush[0] * 1e3 << "," << crush[1] * 1e3 << "," << crush[2] * 1e3 << "," << crush[3] * 1e3 << ","
-            << mech.tvc_at_stop << "\n";
+            << mech.tvc_at_stop << "," << landing_full_push << "," << landing_push << "," << c.throttle << "," << computer.motor << "," << computer.claws << "\n";
     };
 
     FlightResult result;
@@ -187,8 +196,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
     bool touching = false;
     double end_time = truth.max_time;
     Commands cmd;       // what the hardware is doing now
-    Commands next_cmd;  // what the flight computer just asked for, arriving after control_delay
-    double next_cmd_at = -1;
+    std::deque<std::pair<double, Commands>> on_the_way;  // what the flight computer has asked for, each arriving after control_delay
     Vec3 acceleration;  // from the last physics step, the accelerometer and the leg loads need it
     Vec3 angular_acceleration;
     double tube_k = tubeStiffness(truth, vehicle); g_leg_open = g_leg_side = g_leg_both = g_leg_axial = 0;
@@ -258,6 +266,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             flutter.update(truth.thrust_roughness, steps_per_control * dt, rng);
             bool burning = ascent_now + landing_now > 1.0;
             double airspeed = length(state.velocity - wind.velocity(state.position.z));
+            sensors.push = (ascent_now + landing_now) / usual_push;
             SensorData sd = sensors.read(t, state, acceleration, burning, airspeed, angular_acceleration, mp.cg.x);
             if (truth.lab_laser > 0 && t >= laser_next) {  // small laser distance sensor looking down past the tail, 100 readings a second, 10 ms old
                 laser_next = t + 0.01;
@@ -265,13 +274,20 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
                 std::normal_distribution<double> g(0, 1); std::uniform_real_distribution<double> u(0, 1);
                 if (h > 0 && c > 0.8 && h / c < truth.lab_laser && u(laser_rng) > (burning ? truth.lab_laser_drop : 0.03)) { sd.laser_new = true; sd.laser_height = h * (1 + laser_scale) + std::max(truth.lab_laser_err, 0.01 * h) * g(laser_rng); }
             }
-            next_cmd = computer.update(sd);
-            next_cmd_at = t + truth.control_delay;
+            Commands next_cmd = computer.update(sd);
+            on_the_way.push_back({t + truth.control_delay, next_cmd});
 
             if (next_cmd.fire_ascent) ascent.ignition_time = t + truth.ascent_ignition_delay;
+            const bool ascent_done = ascent.ignition_time >= 0 && t > ascent.ignition_time + ascent.ts * ascent_curve.burnTime();
+            if (real) {  // hot gas pushes on the height sensor for a moment
+                if (ascent_done && !popped) { popped = true; sensors.puff += truth.rw_puff_now; }
+                if (spent.out && !puffed_drop) { puffed_drop = true; sensors.puff += 0.4 * truth.rw_puff_now; }
+                if (landing_now > 1.0 && !puffed_light) { puffed_light = true; sensors.puff -= 0.7 * truth.rw_puff_now; }
+                if (truth.rw_fault == 2 && landing.ignition_time < 0 && ascent_done) landing.ignition_time = t;
+            }
             if (truth.lab_burnthrough > 0 && landing.ignition_time < 0 && ascent.ignition_time >= 0 && t > ascent.ignition_time + ascent.ts * ascent_curve.burnTime()) landing.ignition_time = t;
             if (next_cmd.fire_landing && landing.ignition_time < 0) {
-                landing.ignition_time = t + truth.landing_ignition_delay;
+                landing.ignition_time = truth.rw_fault == 1 ? 1e9 : t + truth.landing_ignition_delay;
                 result.landing_fire_time = t;
                 result.landing_fire_altitude = state.position.z - start_cg;
                 result.landing_fire_speed = -state.velocity.z;
@@ -279,9 +295,9 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             }
             writeLog(t, mp, cmd);
         }
-        if (next_cmd_at >= 0 && t >= next_cmd_at) {
-            cmd = next_cmd;
-            next_cmd_at = -1;
+        while (!on_the_way.empty() && t >= on_the_way.front().first) {
+            cmd = on_the_way.front().second;
+            on_the_way.pop_front();
         }
         if (cmd.drop_sleeve && sleeve_drop_time < 0) sleeve_drop_time = t;
         if (cmd.release_legs && result.leg_release_time < 0) result.leg_release_time = t;
@@ -297,7 +313,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         targets.keeper = cmd.keeper_servo_deg;
 
         Vec3 wind_now = wind.velocity(state.position.z);
-        double rho = airDensity(state.position.z);
+        double rho = airDensity(state.position.z) * air_scale;
         MechanismMotion motion;
         motion.g_minus_a = rotateBack(state.attitude, Vec3{0, 0, -GRAVITY} - acceleration);
         motion.omega = state.angular_velocity;
@@ -309,6 +325,13 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         for (int i = 0; i < 4; i++) {
             motion.foot_force[i] = loads.force[i];
             motion.foot_arm[i] = loads.point[i];
+        }
+        if (real) {
+            // The igniter pulls hard on the same small battery until the motor lights (or for half a second)
+            double pull = result.landing_fire_time >= 0 && t < result.landing_fire_time + 0.5 && landing_now < 1.0 ? truth.rw_igniter_amps : 0;
+            mech.volts = std::max(4.0, truth.rw_volts - truth.rw_ohms * (mech.amps() + pull));
+            result.volts_low = std::min(result.volts_low, mech.volts);
+            mech.claw_load = 0.5 * landing_now * (1 - truth.throttle_min) * claw_now * truth.rw_claw_arm;
         }
         mech.update(t, dt, targets, motion);
 
@@ -324,9 +347,17 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
             if (ang > held + half) held = ang - half; if (ang < held - half) held = ang + half;
             if (landing_now > 1.0) blk_share = std::clamp(1 - (held + truth.lab_blk_bias) / truth.lab_blk_range, 0.0, 1.0);
         }
+        if (real) {
+            double shaped = std::pow(std::clamp(blk_share, 0.0, 1.0), truth.rw_claw_shape);  // half shut need not mean half blocked
+            claw_now += (shaped - claw_now) * (truth.rw_claw_tau > 0 ? std::min(1.0, dt / truth.rw_claw_tau) : 1.0);
+            blk_share = claw_now;
+        }
         double landing_thrust = landing_full * (1 - loss_per_share * blk_share);
+        landing_full_push = landing_full;
+        landing_push = landing_thrust;
         Vec3 blocker_push;
         Vec3 blocker_twist = mech.blockerForceTorque(landing_full * loss_per_share, blocker_push);
+        if (real) blocker_push += Vec3{0, truth.rw_claw_y, truth.rw_claw_z} * (landing_full * loss_per_share * blk_share);  // the claws never split the jet perfectly evenly
 
         StepInputs in;
         in.body = mp;
@@ -350,6 +381,8 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         }
         in.side_force = blocker_push; in.fan_force = fan_push;
         in.wind = wind_now;
+        in.air_scale = air_scale;
+        if (real) { in.air_spin = wind.spin(); if (landing_now > 1.0) in.plume = truth.rw_plume; }
         in.fallen = falling;
         in.case_out = spent.out; in.gimbal_pivot = vehicle.tvc.pivot; in.fin_scale = fin_scale;
         in.gimbal_R = rotationMatrix({0, 0, 1}, mech.gimbal[0]) * rotationMatrix({0, 1, 0}, mech.gimbal[1]);
@@ -357,6 +390,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
         in.ground_active = falling;  // the legs come out on the way down
         in.ground = &ground;
         in.foot_crush = crush;
+        in.foot_grip = grip;
         in.foot_radius = truth.lab_foot_r > 0 ? truth.lab_foot_r : vehicle.legs.foot_radius;
         in.tube_stiffness = tube_k;
         in.body_points = &body_points;
@@ -444,6 +478,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
 
         footLoads(truth, in, state, loads);  // with the crush from before this step, the same forces the step used
         crushFeet(truth, ground, in, state, crush);
+        if (truth.lab_grip > 0) slipFeet(truth, in, state, grip);
         double lowest = lowestPoint(truth, ground, in, state);
         bool was_touching = touching;
         touching = lowest <= 0;
@@ -465,7 +500,7 @@ FlightResult runFlight(const Config& truth, const Config& nominal, const Vehicle
                 for (int i = 0; i < 4; i++) result.legs_latched_at_touchdown += mech.leg[i].latched;
 
                 // Keep going so we see the bounce, until it settles and the motor is done
-                double burnout = landing.ignition_time >= 0 ? landing.ignition_time + curve.burnTime() : t;
+                double burnout = landing.ignition_time >= 0 && truth.rw_fault != 1 ? landing.ignition_time + (real ? landing.ts : 1.0) * curve.burnTime() : t;
                 result.landing_burn_left = std::max(0.0, burnout - t);
                 end_time = std::min(truth.max_time, std::max(t + 3.0, burnout + 1.5));
             }

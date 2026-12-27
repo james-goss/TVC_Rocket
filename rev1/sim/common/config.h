@@ -16,7 +16,61 @@ struct Config {
     double lab_fin_fall = 0;  // 1 = keep steering with the fins while falling tail first, until they are dropped
     double lab_clear = 0;    // land at least this far from where the dropped fins should be, m. 0 = don't care
     double lab_gd_home = 1;  // landing burn: how hard it steers back to the pad centre. 0 = only stop the drift
-    double lab_bump = 0, lab_push_lo = 0.3, lab_push_hi = 1.0, lab_can_r = 0.07; double lab_gd_cut = 0.25, lab_gd_cv = 0, lab_gd_cl = 0, lab_gd_ck = 1; double lab_tilt_max = 0, lab_P2_missing = 0, lab_aim_stop = 0, lab_aim_mix = 0, lab_aim_wmax = 0, lab_plan = 0, lab_plan_slack = 0, lab_flare = 0, lab_need_td = 0, lab_aim_c = 0, lab_aim_T = 0, lab_wind_err = 0, lab_wx = 0, lab_wy = 0, lab_gf_A = 0, lab_gf_x = 0, lab_gf_cds = 0, lab_leg_alt = 0, lab_td_gain = 0, lab_lean_low = 0, lab_lowfix = 0, lab_upspring = 0, lab_soft = 0, lab_soft_boost = 0, lab_boost_kp = 0, lab_boost_kd = 0, lab_fin_vlo = 0, lab_fin_vhi = 0, lab_link2 = 0, lab_gsv_speed = 500, lab_gsv_stall = 0.474, lab_gsv_acc = 25000, lab_gimbal_I = 1, lab_fc_rest = 0, lab_dbg = 0, lab_burn_margin = 0, lab_fc_touch = 0, lab_fc_baro = 0, lab_laser = 0, lab_laser_drop = 0.2, lab_laser_err = 0.03, lab_att_T = 0, lab_att_H = 0, lab_att_kp = 40, lab_att_kd = 12, lab_att_burn = 1, lab_share_plan = 0, lab_share_low = 0.5, lab_share_td = 0.8, lab_vcap = 0, lab_steer_thr = 0, lab_fire_vz = 0, lab_legs_down = 0, lab_leg_spring = 0.10, lab_leg_curve = 0, lab_min_wind = 0, lab_P2_spring = 0, lab_P2_hinge = 0.52, lab_drop = 0, lab_drop_speed = 1.5, lab_sep_cda = 0, lab_sep_hold = 0, lab_fin_ctrl = 0, lab_can_m = 0, lab_can_x = 0.05, lab_fin_cn_mc = 0, lab_coast_kp = 100, lab_coast_kd = 20, lab_foot_r = 0, lab_contact = 0, lab_steprule = 0, lab_imu_x = -1, lab_fc_imu_comp = 0, lab_aero_face = 0, lab_stowed_drag = 0, lab_mc_burn_time = 0, lab_burnthrough = 0, lab_legs_fixed = 0, lab_gimbal_scale = 1, lab_fc_sched = 0, lab_fc_ff = 0, lab_gps_tilt_loss = 0, lab_foot_scale = 1, lab_release_at_burnout = 0, lab_P1_n = 0, lab_P1_area = 0, lab_P1_x = 0, lab_P1_r = 0.06, lab_P1_tilt = 0, lab_P1_cn = 1.2, lab_P1_when = 0, lab_P2_n = 0, lab_P2_area = 0, lab_P2_x = 0, lab_P2_r = 0.06, lab_P2_tilt = 0, lab_P2_cn = 1.2, lab_P2_when = 0, lab_X1_m = 0, lab_X1_x = 0, lab_X2_m = 0, lab_X2_x = 0, lab_X3_m = 0, lab_X3_x = 0, lab_X4_m = 0, lab_X4_x = 0, lab_blk_range = 0, lab_blk_play = 0, lab_blk_bias = 0, lab_blk_bias_sd = 0, lab_trim = 0;
+    double lab_grip = 0; double lab_bump = 0, lab_push_lo = 0.3, lab_push_hi = 1.0, lab_can_r = 0.07; double lab_gd_cut = 0.25, lab_gd_cv = 0, lab_gd_cl = 0, lab_gd_ck = 1; double lab_tilt_max = 0, lab_P2_missing = 0, lab_aim_stop = 0, lab_aim_mix = 0, lab_aim_wmax = 0, lab_plan = 0, lab_plan_slack = 0, lab_flare = 0, lab_need_td = 0, lab_aim_c = 0, lab_aim_T = 0, lab_wind_err = 0, lab_wx = 0, lab_wy = 0, lab_gf_A = 0, lab_gf_x = 0, lab_gf_cds = 0, lab_leg_alt = 0, lab_td_gain = 0, lab_lean_low = 0, lab_lowfix = 0, lab_upspring = 0, lab_soft = 0, lab_soft_boost = 0, lab_boost_kp = 0, lab_boost_kd = 0, lab_fin_vlo = 0, lab_fin_vhi = 0, lab_link2 = 0, lab_gsv_speed = 500, lab_gsv_stall = 0.474, lab_gsv_acc = 25000, lab_gimbal_I = 1, lab_fc_rest = 0, lab_dbg = 0, lab_burn_margin = 0, lab_fc_touch = 0, lab_fc_baro = 0, lab_laser = 0, lab_laser_drop = 0.2, lab_laser_err = 0.03, lab_att_T = 0, lab_att_H = 0, lab_att_kp = 40, lab_att_kd = 12, lab_att_burn = 1, lab_share_plan = 0, lab_share_low = 0.5, lab_share_td = 0.8, lab_vcap = 0, lab_steer_thr = 0, lab_fire_vz = 0, lab_legs_down = 0, lab_leg_spring = 0.10, lab_leg_curve = 0, lab_min_wind = 0, lab_P2_spring = 0, lab_P2_hinge = 0.52, lab_drop = 0, lab_drop_speed = 1.5, lab_sep_cda = 0, lab_sep_hold = 0, lab_fin_ctrl = 0, lab_can_m = 0, lab_can_x = 0.05, lab_fin_cn_mc = 0, lab_coast_kp = 100, lab_coast_kd = 20, lab_foot_r = 0, lab_contact = 0, lab_steprule = 0, lab_imu_x = -1, lab_fc_imu_comp = 0, lab_aero_face = 0, lab_stowed_drag = 0, lab_mc_burn_time = 0, lab_burnthrough = 0, lab_legs_fixed = 0, lab_gimbal_scale = 1, lab_fc_sched = 0, lab_fc_ff = 0, lab_gps_tilt_loss = 0, lab_foot_scale = 1, lab_release_at_burnout = 0, lab_P1_n = 0, lab_P1_area = 0, lab_P1_x = 0, lab_P1_r = 0.06, lab_P1_tilt = 0, lab_P1_cn = 1.2, lab_P1_when = 0, lab_P2_n = 0, lab_P2_area = 0, lab_P2_x = 0, lab_P2_r = 0.06, lab_P2_tilt = 0, lab_P2_cn = 1.2, lab_P2_when = 0, lab_X1_m = 0, lab_X1_x = 0, lab_X2_m = 0, lab_X2_x = 0, lab_X3_m = 0, lab_X3_x = 0, lab_X4_m = 0, lab_X4_x = 0, lab_blk_range = 0, lab_blk_play = 0, lab_blk_bias = 0, lab_blk_bias_sd = 0, lab_trim = 0;
+
+    // Flight software that copes with real life
+    double fc_sync = 0;        // 1 = time the landing burn from when the motor is felt pushing, not from when it should have lit
+    double fc_learn = 0, fc_claw_tau = 0.08;  // 1 = learn how strong the motor is and how well the claws block (replaces lab_trim). How far the claws lag, s
+    double fc_motor_sure = 0.08, fc_claws_sure = 0.2, fc_learn_noise = 0.02, fc_motor_drift = 0.03, fc_claws_drift = 0.1;  // how sure it is at the start, how noisy the push feels, how fast both change
+    double fc_brake_hard = 0;  // share of this motor's push it may use to stop when time is short (0 = never brake harder than landing_brake)
+    double fc_level = 0, fc_level_max = 5;  // how hard each GPS fix corrects which way is up, and the biggest GPS disagreement it believes (m/s)
+    double fc_burnout_wait = 0;  // s the push has to stay gone before it believes the first motor has burnt out
+    double fc_warm_air = 0;    // 1 = correct the height for the air temperature
+
+    // Real life (sim/real_world.cpp). The rw_* lines in the .cfg say how wrong each thing may be
+    double real_world = 0;
+    double rw_motor_thrust = 0;
+    double rw_motor_time = 0;
+    double rw_motor_peak = 0;
+    double rw_motor_fade = 0;
+    double rw_igniter_spread = 0;
+    double rw_igniter_slow = 0;
+    double rw_igniter_slow_by = 0;
+    double rw_no_light = 0;
+    double rw_early_light = 0;
+    double rw_claw_leak = 0;
+    double rw_claw_wear = 0;
+    double rw_claw_curve = 0;
+    double rw_claw_side = 0;
+    double rw_claw_lag = 0;
+    double rw_claw_arm = 0;
+    double rw_battery_full = 8.3;
+    double rw_battery_low = 7.5;
+    double rw_battery_ohms = 0;
+    double rw_servo_amps = 0;
+    double rw_igniter_amps = 0;
+    double rw_slop = 0;
+    double rw_soft_mount = 0;
+    double rw_delay = 0;
+    double rw_crooked_motor = 0;
+    double rw_crooked_sensor = 0;
+    double rw_sensor_drift = 0;
+    double rw_shake = 0;
+    double rw_puff = 0;
+    double rw_hot_day = 15;
+    double rw_drag = 0;
+    double rw_tail_grip = 0;
+    double rw_plume_drag = 0;
+    double rw_gusts = 0;
+    double rw_thermals = 0;
+    double rw_veer = 0;
+    double rw_gust_twist = 0;
+    double rw_ground = 0;
+    // ...and what this one flight got. makeReal fills these in, they are not settings
+    double rw_ascent_time = 1, rw_landing_time = 1, rw_ascent_peak = 0, rw_landing_peak = 0, rw_ascent_fade = 0, rw_landing_fade = 0;
+    int rw_fault = 0;  // 1 = the landing motor never lights, 2 = the first motor lights it early
+    double rw_claw_shape = 1, rw_claw_y = 0, rw_claw_z = 0, rw_claw_tau = 0, rw_volts = 0, rw_ohms = 0;
+    double rw_shake_now = 0, rw_buzz_hz = 0, rw_puff_now = 0, rw_temp = 15, rw_plume = 1, rw_warm = 0, rw_veer_deg = 0, rw_twist = 0;
 
     // The rocket from the CAD
     std::string vehicle_file;
@@ -87,7 +141,7 @@ struct Config {
     double launch_tilt_deg, wind_speed, wind_direction_deg, gust_strength, wind_height, wind_shear;
 
     // The ground
-    double ground_stiffness, max_touchdown_speed;
+    double ground_stiffness, max_touchdown_speed, max_slide_speed = 0;
     double bounciness, ground_friction, ground_slope_deg, ground_slope_direction_deg;
     double ground_bumps, ground_bump_size, ground_softness;
 

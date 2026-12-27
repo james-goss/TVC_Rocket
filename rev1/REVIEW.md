@@ -1,4 +1,4 @@
-# Rev 1 review, 26 December 2026
+# Rev 1 review, 27 December 2026
 
 Everything here is calculated or simulated. Nothing has been printed, fired or flown.
 
@@ -10,7 +10,7 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 |---|---|
 | Can it be made? | On paper, yes. The plastic all prints on the H2D without supports. The metal parts have not been quoted |
 | Will it go high enough? | About 57 m. Two in three flights pass 55 m |
-| Will it land? | About 99 in 100 in the simulator, if the claws block as much push as calculated. That counts coming down softly and staying upright, with bumps from the dropped fins included. It leaves out distance from the pad |
+| Will it land? | About 93 in 100 inside the flying limits, in a test where every part is a bit wrong. 100 in 100 if every part works as designed. That counts coming down softly, not sliding sideways and staying upright, with bumps from the dropped fins included. It leaves out distance from the pad. Most of the fault sizes are guesses, so test the parts before trusting it |
 | Is the motor rated for this? | **No.** Estes rates the F15-0 for rockets up to 539 g at lift-off, and this one is about 950 g. It is sold as a booster motor, not for landing. A qualified person has to settle this before any flight |
 | Is there a backup? | No. If the landing motor, a claw, a leg or the electronics fails, it crashes |
 | Is it strong enough? | On paper, yes. The legs have the least to spare |
@@ -36,7 +36,7 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 
 - **No coins.** The fins now have a solid printed floor, at least 4 mm thick, between the two motors. It cannot be left out by mistake. The tail's cone has a thicker tip instead of the other coin. Both are plastic and will char, so look at them after the first test firing.
 - **Smoother shapes:** one rounded nose tip, curved leg hinges, tapered feet, rounded fins and black foil tape.
-- **Calmer landings:** the landing burn now keeps 0.6 s of push in hand instead of 0.2 s.
+- **Calmer landings:** the landing burn plans to be down about 0.3 s before the motor runs out, using how strong it feels this motor is.
 - **Less sideways slide:** the landing burn stops the drift about twice as hard. Total touchdown speed fell from 1.18 to 0.88 m/s on the same 720 days.
 - **Fins dropped just before the top**, not just after, so the air helps pull them away. Touches fell from 62% to 45% of flights.
 - **Motor tilt kept inside 10 degrees.** Slack in the joints took it up to 0.8 degrees past, where it could touch the tail. The software now stops asking at 9.3 degrees.
@@ -58,28 +58,58 @@ How many times the expected load each part should take.
 | Fin finger | Rocket picked up by one foot | 4.3 | 2 |
 | Aluminium ring | Motor push | 7.6 | 2 |
 
-- **A leg should break about once in 240 landings** within the flying limits, and once in 100 in wind up to 7 m/s. A poor print would break in the crooked landing above, so pull-test every leg.
+- **A leg should break about once in 500 good landings at worst**, counted on the standard test below. Crashes break legs far more often. A poor print would break in the crooked landing above, so pull-test every leg.
 - Lift the rocket by its body, not by a foot. The clips are only meant to survive it once in a while.
 - The tests leave out heat and repeated landings.
 
 ## Flights
 
-720 flights each way. "Landed well" means it came down at under 4 m/s and stayed standing, with bumps from the dropped fins counted. It says nothing about height or distance, so those have their own rows.
+480 flights each way, all on days the software was never tuned on. "Landed well" means it came down at under 4 m/s, slid sideways at under 3 m/s and stayed standing, with bumps from the dropped fins counted. The sideways limit is new. Before it, a fast slide counted as a pass if the rocket stayed upright. "Landed well" says nothing about height or distance, so those have their own rows.
 
-| | Flying limits: wind up to 5 m/s, nearly level ground | Tougher: wind up to 7 m/s, slopes up to 2 degrees |
-|---|---|---|
-| Landed well | 99.4% | 99.0% |
-| Landed well, went over 50 m and came down within 5 m of the pad | 53% | 33% |
-| The same, within 3 m | 31% | 19% |
-| Typical touchdown, straight down | 0.73 m/s | 0.88 m/s |
-| Typical touchdown, sideways | 0.36 m/s | 0.44 m/s |
-| Both together | 0.88 m/s. 64% are under 1 m/s | 1.07 m/s. 45% are under 1 m/s |
-| Typical distance from the pad | 4.2 m. One in ten is past 14 m | 8.4 m. One in ten is past 30 m |
-| Typical height | 57 m. 94% pass 50 m | 57 m. 93% pass 50 m |
-| Typical lean in the climb | 9 degrees | 10 degrees |
-| Typical worst lean in the fall | 43 degrees | 47 degrees |
-| Tipped past 90 degrees on the way down | 0.6% | 2.1% |
-| The dropped fins touched the rocket | 45% | 39% |
+**The standard test** gives every flight its own mix of faults, and never tells the flight computer: uneven motors, late igniters, a 1% chance the landing motor never lights, a 2% chance the first motor lights it early, leaky claws, a tired battery, loose joints, a shaken motion sensor, puffs of pressure at the height sensor, warm air and rougher gusts. `config/rev1.cfg` lists every size and marks it as measured or a guess. Most are guesses.
+
+| | Standard test: wind up to 5 m/s, nearly level ground | Standard test: wind up to 7 m/s, slopes up to 2 degrees | As designed: wind up to 5 m/s |
+|---|---|---|---|
+| **Landed well** | **94.0%** | **90.8%** | 100% |
+| Landed well when both motors light properly | 96.2% | 93.0% | 100% |
+| Landed well, went over 50 m and came down within 5 m of the pad | 26% | 17% | 51% |
+| The same, within 3 m | 12% | 10% | 27% |
+| Typical touchdown, straight down | 1.1 m/s | 1.2 m/s | 0.8 m/s |
+| Typical touchdown, sideways | 0.6 m/s | 0.7 m/s | 0.3 m/s |
+| Both together | 1.4 m/s. 31% are under 1 m/s | 1.6 m/s. 24% are under 1 m/s | 0.9 m/s. 63% are under 1 m/s |
+| Typical distance from the pad | 8 m. One in ten is past 19 m | 11 m. One in ten is past 33 m | 5 m. One in ten is past 15 m |
+| Typical height | 56 m. 89% pass 50 m | 56 m. 88% pass 50 m | 56 m. 94% pass 50 m |
+| Typical lean in the climb | 10 degrees | 12 degrees | 9 degrees |
+| Typical worst lean in the fall | 52 degrees | 56 degrees | 42 degrees |
+| Tipped past 90 degrees on the way down | 3.5% | 6.7% | 1.2% |
+
+A second set of 400 days inside the flying limits, the ones on the [simulator page](https://james-goss.github.io/TVC_Rocket/), landed 92%. So call it about 93%. With every part twice as wrong, 43% landed well.
+
+Why 73 of the 960 standard test flights failed:
+
+| Reason | Flights |
+|---|---|
+| Slid in too fast sideways | 20 |
+| The first motor lit the landing motor early | 16 |
+| Came down too fast | 14 |
+| The igniter smouldered and lit the landing motor more than 0.3 s late | 8 |
+| The landing motor never lit | 6 |
+| Tipped past 90 degrees in the fall | 6 |
+| Came down softly but fell over | 3 |
+
+Two in five are motors not lighting properly, which software can do little about. So the printed floor that shields the landing motor, and good igniters, matter a lot.
+
+**The flight software was changed to cope.** On the same 480 days inside the flying limits, landings went from 82% to 94%. In stronger wind they went from 77% to 91%. The changes:
+
+- Each GPS reading corrects which way is up. The motor's shaking slowly spoils that, and it was the main cause of sideways slides.
+- It keeps enough push to steer with while it is leaning.
+- It learns how strong the motor is and how well the claws block, and times the burn from when it feels the motor light.
+- It waits until the first motor's push has been gone for 0.1 s before it believes the motor has burnt out. One shaky reading used to fool it, and it stopped steering halfway up in about 1 flight in 50.
+- It corrects its height for warm air.
+
+The changes rely on the simulator's idea of how a motor shakes the sensor, which has not been measured. A motor held down on a test stand with the board attached would show it.
+
+These next ones are older, from before the standard test and the software change, with only one thing wrong at a time.
 
 What happens when something is off, 240 flights each in wind up to 7 m/s:
 
@@ -115,7 +145,7 @@ Better sensors would not help: with perfect ones, an earlier version landed no m
 
 1. How much push the shut claws block, and whether they survive the heat.
 2. Whether the fins survive beside a burning motor.
-3. Whether the printed floor in the fins stops the first motor lighting the landing motor early. The landing fails if it doesn't.
+3. Whether the printed floor in the fins stops the first motor lighting the landing motor early. The landing fails if it doesn't, and it is the biggest single cause of failure in the standard test.
 4. Whether the rubber ring opens all four legs in the air, how hard it pushes the fins away, and whether a fin can catch on a leg. The plastic build can show this with no motors.
 5. How hard a real leg can be pushed before it breaks.
 6. The real play in the servos and ball links.

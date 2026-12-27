@@ -4,6 +4,7 @@
 #include <fstream>
 #include <iostream>
 #include <random>
+#include "real_world.h"
 #include <string>
 #include <vector>
 #include "config.h"
@@ -14,9 +15,10 @@
 #include "vehicle.h"
 #include "vehicle_data.h"
 
-// Good landing: it came down, nothing broke, and it's still standing at the end
+// Good landing: it came down slowly enough both ways, nothing broke, and it's still standing at the end
+static bool slidIn(const FlightResult& r, const Config& cfg) { return cfg.max_slide_speed > 0 && r.touchdown_horizontal_speed >= cfg.max_slide_speed; }
 static bool goodLanding(const FlightResult& r, const Config& cfg) {
-    return r.touched_down && r.hardest_impact < cfg.max_touchdown_speed && !r.tipped_over && !r.plunger_failed;
+    return r.touched_down && !slidIn(r, cfg) && r.hardest_impact < cfg.max_touchdown_speed && !r.tipped_over && !r.plunger_failed;
 }
 
 // The CAD rocket's mass, CG and inertia with the motors and legs as asked
@@ -87,6 +89,7 @@ static void printResult(const FlightResult& r, const Config& cfg) {
     if (goodLanding(r, cfg)) std::printf("\nGOOD LANDING\n");
     else if (r.plunger_failed) std::printf("\nCRASH (a leg plunger sheared)\n");
     else if (r.hardest_impact >= cfg.max_touchdown_speed) std::printf("\nCRASH (hit too hard for the legs)\n");
+    else if (slidIn(r, cfg) && !r.tipped_over) std::printf("\nBAD LANDING (slid in too fast sideways)\n");
     else std::printf("\nCRASH (tipped over)\n");
 }
 
@@ -148,6 +151,8 @@ static void printConditions(const Config& c, const Config& nominal, unsigned see
     std::printf("  Motor thrust:    ascent %+.1f%%, landing %+.1f%%\n",
                 (c.ascent_thrust_scale - 1) * 100, (c.landing_thrust_scale - 1) * 100);
     std::printf("  Landing igniter: %.2f s (normally %.2f s)\n", c.landing_ignition_delay, nominal.landing_ignition_delay);
+    if (c.rw_fault == 1) std::printf("  Motor fault:     the landing motor never lights\n");
+    if (c.rw_fault == 2) std::printf("  Motor fault:     the first motor lights the landing motor as it burns out\n");
     std::printf("  Dry mass:        %.0f g (normally %.0f g)\n", c.dry_mass * 1000, nominal.dry_mass * 1000);
     std::printf("  Gimbal off by:   %.2f / %.2f deg\n", c.gimbal_misalignment_y_deg, c.gimbal_misalignment_z_deg);
     std::printf("  Roll torque:     %.4f N m\n", c.roll_torque);
@@ -170,23 +175,26 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
            "apogee,fire_altitude,fire_speed,fire_tilt,touchdown_speed,sideways_speed,tilt_deg,burn_left,"
            "hardest_impact,hop_height,tipped_over,landing_x,landing_y,"
            "legs_latched,plunger_failed,peak_plunger_load,leg_open,leg_side,leg_both,leg_axial,foot_crush_mm,gimbal_stop_s,"
-           "burnout_tilt,burnout_rate,boost_peak_tilt,boost_mean_tilt,boost_sat_s,coast_peak_tilt,apogee_tilt,climb_max_tilt,descent_max_tilt,sv_boost,sv_coast,sv_land,sv_rev,sv_peak,bl_trav,bl_rev,mean_lean,burn_lean,late_lean,swing,spiral,sway_up,lean_up,sway_fall,lean_fall,case_gap,far,wind_dir,sep_hit,sep_min,sep_at,sep_v,sep_gone,ve_x,ve_y,vt_x,vt_y,ve_z,bumps,bump_v,bump_turn,lit_gap\n";
+           "burnout_tilt,burnout_rate,boost_peak_tilt,boost_mean_tilt,boost_sat_s,coast_peak_tilt,apogee_tilt,climb_max_tilt,descent_max_tilt,sv_boost,sv_coast,sv_land,sv_rev,sv_peak,bl_trav,bl_rev,mean_lean,burn_lean,late_lean,swing,spiral,sway_up,lean_up,sway_fall,lean_fall,case_gap,far,wind_dir,sep_hit,sep_min,sep_at,sep_v,sep_gone,ve_x,ve_y,vt_x,vt_y,ve_z,bumps,bump_v,bump_turn,lit_gap,fault,claw_left,shake,volts_low\n";
 
     std::mt19937 rng(12345);
     std::vector<double> touchdown_speeds, apogees, drifts;
-    int good = 0, tipped = 0, hard = 0, sheared = 0, legs_short = 0, no_touchdown = 0;
+    int good = 0, tipped = 0, hard = 0, slid = 0, sheared = 0, legs_short = 0, no_touchdown = 0, faults = 0, fault_good = 0;
     auto started = std::chrono::steady_clock::now();
 
     for (int run = 0; run < runs; run++) {
         Config truth = randomize(nominal, rng);
         if (run < first || run >= last) continue;
+        makeReal(truth, run + 1);
         FlightResult r = runFlight(truth, nominal, vehicle, curve, run + 1, "");
 
         bool ok = goodLanding(r, nominal);
+        if (truth.rw_fault) { faults++; if (ok) fault_good++; }
         if (ok) good++;
         else if (!r.touched_down) no_touchdown++;
         else if (r.plunger_failed) sheared++;
         else if (r.hardest_impact >= nominal.max_touchdown_speed) hard++;
+        else if (slidIn(r, nominal) && !r.tipped_over) slid++;
         else tipped++;
         if (r.touched_down && r.legs_latched_at_touchdown < 4) legs_short++;
         apogees.push_back(r.apogee);
@@ -204,15 +212,16 @@ static void runMonteCarlo(const Config& nominal, const VehicleData& vehicle, con
             << r.legs_latched_at_touchdown << "," << r.plunger_failed << "," << r.peak_plunger_load << "," << r.leg_open << "," << r.leg_side << "," << r.leg_both << "," << r.leg_axial << ","
             << r.foot_crush_used * 1e3 << "," << r.gimbal_stop_time << ","
             << r.burnout_tilt_deg << "," << r.burnout_rate_dps << "," << r.boost_peak_tilt_deg << "," << r.boost_mean_tilt_deg << ","
-            << r.boost_sat_time << "," << r.coast_peak_tilt_deg << "," << r.apogee_tilt_deg << "," << r.climb_max_tilt << "," << r.descent_max_tilt << "," << r.sv_trav[0] << "," << r.sv_trav[1] << "," << r.sv_trav[2] << "," << r.sv_rev << "," << r.sv_peak << "," << r.bl_trav << "," << r.bl_rev << "," << r.mean_lean << "," << r.burn_lean << "," << r.late_lean << "," << r.swing << "," << r.spiral << "," << r.sway_up << "," << r.lean_up << "," << r.sway_fall << "," << r.lean_fall << "," << r.case_gap << "," << r.far << "," << truth.wind_direction_deg << "," << r.sep_hit << "," << r.sep_min << "," << r.sep_at << "," << r.sep_v << "," << r.sep_gone << "," << r.ve_x << "," << r.ve_y << "," << r.vt_x << "," << r.vt_y << "," << r.ve_z << "," << r.bumps << "," << r.bump_v << "," << r.bump_turn << "," << r.lit_gap << "\n";
+            << r.boost_sat_time << "," << r.coast_peak_tilt_deg << "," << r.apogee_tilt_deg << "," << r.climb_max_tilt << "," << r.descent_max_tilt << "," << r.sv_trav[0] << "," << r.sv_trav[1] << "," << r.sv_trav[2] << "," << r.sv_rev << "," << r.sv_peak << "," << r.bl_trav << "," << r.bl_rev << "," << r.mean_lean << "," << r.burn_lean << "," << r.late_lean << "," << r.swing << "," << r.spiral << "," << r.sway_up << "," << r.lean_up << "," << r.sway_fall << "," << r.lean_fall << "," << r.case_gap << "," << r.far << "," << truth.wind_direction_deg << "," << r.sep_hit << "," << r.sep_min << "," << r.sep_at << "," << r.sep_v << "," << r.sep_gone << "," << r.ve_x << "," << r.ve_y << "," << r.vt_x << "," << r.vt_y << "," << r.ve_z << "," << r.bumps << "," << r.bump_v << "," << r.bump_turn << "," << r.lit_gap << "," << truth.rw_fault << "," << 1 - (1 - truth.throttle_min) * truth.blocker_effectiveness << "," << truth.rw_shake_now << "," << (r.volts_low < 90 ? r.volts_low : 0) << "\n";
     }
     double seconds = std::chrono::duration<double>(std::chrono::steady_clock::now() - started).count();
 
     int flown = std::min(last, runs) - first;
     std::printf("Monte Carlo: %d runs (%.1f s, %.0f ms a run)\n", flown, seconds, 1e3 * seconds / std::max(flown, 1));
     std::printf("Good landings:     %d (%.1f%%)\n", good, 100.0 * good / std::max(flown, 1));
-    std::printf("Failures:          %d tipped over, %d hit too hard, %d plunger sheared, %d never touched down\n",
-                tipped, hard, sheared, no_touchdown);
+    if (nominal.real_world > 0) std::printf("With both motors lighting when they should: %d of %d (%.1f%%)\n", good - fault_good, flown - faults, 100.0 * (good - fault_good) / std::max(flown - faults, 1));
+    std::printf("Failures:          %d tipped over, %d hit too hard, %d slid in too fast, %d plunger sheared, %d never touched down\n",
+                tipped, hard, slid, sheared, no_touchdown);
     std::printf("Legs short:        %d runs touched down with fewer than 4 legs locked out\n", legs_short);
     std::printf("Apogee:            %.1f to %.1f m (median %.1f)\n",
                 percentile(apogees, 0), percentile(apogees, 100), percentile(apogees, 50));
@@ -276,6 +285,7 @@ int main(int argc, char* argv[]) {
         std::mt19937 rng(12345);
         Config truth = cfg;
         for (int run = 0; run <= std::max(number, 0); run++) truth = randomize(cfg, rng);
+        makeReal(truth, number + 1);
         printConditions(truth, cfg, number + 1);
         FlightResult r = runFlight(truth, cfg, vehicle, curve, number + 1, "flight.csv");
         printResult(r, cfg);
@@ -284,6 +294,7 @@ int main(int argc, char* argv[]) {
         unsigned seed = number >= 0 ? number : std::random_device{}();
         std::mt19937 rng(seed);
         Config truth = randomize(cfg, rng);
+        makeReal(truth, seed);
         printConditions(truth, cfg, seed);
         FlightResult r = runFlight(truth, cfg, vehicle, curve, seed, "flight.csv");
         printResult(r, cfg);

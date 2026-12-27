@@ -77,6 +77,10 @@ public:
         double direction = cfg.wind_direction_deg * DEG;
         steady = Vec3{std::cos(direction), std::sin(direction), 0} * cfg.wind_speed;
         gust_size = cfg.gust_strength * cfg.wind_speed;
+        across = Vec3{-std::sin(direction), std::cos(direction), 0} * cfg.wind_speed;
+        std::normal_distribution<double> g(0.0, 1.0);
+        dice.seed((unsigned)(cfg.wind_speed * 1e6) + (unsigned)(cfg.wind_direction_deg * 1e3) + 5u);
+        warm = Vec3{g(dice), g(dice), g(dice)};
     }
 
     void update(double dt, double height, std::mt19937& rng) {
@@ -90,17 +94,37 @@ public:
         gust.x = gust.x * keep + kick * gauss(rng);
         gust.y = gust.y * keep + kick * gauss(rng);
         gust.z = gust.z * keep + 0.5 * kick * gauss(rng);  // up and down drafts are weaker
+
+        if (cfg.rw_warm > 0) {  // warm air rising off the ground: big, slow swirls, there even on a day with no wind
+            std::normal_distribution<double> g(0.0, 1.0);
+            double hold = std::exp(-dt / 12.0 - moved / 60.0), push = std::sqrt(1 - hold * hold);
+            warm = warm * hold + Vec3{g(dice), g(dice), g(dice)} * push;
+        }
+        if (cfg.rw_twist > 0) {  // small eddies about the rocket's own size blow harder on one end than the other
+            std::normal_distribution<double> g(0.0, 1.0);
+            double hold = std::exp(-dt / 0.15 - moved / 0.8), push = std::sqrt(1 - hold * hold);
+            twist = twist * hold + Vec3{g(dice), g(dice), g(dice)} * (push * cfg.rw_twist * (0.3 + gust_size + 0.5 * cfg.rw_warm));
+        }
     }
 
     // The ground drags the air back, so the wind is slower low down
     Vec3 velocity(double height) const {
         double scale = std::pow(std::max(height, 0.5) / cfg.wind_height, cfg.wind_shear);
-        return steady * scale + gust;
+        Vec3 out = steady * scale + gust;
+        if (cfg.rw_veer_deg != 0) out += across * (scale * std::sin(cfg.rw_veer_deg * DEG * std::log(std::max(height, 1.0) / 2.0) / std::log(25.0)));  // the wind up high blows from a slightly different side
+        if (cfg.rw_warm > 0) {
+            double low = std::cbrt(std::clamp(height, 0.5, 100.0) / 50.0);  // it can't rise or sink through the ground
+            out += Vec3{0.6 * warm.x, 0.6 * warm.y, 0.45 * low * warm.z} * cfg.rw_warm;
+        }
+        return out;
     }
+
+    Vec3 spin() const { return twist; }  // rad/s
 
 private:
     const Config& cfg;
-    Vec3 steady, gust;
+    Vec3 steady, gust, across, warm, twist;
+    std::mt19937 dice;
     double gust_size = 0;
     double last_height = 0;
 };
@@ -113,7 +137,13 @@ public:
         gyro_scale = noise(cfg.gyro_scale_error);
         accel_bias = noise(cfg.accel_bias);
         crooked = fromAxisAngle(noise(1.0), cfg.imu_misalignment_deg * DEG);  // IMU mounted slightly off
+        dice.seed((unsigned)(cfg.rw_buzz_hz * 1e5) + 3u);
+        std::normal_distribution<double> g(0.0, 1.0);
+        temp_off = cfg.rw_temp != 15 ? 3 * g(dice) : 0; buzz_way = normalize(Vec3{g(dice), g(dice), g(dice)}); lean_way = Vec3{g(dice), g(dice), g(dice)};
     }
+
+    double push = 0;  // how hard the motor is pushing, against its average
+    double puff = 0;  // m, false height from the pressure of a motor lighting, bursting or the fins leaving
 
     SensorData read(double time, const RigidBodyState& s, Vec3 acceleration, bool burning, double airspeed, Vec3 alpha = {}, double cg_x = 0) {
         SensorData d;
@@ -126,6 +156,13 @@ public:
         rate = {rate.x * (1 + gyro_scale.x), rate.y * (1 + gyro_scale.y), rate.z * (1 + gyro_scale.z)};
         d.gyro = rate + gyro_bias + noise(cfg.gyro_noise_deg * DEG);
         if (burning) d.gyro += noise(cfg.vibration_gyro_deg * DEG);
+        double shake = cfg.rw_shake_now * std::min(push, 2.0), buzz = 0;
+        if (shake > 0) {  // the motor shakes the board: hiss, a steady buzz, and a small false reading that lasts as long as the shaking
+            std::normal_distribution<double> g(0.0, 1.0);
+            double x = PI * cfg.rw_buzz_hz * 0.01;  // the readings are averaged over each 10 ms step, which takes out most of a fast buzz
+            buzz = 6 * shake * std::fabs(std::sin(x) / x) * std::sin(2 * PI * cfg.rw_buzz_hz * time);
+            d.gyro += (Vec3{g(dice), g(dice), g(dice)} + buzz_way * (buzz / shake) + lean_way * 0.5) * (0.4 * DEG * shake);
+        }
 
         // Accelerometer: feels every force except gravity, so sitting still it reads 1 g up
         Vec3 felt = acceleration + Vec3{0, 0, GRAVITY};
@@ -133,13 +170,18 @@ public:
         if (cfg.lab_imu_x >= 0) { Vec3 r{cfg.lab_imu_x - cg_x, 0, 0}; fb += cross(alpha, r) + cross(s.angular_velocity, cross(s.angular_velocity, r)); }
         d.accel = rotateBack(crooked, fb) + accel_bias + noise(cfg.accel_noise);
         if (burning) d.accel += noise(cfg.vibration_accel);
+        if (shake > 0) { std::normal_distribution<double> g(0.0, 1.0); d.accel += Vec3{g(dice), g(dice), g(dice)} * shake + buzz_way * buzz + lean_way * (0.08 * shake); }
 
         // Barometer: airflow over the rocket lowers the pressure it sees, so it reads high when
         // moving fast, and its filtering makes it lag behind
         double reading = s.position.z + cfg.baro_airspeed_error * airspeed * airspeed / (2 * GRAVITY);
+        if (cfg.rw_temp != 15) reading -= s.position.z * (1 - 288.15 / (273.15 + cfg.rw_temp));  // warm air is thinner, so it reads low
+        puff *= std::exp(-dt / 0.12);
+        reading += puff;
         if (dt == 0) baro = reading;
         else baro += (reading - baro) * dt / (cfg.baro_lag + dt);
         d.baro_altitude = baro + cfg.baro_noise * gauss(rng);
+        d.air_temp = cfg.rw_temp + temp_off;
 
         readGps(time, s, acceleration, d);
         return d;
@@ -182,9 +224,10 @@ private:
     std::normal_distribution<double> gauss{0.0, 1.0};
     std::uniform_real_distribution<double> chance{0.0, 1.0};
 
-    Vec3 gyro_bias, gyro_scale, accel_bias;
+    Vec3 gyro_bias, gyro_scale, accel_bias, buzz_way, lean_way;
+    std::mt19937 dice;
     Quat crooked;
-    double baro = 0;
+    double baro = 0, temp_off = 0;  // the sensor reads the bay's temperature, a few degrees off the air outside
     double last_time = -1;
 
     struct Past {

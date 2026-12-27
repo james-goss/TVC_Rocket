@@ -6,7 +6,7 @@
 
 struct FlightResult {
     int bumps = 0; double bump_v = 0, bump_turn = 0, lit_gap = -1; bool touched_down = false; double ve_x = 0, ve_y = 0, vt_x = 0, vt_y = 0, ve_z = 0;
-    double apogee = 0;
+    double apogee = 0, volts_low = 99;  // lowest battery voltage at the servos
 
     double landing_fire_time = -1;  // when the flight computer sent the fire command
     double landing_fire_altitude = 0;

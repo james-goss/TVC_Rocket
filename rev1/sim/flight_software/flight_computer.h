@@ -9,6 +9,7 @@
 
 // What the flight computer reads each loop
 struct SensorData {
+    double air_temp = 15;  // C, the height sensor measures this too
     double time = 0;
     Vec3 gyro;   // rad/s, body frame
     Vec3 accel;  // m/s^2, body frame. Reads about +9.81 on x (the nose axis) sitting on the pad
@@ -54,6 +55,7 @@ public:
     double altitude = 0;  // above the pad
     Vec3 velocity;        // m/s (east, north, up)
     Vec3 position;        // m east and north of the pad, from adding up the velocity
+    double motor = 1, claws = 1;  // how strong this landing motor is and how well the claws block, both 1 = as designed
 
 private:
     void calibrateOnPad(const SensorData& data, Commands& cmd);
@@ -67,6 +69,11 @@ private:
     void servoCommands(Commands& cmd) const;
     void releaseLegs();
 
+    // Learned in the landing burn from the push it feels: how strong this motor is, and how much the claws really block
+    double sure_mm = 0, sure_cc = 0, sure_mc = 0, asked_block = 0, learn_t = -1;
+    void learnMotor(const SensorData& data);
+    double landingFull(double time) const;   // N, what this motor gives now with the claws wide open
+    double burnLeft(double time) const;      // s, a strong motor burns out sooner, because the total push is the same
     Config cfg;
     double easeWind() const { double w = std::hypot(cfg.lab_wx, cfg.lab_wy); return cfg.lab_aim_wmax > 0 && w > cfg.lab_aim_wmax ? cfg.lab_aim_wmax / w : 1; }  // on windy days aim no further upwind than this
     ThrustCurve curve, ascent_curve;
@@ -107,6 +114,8 @@ private:
     double thrust_felt = 0; bool lit_felt = false; Vec3 aim{0, 0, 1}; double aim_t = -1;
     bool wind_set = false; Vec3 side_felt; double wind_time = 0, gy_now = 0, gz_now = 0, held_cmd_y = 0, held_cmd_z = 0;
     void feelWind(const SensorData& data, double dt);
+    Vec3 push_felt;  // m/s^2 (east, north, up), everything but gravity, smoothed
+    double pushed_at = 0;        // when the first motor was last felt pushing
     double landing_lit_at = -1;  // when we expect the landing motor to light
     Vec3 rate_prev, alpha_f;
     double last_throttle = 1;

@@ -18,7 +18,7 @@ A small model rocket that flies up on one motor and lands itself, standing up, o
 1. **Up.** The first motor lifts it about 57 m. The fins steady it and hold the legs folded.
 2. **Drop.** Just before the top, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
 3. **Down.** The second motor lights. It tilts to steer, and the claws close into its flame to control the push.
-4. **Land.** It touches down at about 0.9 m/s, counting the sideways part.
+4. **Land.** It should touch down at about 1 m/s, or about 1.4 m/s when things go a bit wrong, counting the sideways part.
 
 | Steering and claws | Wiring | Cut in half |
 |:---:|:---:|:---:|
@@ -28,19 +28,31 @@ A small model rocket that flies up on one motor and lands itself, standing up, o
 
 ## Rev 1 against the original
 
-Both flown in the same simulator on the same 720 days, with wind from 0 to 7 m/s.
+Both flown in the same simulator on the same 480 days, with wind from 0 to 7 m/s and every part working as designed.
 
 | | Original | Rev 1 |
 |---|---|---|
-| Landed well | 67% | **99%** |
-| Landed well in 5 to 7 m/s wind | 43% | **99%** |
-| Typical touchdown speed, straight down | 2.2 m/s | **0.8 m/s** |
-| Typical distance from the pad | 16 m | **7 m** |
+| Landed well | 69% | **98%** |
+| Landed well in 5 to 7 m/s wind | 41% | **95%** |
+| Typical touchdown speed, straight down | 2.1 m/s | **0.9 m/s** |
+| Typical distance from the pad | 17 m | **8 m** |
 | Typical height | 53 m | **57 m** |
 | Pieces, counting every screw but not wires or tape | about 150 | **58** |
 | Printed parts | 16 | **8** |
 
 It is 639 mm tall, 79.5 mm across and about 950 g ready to fly.
+
+### When things go a bit wrong
+
+Real parts are never quite as designed. So the standard test gives every flight its own mix of faults: uneven motors, late or dud igniters, leaky claws, a tired battery, loose joints, a shaken motion sensor and rough air. The flight software is never told.
+
+| Rev 1, at least 480 flights each | Wind up to 5 m/s, nearly level ground | Wind up to 7 m/s, slopes up to 2 degrees |
+|---|---|---|
+| As designed | 100% | 98% |
+| **Standard test: everything a bit wrong** | **93%** | **91%** |
+| Everything twice as wrong, 240 flights | 43% | not tested |
+
+"Landed well" means it came down at under 4 m/s, slid sideways at under 3 m/s and stayed standing. **The 93% is a better guide than the 100%.** But most of the fault sizes are guesses until parts are tested, so the real rate could be higher or lower. [What was guessed](rev1/config/rev1.cfg) is marked line by line.
 
 ## Build it
 
