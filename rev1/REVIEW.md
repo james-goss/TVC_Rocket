@@ -40,6 +40,7 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 - **Less sideways slide:** the landing burn stops the drift about twice as hard. Total touchdown speed fell from 1.18 to 0.88 m/s on the same 720 days.
 - **Fins dropped just before the top**, not just after, so the air helps pull them away. Touches fell from 62% to 45% of flights.
 - **Motor tilt kept inside 10 degrees.** Slack in the joints took it up to 0.8 degrees past, where it could touch the tail. The software now stops asking at 9.3 degrees.
+- **Flatter ledge for the claws.** The claws hold the first motor and fins by a ledge on the fin sleeve. It sloped 30 degrees, so a hard twist could pry the claws open. It now slopes 8 degrees. Worked out with slippery parts, it holds 1.07 N·m of twist instead of 0.24, and the worst simulated gust is 0.40. The small slope takes up about 0.3 mm of printing error and helps the claws let go.
 - **Flying limits:** 5 m/s of wind or less, on level ground.
 - **Easier to build:** no silicone, servo tester, calipers or meter, and the steering unit goes in over seven small steps.
 
@@ -154,6 +155,7 @@ Better sensors would not help: with perfect ones, an earlier version landed no m
 3. Whether the printed floor in the fins stops the first motor lighting the landing motor early. The landing fails if it doesn't, and it is the biggest single cause of failure in the standard test.
 4. Whether the rubber ring opens all four legs in the air, how hard it pushes the fins away, and whether a fin can catch on a leg. The plastic build can show this with no motors.
 5. How hard a real leg can be pushed before it breaks.
-6. The real play in the servos and ball links.
-7. Whether the battery holds up with all four servos moving.
-8. The real weights.
+6. How hard the claws really grip. Twist and pull the fins by hand on the plastic build, then check that they drop cleanly.
+7. The real play in the servos and ball links.
+8. Whether the battery holds up with all four servos moving.
+9. The real weights.

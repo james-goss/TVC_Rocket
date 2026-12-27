@@ -9,7 +9,9 @@ part "Drop-off fins" {
   param wall: length = 0.84 mm in 0.8..2 mm "Sleeve wall"
   param neck_r: length = 16.6 mm in 16..17.5 mm "Outer radius of the sleeve between the horns"
   param fin_t: length = 0.84 mm in 0.8..2.4 mm "Fin thickness"
-  param grip_z: length = -35.3 mm in -42..-30 mm "Collar that the claws hold, middle"
+  param grip_z: length = -38.42 mm in -39.5..-37.5 mm "Ledge that the claws hold, height where they touch it"
+  param grip_r: length = 19 mm in 18..19.5 mm "Outer radius of the ledge"
+  param grip_slope: angle = 8 deg in 5..12 deg "Slope of the ledge"
   param horn_t: length = 14 mm in 8..16 mm "Leg horn thickness at its root"
   param tip_t: length = 4 mm in 4..8 mm "Leg horn thickness at its tip"
   param neck_t: length = 6.6 mm in 4..8 mm "Leg horn thickness beside the sleeve"
@@ -43,8 +45,9 @@ part "Drop-off fins" {
   horn_sides = spin(neck + tip, count: 4, about: z)
 
   // Sleeve with a solid floor near its top. It is thicker between the horns, which is meant to stop them tearing out. The first motor pushes on the floor, which is also meant to keep its flame off the landing motor
+  // The ledge under the collar is nearly flat, so a pull or a twist hardly pushes the claws open. The little slope left takes up the slack as they close, and lets go cleanly
   sketch sleeve_view on xz {
-    sleeve = polygon([[0, -1.3 mm], [0, -11.6 mm], [bore_r, -11.6 mm], [bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - 4 mm], [19 mm, grip_z - 2 mm], [19 mm, grip_z + 2 mm], [neck_r, grip_z + 4 mm], [neck_r, -5 mm], [bore_r + wall, neck_r - bore_r - wall - 5 mm], [bore_r + wall, -1.3 mm]])
+    sleeve = polygon([[0, -1.3 mm], [0, -11.6 mm], [bore_r, -11.6 mm], [bore_r, -126 mm], [bore_r + wall, -126 mm], [bore_r + wall, grip_z - (17.1 mm - bore_r - wall) * tan(grip_slope)], [grip_r, grip_z + (grip_r - 17.1 mm) * tan(grip_slope)], [grip_r, grip_z + 4.7 mm], [neck_r, grip_z + 4.7 mm + grip_r - neck_r], [neck_r, -5 mm], [bore_r + wall, neck_r - bore_r - wall - 5 mm], [bore_r + wall, -1.3 mm]])
   }
   sleeve = revolve(sleeve_view, axis: y)
 
