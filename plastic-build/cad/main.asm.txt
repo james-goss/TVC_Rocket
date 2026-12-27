@@ -1,5 +1,5 @@
 partdown 3
-assembly "Plastic test build" {
+assembly "A1 plastic test build" {
   use tail = part("tail.part")
   use ring = part("ring.part")
   use ring_screws = part("pivot_screw.part", copies: 2)
@@ -30,7 +30,9 @@ assembly "Plastic test build" {
   joint shield_screws = fixed(holder.shield_screws, shield_screw.seat, same_way: true)
 
   // Legs. Each leg pivots straight on the tail, and one rubber ring pulls all four open
-  use leg = part("leg.part", copies: 4)
+  use leg = part("leg_top.part", copies: 4)
+  use leg_foot = part("leg_foot.part", copies: 4)
+  joint feet_on = fixed(leg.hinge, leg_foot.hinge, same_way: true)
   use hinge_screw = part("hinge_screw.part", copies: 4)
   // The fins hold the folded legs at 5.5 degrees, however the motor tilts
   joint leg_a = revolute(tail.legs[0], leg[0].hinge, same_way: true, limit: 5..52 deg, at: 5.5 deg)
@@ -47,12 +49,6 @@ assembly "Plastic test build" {
   use dummy_tube = part("dummy_tube.part")
   joint dummy_tube_in = fixed(fins.motor_seat, dummy_tube.base, same_way: true)
   joint fall = prismatic(holder.drop, fins.seat, same_way: true, limit: 0..400 mm)
-
-  // Body
-  use body = part("body.part")
-  use joint_screw = part("screw.part", length: 6 mm, copies: 3)
-  joint body_on = fixed(tail.body_seat, body.seat, same_way: true)
-  joint joint_screws = fixed(tail.joint_screws, joint_screw.seat, same_way: true)
 
   // Pivot holes are drawn undersized, as printed, and opened to size by hand
   fit ream_3 = pressed(ring_screws, tail, by: 0.21 mm)
