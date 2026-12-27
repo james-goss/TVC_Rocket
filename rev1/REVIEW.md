@@ -40,7 +40,8 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 - **Less sideways slide:** the landing burn stops the drift about twice as hard. Total touchdown speed fell from 1.18 to 0.88 m/s on the same 720 days.
 - **Fins dropped just before the top**, not just after, so the air helps pull them away. Touches fell from 62% to 45% of flights.
 - **Motor tilt kept inside 10 degrees.** Slack in the joints took it up to 0.8 degrees past, where it could touch the tail. The software now stops asking at 9.3 degrees.
-- **Flatter ledge for the claws.** The claws hold the first motor and fins by a ledge on the fin sleeve. It sloped 30 degrees, so a hard twist could pry the claws open. It now slopes 8 degrees. Worked out with slippery parts, it holds 1.07 N·m of twist instead of 0.24, and the worst simulated gust is 0.40. The small slope takes up about 0.3 mm of printing error and helps the claws let go.
+- **Flatter ledge for the claws.** The claws hold the first motor and fins by a ledge on the fin sleeve. It sloped 30 degrees, so a gust tipping the fins sideways could pry the claws open. It now slopes 8 degrees. Worked out with slippery parts, it holds 1.07 N·m of tipping instead of 0.24, and the worst simulated gust is 0.40. The small slope takes up about 0.3 mm of printing error and helps the claws let go.
+- **Fins that stay lined up.** Only friction stopped the round fin sleeve turning, and a claw stopped it after 11.5 degrees. The leg clips slip off their horns at about 16. Two slots in the sleeve's top edge now slide up over the heat shield's two screw heads and stop it at about 1 degree. The screw heads are only 1.2 mm tall, so the fins must be pushed fully up. The gas grooves over the floor have about 18% less opening, and the floor is as thick as before.
 - **Flying limits:** 5 m/s of wind or less, on level ground.
 - **Easier to build:** no silicone, servo tester, calipers or meter, and the steering unit goes in over seven small steps.
 
@@ -57,6 +58,7 @@ How many times the expected load each part should take.
 | Motor holder | Steering servo jammed | 2.4 | 2 |
 | Leg clip | Rocket picked up by one foot | 5.2 | 2 |
 | Leg horn on the fins | Rocket picked up by one foot | 17 | 2 |
+| Screw slots in the fins | Fins twisted with 0.4 N·m, about 6 times a rough guess at the real spin | 5.7 | 2 |
 | Leg horn on the fins | Dropped fins landing on soft grass | 2.1 | 2 |
 | Leg horn on the fins | Dropped fins landing on firm, dry grass | **1.6, short of the target** | 2 |
 | Aluminium ring | Motor push | 7.6 | 2 |
@@ -155,7 +157,7 @@ Better sensors would not help: with perfect ones, an earlier version landed no m
 3. Whether the printed floor in the fins stops the first motor lighting the landing motor early. The landing fails if it doesn't, and it is the biggest single cause of failure in the standard test.
 4. Whether the rubber ring opens all four legs in the air, how hard it pushes the fins away, and whether a fin can catch on a leg. The plastic build can show this with no motors.
 5. How hard a real leg can be pushed before it breaks.
-6. How hard the claws really grip. Twist and pull the fins by hand on the plastic build, then check that they drop cleanly.
+6. How hard the claws really grip, and whether the printed slots fit the screw heads. Twist and pull the fins by hand on the plastic build, then check that they drop cleanly.
 7. The real play in the servos and ball links.
 8. Whether the battery holds up with all four servos moving.
 9. The real weights.

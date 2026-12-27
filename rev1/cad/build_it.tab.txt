@@ -834,7 +834,7 @@
   },
   {
    "title": "Clip on the drop-off fins",
-   "note": "Fold the legs, and hold them shut with the strap.\nSlide the fins up until the sleeve touches the heat shield. Each of the four horns goes up behind the hook on a leg. The igniter wires leave through a sleeve window.\nClose the claws round the collar, then take the strap off.\nTry to wobble the fins: they must not move at all. Slack here can tip the rocket over on the way up.",
+   "note": "Fold the legs, and hold them shut with the strap.\nRun the igniter wires straight out through one of the two narrow slots in the sleeve’s top edge.\nSlide the fins up until the sleeve touches the heat shield. The slots go over the heat shield’s two screw heads, and each of the four horns goes up behind the hook on a leg.\nClose the claws round the collar, then take the strap off.\nTry to wobble the fins: they must not rock or slide down. They may turn by a hair, about 1 degree. Slack here can tip the rocket over on the way up.",
    "moves": [
     {
      "add": "fins",

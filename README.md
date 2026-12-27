@@ -65,7 +65,7 @@ The full list is in [PARTS.md](rev1/PARTS.md). The 29 assembly steps are in the 
 ## Before it flies
 
 1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 975 g. It is also not sold for landing. The design keeps it for both jobs, so someone qualified has to approve that before any flight.
-2. **Drop-test the plastic build.** With no motors, twist and pull the fins to check that the claws hold them. Then check that all four legs open and the fins fall clear without catching. In the simulator they tap the rocket in about 1 flight in 3. Then drop the fins alone from as high as you can onto your grass, and check the horns for cracks.
+2. **Drop-test the plastic build.** With no motors, push the fins fully up so their two slots go over the heat shield's screw heads. Twist and pull them: they should turn no more than about 1 degree, and the claws should hold them. Then check that all four legs open and the fins fall clear without catching. In the simulator they tap the rocket in about 1 flight in 3. Then drop the fins alone from as high as you can onto your grass, and check the horns for cracks.
 3. **Someone qualified checks everything**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
 4. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.
 5. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.
