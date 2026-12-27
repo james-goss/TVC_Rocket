@@ -1,6 +1,6 @@
 # Parts list
 
-58 pieces of 22 kinds, counting both motors and every screw, plus five wires and some tape. About 950 g ready to fly. Weights are estimates until the parts are weighed.
+58 pieces of 22 kinds, counting both motors and every screw, plus five wires and some tape. About 975 g ready to fly. Weights are estimates until the parts are weighed.
 
 **Rev 1 has not had a safety check. Have someone qualified in rocketry check it before building or using it.**
 
@@ -13,10 +13,10 @@ No part needs supports. Dry the PAHT-CF at 80 °C for 8 to 12 hours first.
 | Motor holder. Print this first, as the test piece | 1 | PAHT-CF | Standing up, 5 walls, 100% infill | 20 g |
 | Leg | 4 (same part) | PAHT-CF | On its side, corner to corner, one per plate, 5 walls, 100% infill. Its hollow core is already drawn in | 53 g |
 | Tail, with the leg hinges built in | 1 | PAHT-CF | Standing up, 6 walls, 40% infill | 190 g |
-| Drop-off fins | 1 | PAHT-CF | Top end down, 3 walls, 100% infill, with a brim. The solid floor inside keeps the first motor’s flame off the landing motor | 53 g |
+| Drop-off fins | 1 | PAHT-CF | Top end down, 3 walls, 100% infill, with a brim. The solid floor inside keeps the first motor’s flame off the landing motor | 77 g |
 | Body and nose | 1 | ASA Aero, white | Collar down, 3 walls, 100% infill, with a brim. 319 mm tall, and the printer's limit is 325 | 57 g |
 
-That is about 475 g of PAHT-CF and 57 g of ASA Aero. Buy a 1 kg spool of PAHT-CF, so there is plenty for test prints and a spare leg or two. The body must stay carbon-free, or the GPS cannot see the sky.
+That is about 500 g of PAHT-CF and 57 g of ASA Aero. Buy a 1 kg spool of PAHT-CF, so there is plenty for test prints and a spare leg or two. The body must stay carbon-free, or the GPS cannot see the sky.
 
 Screw holes are drawn at their finished size. Only the steering pivots are opened up, by twisting a 4 mm drill bit through by hand.
 

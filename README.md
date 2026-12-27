@@ -15,7 +15,7 @@ A small model rocket that flies up on one motor and lands itself, standing up, o
 
 ## How it works
 
-1. **Up.** The first motor lifts it about 57 m. The fins steady it and hold the legs folded.
+1. **Up.** The first motor lifts it about 52 m. The fins steady it and hold the legs folded.
 2. **Drop.** Just before the top, two steel claws let go of the first motor and its fins. One rubber ring snaps all four legs open.
 3. **Down.** The second motor lights. It tilts to steer, and the claws close into its flame to control the push.
 4. **Land.** It should touch down at about 1 m/s, or about 1.4 m/s when things go a bit wrong, counting the sideways part.
@@ -32,15 +32,15 @@ Both flown in the same simulator on the same 480 days, with wind from 0 to 7 m/s
 
 | | Original | Rev 1 |
 |---|---|---|
-| Landed well | 69% | **98%** |
-| Landed well in 5 to 7 m/s wind | 41% | **95%** |
-| Typical touchdown speed, straight down | 2.1 m/s | **0.9 m/s** |
-| Typical distance from the pad | 17 m | **8 m** |
-| Typical height | 53 m | **57 m** |
+| Landed well | 69% | **99%** |
+| Landed well in 5 to 7 m/s wind | 41% | **98%** |
+| Typical touchdown speed, straight down | 2.1 m/s | **0.8 m/s** |
+| Typical distance from the pad | 17 m | **7 m** |
+| Typical height | 53 m | 52 m |
 | Pieces, counting every screw but not wires or tape | about 150 | **58** |
 | Printed parts | 16 | **8** |
 
-It is 639 mm tall, 79.5 mm across and about 950 g ready to fly.
+It is 639 mm tall, 79.5 mm across and about 975 g ready to fly.
 
 ### When things go a bit wrong
 
@@ -48,11 +48,11 @@ Real parts are never quite as designed. So the standard test gives every flight 
 
 | Rev 1, at least 480 flights each | Wind up to 5 m/s, nearly level ground | Wind up to 7 m/s, slopes up to 2 degrees |
 |---|---|---|
-| As designed | 100% | 99% |
-| **Standard test: everything a bit wrong** | **94%** | **90%** |
+| As designed | 99% | 99% |
+| **Standard test: everything a bit wrong** | **92%** | **89%** |
 | Everything twice as wrong, 240 flights | 45% | not tested |
 
-"Landed well" means it came down at under 4 m/s, slid sideways at under 3 m/s and stayed standing. **The 94% is a better guide than the 100%.** But most of the fault sizes are guesses until parts are tested, so the real rate could be higher or lower. [What was guessed](rev1/config/rev1.cfg) is marked line by line.
+"Landed well" means it came down at under 4 m/s, slid sideways at under 3 m/s and stayed standing. **The 92% is a better guide than the 99%.** But most of the fault sizes are guesses until parts are tested, so the real rate could be higher or lower. [What was guessed](rev1/config/rev1.cfg) is marked line by line.
 
 ## Build it
 
@@ -64,8 +64,8 @@ The full list is in [PARTS.md](rev1/PARTS.md). The 29 assembly steps are in the 
 
 ## Before it flies
 
-1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 950 g. It is also not sold for landing. The design keeps it for both jobs, so someone qualified has to approve that before any flight.
-2. **Drop-test the plastic build.** With no motors, check that all four legs open and the fins fall clear without catching. In the simulator they tap the rocket in about 4 flights in 10.
+1. **Settle the motor.** Estes rates the F15-0 for rockets up to 539 g, and this one is about 975 g. It is also not sold for landing. The design keeps it for both jobs, so someone qualified has to approve that before any flight.
+2. **Drop-test the plastic build.** With no motors, check that all four legs open and the fins fall clear without catching. In the simulator they tap the rocket in about 1 flight in 3. Then drop the fins alone from as high as you can onto your grass, and check the horns for cracks.
 3. **Someone qualified checks everything**: the design, the igniter circuit and the launch steps. The automatic safety check never finished.
 4. **Test-fire the claws.** How much push they block has never been measured, and every landing number depends on it. Shut, they should let about 15% past. Above 28%, don't fly it.
 5. **Test on the ground:** pull-test every leg, and check that the legs open, the fins drop and the steering moves freely.

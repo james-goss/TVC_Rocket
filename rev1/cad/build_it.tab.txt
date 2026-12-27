@@ -809,7 +809,7 @@
   },
   {
    "title": "Load the first motor in the fins",
-   "note": "Look at the solid floor inside first. It’s meant to stop this motor lighting the landing motor. If any pit in it is deeper than 1 mm, print new fins.\nPut one wrap of tape round the motor so it’s snug, and push it in, nozzle down, until it stops against the floor.",
+   "note": "Look at the solid floor inside first. It’s meant to stop this motor lighting the landing motor. If any pit in it is deeper than 1 mm, print new fins.\nThen bend each of the four horns gently and look for cracks at its base, since the fins land on them. If one is cracked, print new fins.\nPut one wrap of tape round the motor so it’s snug, and push it in, nozzle down, until it stops against the floor.",
    "moves": [
     {
      "add": [
