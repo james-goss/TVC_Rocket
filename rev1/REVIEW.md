@@ -10,7 +10,7 @@ Everything here is calculated or simulated. Nothing has been printed, fired or f
 |---|---|
 | Can it be made? | On paper, yes. The plastic all prints on the H2D without supports. The metal parts have not been quoted |
 | Will it go high enough? | About 57 m. Two in three flights pass 55 m |
-| Will it land? | About 93 in 100 inside the flying limits, in a test where every part is a bit wrong. 100 in 100 if every part works as designed. That counts coming down softly, not sliding sideways and staying upright, with bumps from the dropped fins included. It leaves out distance from the pad. Most of the fault sizes are guesses, so test the parts before trusting it |
+| Will it land? | About 92 in 100 inside the flying limits, in a test where every part is a bit wrong. 100 in 100 if every part works as designed. That counts coming down softly, not sliding sideways and staying upright, with bumps from the dropped fins included. It leaves out distance from the pad. Most of the fault sizes are guesses, so test the parts before trusting it |
 | Is the motor rated for this? | **No.** Estes rates the F15-0 for rockets up to 539 g at lift-off, and this one is about 950 g. It is sold as a booster motor, not for landing. A qualified person has to settle this before any flight |
 | Is there a backup? | No. If the landing motor, a claw, a leg or the electronics fails, it crashes |
 | Is it strong enough? | On paper, yes. The legs have the least to spare |
@@ -83,7 +83,7 @@ How many times the expected load each part should take.
 | Typical worst lean in the fall | 52 degrees | 56 degrees | 42 degrees |
 | Tipped past 90 degrees on the way down | 3.5% | 6.7% | 1.2% |
 
-A second set of 400 days inside the flying limits, the ones on the [simulator page](https://james-goss.github.io/TVC_Rocket/), landed 92%. So call it about 93%. With every part twice as wrong, 43% landed well.
+A second set of 400 days inside the flying limits, the ones on the [simulator page](https://james-goss.github.io/TVC_Rocket/), landed 92%, and a third set of 480 landed 91%. So call it about 92%. With every part twice as wrong, 43% landed well.
 
 Why 73 of the 960 standard test flights failed:
 
