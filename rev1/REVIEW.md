@@ -70,42 +70,44 @@ How many times the expected load each part should take.
 
 | | Standard test: wind up to 5 m/s, nearly level ground | Standard test: wind up to 7 m/s, slopes up to 2 degrees | As designed: wind up to 5 m/s |
 |---|---|---|---|
-| **Landed well** | **94.0%** | **90.8%** | 100% |
-| Landed well when both motors light properly | 96.2% | 93.0% | 100% |
-| Landed well, went over 50 m and came down within 5 m of the pad | 26% | 17% | 51% |
-| The same, within 3 m | 12% | 10% | 27% |
-| Typical touchdown, straight down | 1.1 m/s | 1.2 m/s | 0.8 m/s |
+| **Landed well** | **95.2%** | **91.0%** | 100% |
+| Landed well when both motors light properly | 97.4% | 93.2% | 100% |
+| Landed well, went over 50 m and came down within 5 m of the pad | 23% | 17% | 46% |
+| The same, within 3 m | 11% | 8% | 27% |
+| Typical touchdown, straight down | 1.1 m/s | 1.4 m/s | 0.8 m/s |
 | Typical touchdown, sideways | 0.6 m/s | 0.7 m/s | 0.3 m/s |
-| Both together | 1.4 m/s. 31% are under 1 m/s | 1.6 m/s. 24% are under 1 m/s | 0.9 m/s. 63% are under 1 m/s |
-| Typical distance from the pad | 8 m. One in ten is past 19 m | 11 m. One in ten is past 33 m | 5 m. One in ten is past 15 m |
-| Typical height | 56 m. 89% pass 50 m | 56 m. 88% pass 50 m | 56 m. 94% pass 50 m |
-| Typical lean in the climb | 10 degrees | 12 degrees | 9 degrees |
-| Typical worst lean in the fall | 52 degrees | 56 degrees | 42 degrees |
-| Tipped past 90 degrees on the way down | 3.5% | 6.7% | 1.2% |
+| Both together | 1.4 m/s. 28% are under 1 m/s | 1.7 m/s. 21% are under 1 m/s | 0.9 m/s. 61% are under 1 m/s |
+| Typical distance from the pad | 9 m. One in ten is past 19 m | 11 m. One in ten is past 33 m | 5 m. One in ten is past 14 m |
+| Typical height | 56 m. 88% pass 50 m | 56 m. 88% pass 50 m | 56 m. 94% pass 50 m |
+| Typical lean in the climb | 11 degrees | 12 degrees | 10 degrees |
+| Typical worst lean in the fall | 52 degrees | 56 degrees | 43 degrees |
+| Tipped past 90 degrees on the way down | 3.5% | 5.0% | 1.2% |
 
-A second set of 400 days inside the flying limits, the ones on the [simulator page](https://james-goss.github.io/TVC_Rocket/), landed 92%, and a third set of 480 landed 91%. So call it about 92%. With every part twice as wrong, 43% landed well.
+A second set of 400 days inside the flying limits, the ones on the [simulator page](https://james-goss.github.io/TVC_Rocket/), landed 94%, and a third set of 480 landed 92%. Together that is 94% of 1360 flights. In stronger wind it is 90% of 640. With every part twice as wrong, 45% landed well.
 
-Why 73 of the 960 standard test flights failed:
+Why 66 of the 960 standard test flights failed:
 
 | Reason | Flights |
 |---|---|
-| Slid in too fast sideways | 20 |
+| Slid in too fast sideways | 18 |
 | The first motor lit the landing motor early | 16 |
-| Came down too fast | 14 |
-| The igniter smouldered and lit the landing motor more than 0.3 s late | 8 |
+| Came down too fast | 12 |
+| The igniter smouldered and lit the landing motor more than 0.3 s late | 7 |
 | The landing motor never lit | 6 |
-| Tipped past 90 degrees in the fall | 6 |
-| Came down softly but fell over | 3 |
+| Tipped past 90 degrees in the fall | 5 |
+| Came down softly but fell over or bounced hard | 2 |
 
-Two in five are motors not lighting properly, which software can do little about. So the printed floor that shields the landing motor, and good igniters, matter a lot.
+More than two in five are motors not lighting properly, which software can do little about. So the printed floor that shields the landing motor, and good igniters, matter a lot.
 
-**The flight software was changed to cope.** On the same 480 days inside the flying limits, landings went from 82% to 94%. In stronger wind they went from 77% to 91%. The changes:
+**The flight software was changed to cope.** On the same 480 days inside the flying limits, landings went from 82% to 95%. In stronger wind they went from 77% to 91%. The changes:
 
 - Each GPS reading corrects which way is up. The motor's shaking slowly spoils that, and it was the main cause of sideways slides.
 - It keeps enough push to steer with while it is leaning.
 - It learns how strong the motor is and how well the claws block, and times the burn from when it feels the motor light.
 - It waits until the first motor's push has been gone for 0.1 s before it believes the motor has burnt out. One shaky reading used to fool it, and it stopped steering halfway up in about 1 flight in 50.
 - It corrects its height for warm air.
+- **It steers more gently, so the servos stop jittering.** The old steering was too strong for a printed mount that bends a little: it overcorrected, back and forth, all the way up. Now the servos move two thirds less in the climb and 40% less in the landing burn, and it lands just as often. On the 1360 days inside the flying limits, it landed 1275 times, against 1260 before, which is within luck.
+- It updates the servos 200 times a second. At 50 they heard up to 0.02 s late, which made the overcorrecting worse. A shop's copy of the maker's data sheet lists 333. Whatever drives the real servos must be set to 200.
 
 The changes rely on the simulator's idea of how a motor shakes the sensor, which has not been measured. A motor held down on a test stand with the board attached would show it.
 

@@ -48,11 +48,11 @@ Real parts are never quite as designed. So the standard test gives every flight 
 
 | Rev 1, at least 480 flights each | Wind up to 5 m/s, nearly level ground | Wind up to 7 m/s, slopes up to 2 degrees |
 |---|---|---|
-| As designed | 100% | 98% |
-| **Standard test: everything a bit wrong** | **92%** | **91%** |
-| Everything twice as wrong, 240 flights | 43% | not tested |
+| As designed | 100% | 99% |
+| **Standard test: everything a bit wrong** | **94%** | **90%** |
+| Everything twice as wrong, 240 flights | 45% | not tested |
 
-"Landed well" means it came down at under 4 m/s, slid sideways at under 3 m/s and stayed standing. **The 92% is a better guide than the 100%.** But most of the fault sizes are guesses until parts are tested, so the real rate could be higher or lower. [What was guessed](rev1/config/rev1.cfg) is marked line by line.
+"Landed well" means it came down at under 4 m/s, slid sideways at under 3 m/s and stayed standing. **The 94% is a better guide than the 100%.** But most of the fault sizes are guesses until parts are tested, so the real rate could be higher or lower. [What was guessed](rev1/config/rev1.cfg) is marked line by line.
 
 ## Build it
 
