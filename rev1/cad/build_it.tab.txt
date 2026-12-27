@@ -809,7 +809,7 @@
   },
   {
    "title": "Load the first motor in the fins",
-   "note": "Look at the solid floor inside first. It’s meant to stop this motor lighting the landing motor. If any pit in it is deeper than 1 mm, print new fins.\nPut one wrap of tape round the motor so it’s snug, and push it in, nozzle down, until it stops against the floor.",
+   "note": "Look at the solid floor inside first. It’s meant to stop this motor lighting the landing motor. If any pit in it is deeper than 1 mm, print new fins.\nThen bend each of the four horns gently and look for cracks at its base, since the fins land on them. If one is cracked, print new fins.\nPut one wrap of tape round the motor so it’s snug, and push it in, nozzle down, until it stops against the floor.",
    "moves": [
     {
      "add": [
@@ -834,7 +834,7 @@
   },
   {
    "title": "Clip on the drop-off fins",
-   "note": "Fold the legs, and hold them shut with the strap.\nSlide the fins up until the sleeve touches the heat shield. Each of the four horns goes up behind the hook on a leg. The igniter wires leave through a sleeve window.\nClose the claws round the collar, then take the strap off.\nTry to wobble the fins: they must not move at all. Slack here can tip the rocket over on the way up.",
+   "note": "Fold the legs, and hold them shut with the strap.\nRun the igniter wires straight out through one of the two narrow slots in the sleeve’s top edge.\nSlide the fins up until the sleeve touches the heat shield. The slots go over the heat shield’s two screw heads, and each of the four horns goes up behind the hook on a leg.\nClose the claws round the collar, then take the strap off.\nTry to wobble the fins: they must not rock or slide down. They may turn by a hair, about 1 degree. Slack here can tip the rocket over on the way up.",
    "moves": [
     {
      "add": "fins",

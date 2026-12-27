@@ -43,6 +43,10 @@ struct Servo {
     double offset = 0;           // horn spline clocking error added to every command (random per rocket)
     double vmax = 0, tmax = 0, amax = 0, rate = 0;  // this servo's own limits (rad/s, N m, rad/s2), 0 = the shared ones
     double load = 0;             // torque the linkage asks of it right now, N m
+    double amps(double stall_amps) const {  // what it draws right now: a little to run, more when moving, most when pushing
+        double push = tmax > 0 ? std::min(1.0, std::fabs(load) / tmax) : 0, move = vmax > 0 ? std::min(1.0, std::fabs(rate) / vmax) : 0;
+        return 0.03 + stall_amps * std::min(1.0, push + 0.15 * move);
+    }
     DeadZone gear;
     bool stalled = false;
 
@@ -122,6 +126,9 @@ public:
     // Open state, for logging and for checks
     const VehicleData& vehicle;
     Servo servo_tvc[2], servo_blocker[2], servo_keeper;
+    double volts = 0;       // at the servo plugs. 0 = always enough
+    double claw_load = 0;   // N m the exhaust puts on each claw servo
+    double amps() const { double a = 0; for (int i = 0; i < 2; i++) a += servo_tvc[i].amps(truth.rw_servo_amps) + servo_blocker[i].amps(truth.rw_servo_amps); return a; }
     double gimbal[2] = {0, 0};        // yaw (about body z), pitch (about body y), radians
     double gimbal_rate[2] = {0, 0};
     double gimbal_target[2] = {0, 0}; // from the kinematics, before slop and flex

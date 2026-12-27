@@ -1,4 +1,5 @@
 #include "mechanism.h"
+#include "real_world.h"
 #include <algorithm>
 #include <cmath>
 
@@ -631,6 +632,15 @@ void Mechanism::updateTvc(double t, double dt, const MechanismMotion& m) {
 void Mechanism::update(double t, double dt, const ServoTargets& targets, const MechanismMotion& m) {
     int n = std::max(1, (int)std::ceil(dt / truth.mechanism_dt - 1e-9));
     double ds = dt / n;
+    if (volts > 0) {  // the servos are only as quick and strong as the battery lets them be
+        double quick = 0.85 * servoSpeedAt(volts), strong = servoTorqueAt(volts);  // 0.85: a servo moving something is slower than the sheet says
+        for (int k = 0; k < 2; k++) {
+            if (truth.lab_link2 > 0) { servo_tvc[k].vmax = std::min(quick, truth.lab_gsv_speed * volts / 7.4) * DEG; servo_tvc[k].tmax = strong; }
+            // The claws sit straight on their servos and turn 11 deg from open to shut. This linkage turns 52 deg for the same thing
+            servo_blocker[k].vmax = quick * (52.0 / 11.0) * DEG; servo_blocker[k].tmax = strong; servo_blocker[k].amax = truth.lab_gsv_acc * (52.0 / 11.0) * DEG;
+            servo_blocker[k].load = claw_load;
+        }
+    }
     for (int s = 0; s < n; s++) {
         double ts = t + s * ds;
 
